@@ -1,20 +1,38 @@
 # vesuvius-3d-ink-labels
 
-Hand-drawn **3D ink scribbles** traced directly in the CT volume of a Herculaneum scroll, in the label format of the
+3D ink labels for **PHerc. 846A** in the label format of the
 [`stos`](https://github.com/ScrollPrize/villa/tree/main/vesuvius/src/vesuvius/ink_detection/stos) 3D ink model
-(ScrollPrize/villa), and the browser tool used to trace them.
+(ScrollPrize/villa), a pre-registered fine-tune of the 9 µm model Lift9 v8b on them, and a browser tool to trace
+3D labels by hand.
 
-- **Scroll:** PHerc. 846A, scan `20250728152254-9.362um-1.2m-113keV-masked.zarr` (9.362 µm, 113 keV), public
-  bucket `vesuvius-challenge-open-data`. PHerc. 846A is not on the First Letters or 2027 Grand Prize lists
-  (`prizeEligibility.json`, ScrollPrize/villa, read 2026-12-15): its First Letters prize was awarded on 2026-11-24.
-- **Why:** the only public 3D (native-volume) ink scribbles are the six-scroll `stos` set (`scrollprize/datasets`,
-  `stos/`), all on ~2.4 µm scans. No 3D ink labels for PHerc. 846A were found (searched 2026-12-15: Hugging Face,
-  the public S3 bucket, GitHub, Vesuvius Challenge posts).
-- **Status:** tracing tool ready; labels not yet collected.
+**The published labels are automatic. They were made by an AI model (Claude, Anthropic) for Jonathan8520, not
+drawn by hand.** They lift the 2D ink reading of Jeff Chen and David Chen's PHerc. 846A First Letters prize sheet
+into the 3D scan, at the depth where the scan's grey levels peak under that reading. No hand-traced labels are
+published here.
+
+| Part | Where | State |
+|---|---|---|
+| Automatic 3D ink / no-ink scribbles on the 846A prize sheet (936 train, 284 held out) | [`labels/PHerc0846A_prizesheet/`](labels/PHerc0846A_prizesheet/README.md) | published |
+| Fine-tune of Lift9 v8b with these labels, scored on PHerc0846B, PHerc0841 and PHerc1447 | [`docs/preregistration.md`](docs/preregistration.md), [`kaggle/`](kaggle) | plan fixed before training; running |
+| Evaluation tools (point and band-max AUC as in Lift9, paired block bootstrap, flat pictures of model outputs) | [`tools/`](tools) | published |
+| Browser tracing tool (XY/XZ/YZ slices, stylus) and its converter to `stos` | `index.html`, `tools/to_stos.py` | published, not used for the labels above |
+
+- **Scan:** PHerc. 846A, `20250728152254-9.362um-1.2m-113keV-masked.zarr` (9.362 µm, 113 keV), public bucket
+  `vesuvius-challenge-open-data`. PHerc. 846A is not on the First Letters or 2027 Grand Prize lists
+  (`prizeEligibility.json`, ScrollPrize/villa, read 2026-12-15): its First Letters prize was awarded in
+  November 2026.
+- **Other public 3D ink labels** (searched 2026-12-15 on Hugging Face, the public S3 bucket, GitHub and the
+  Vesuvius Challenge posts): the six-scroll `stos` set of human 3D scribbles (`scrollprize/datasets`, `stos/`),
+  all on ~2.4 µm scans; and since 2026-12-12, vincentl065's hand strokes on **PHerc0846B** at 9.362 µm, drawn on a
+  flattened surface and carried into 3D (Hugging Face `vincentl065/herculaneum-ink-labels`). Lift9
+  ([andreBurnt/stos-9um-3d-ink](https://github.com/andreBurnt/stos-9um-3d-ink)) also lifts 2D ink maps into 3D to
+  train its model. No 3D ink labels for PHerc. 846A were found. Here, vincentl065's PHerc0846B strokes are used
+  only to test the model, never to train it.
 
 ## Tracing tool
 
-Open the page (GitHub Pages) on a tablet with a stylus, or on a computer with a mouse:
+The labels above were not made with this tool. Open the page (GitHub Pages) on a tablet with a stylus, or on a
+computer with a mouse:
 `https://jonathan8520.github.io/vesuvius-3d-ink-labels/`
 
 - Reads the uncompressed level-0 chunks (128³, uint8) straight from the public S3 bucket (CORS is open), so no
@@ -52,12 +70,16 @@ python -m vesuvius.ink_detection.stos.train --run runs/846a --labels labels/PHer
 ## Licences
 
 Code: MIT. CT data: Vesuvius Challenge, CC BY-NC 4.0 ("Vesuvius Challenge - CT Scans of Herculaneum Papyri").
-Labels, once published here: CC BY-NC 4.0, like the scans they are drawn on.
+Labels: CC BY-NC 4.0, like the scans. The 846A labels are derived from Jeff Chen and David Chen's prize-sheet
+mesh and ink map, taken from the public folder linked from their repository
+[HercUeNet](https://github.com/jeff-j-chen/HercUeNet). That repository is under the MIT licence; the folder
+states no separate licence for its data. Credit them when you use these labels.
 
 ---
 
 ### En bref (FR)
 
-Page de tracé pour tablette : ouvrir le lien ci-dessus, « ? » explique les gestes. Le stylet trace, le bouton du
-stylet efface, un doigt déplace, deux doigts zooment, un appui long vise. « Exporter » produit le fichier JSON que
-`tools/to_stos.py` convertit au format `stos`.
+Les étiquettes publiées ici sont automatiques : faites par une IA (Claude) à partir de la carte d'encre 2D des
+Chen, placées en 3D dans le scan. Elles ne sont pas tracées à la main. La page de tracé reste disponible : ouvrir
+le lien ci-dessus, « ? » explique les gestes. « Exporter » produit le fichier JSON que `tools/to_stos.py`
+convertit au format `stos`.

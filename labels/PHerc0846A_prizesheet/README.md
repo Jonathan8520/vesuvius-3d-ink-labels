@@ -1,14 +1,17 @@
-# PHerc0846A prize sheet: native 3D ink scribbles (stos format)
+# PHerc0846A prize sheet: 3D ink scribbles lifted from a 2D ink map (stos format)
 
-Native 3D ink / no-ink scribbles on the **PHerc. 846A First Letters prize sheet**, in the level-0 voxel frame of
+3D ink / no-ink scribbles on the **PHerc. 846A First Letters prize sheet**, lifted from a 2D ink map laid on a
+surface mesh, in the level-0 voxel frame of
 `PHerc0846A/volumes/20250728152254-9.362um-1.2m-113keV-masked.zarr`, written in the exact Parquet schema of
 `stos` (`scroll, scribble_id, label, grown, parent_id, points_zyx`). They can be passed to
 `python -m vesuvius.ink_detection.stos.train` as they are.
 
-**These labels are not hand-traced.** They lift the 2D ink reading of the prize-winning ensemble of
-Jeff Chen and David Chen into 3D, at the depth where the CT itself shows the ink. That reading was confirmed by
-the Vesuvius Challenge papyrology team (τούτου ἀνθρώπου, "of this man"). The lift was made by Claude
-(an AI model), for Jonathan8520.
+**These labels are automatic and AI-made, not hand-traced.** The lift was made by Claude (an AI model,
+Anthropic) for Jonathan8520. It carries the 2D ink reading of the prize-winning ensemble of Jeff Chen and
+David Chen into 3D, at the depth along the mesh normal where the scan's grey levels are highest under that
+reading (step 3 below). That reading was confirmed by the Vesuvius Challenge papyrology team
+(τούτου ἀνθρώπου, "of this man"). Lift9 lifts 2D maps into 3D in a similar way; other public 3D ink labels at
+9.362 µm exist on PHerc0846B (vincentl065, hand strokes on a flattened surface).
 
 | file | scribbles | ink | no_ink | points |
 |---|---:|---:|---:|---:|
@@ -68,6 +71,7 @@ python tools/to_stos.py lift_eval.json --out PHerc0846A_prizesheet_eval.parquet 
 
 ## Credits and licence
 
-Ink reading and surface: Jeff Chen and David Chen (Shoddy Ink Detection). Scan: Vesuvius Challenge open data
-(CC BY-NC 4.0). These derived labels are released under CC BY-NC 4.0. Please credit the Chens' prize-sheet
-reading and this repository.
+Ink reading and surface: Jeff Chen and David Chen (Shoddy Ink Detection), from the public folder linked from
+[HercUeNet](https://github.com/jeff-j-chen/HercUeNet). HercUeNet is under the MIT licence; the folder states no
+separate licence for its data. Scan: Vesuvius Challenge open data (CC BY-NC 4.0). These derived labels are
+released under CC BY-NC 4.0. Please credit the Chens' prize-sheet reading and this repository.

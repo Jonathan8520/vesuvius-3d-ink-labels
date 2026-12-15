@@ -1,13 +1,14 @@
 # Vesuvius : état et plan (étiquettes d'encre 3D sur PHerc. 846A)
 
-Dernière mise à jour : 15/12/2026, après-midi (UTC).
+Dernière mise à jour : 15/12/2026, 16 h (UTC).
 
 ## Objectif
 
 - **Progress Prizes de décembre 2026** : échéance le 31/12 à 23 h 59, heure du Pacifique (1er janvier, 8 h 59 à Paris).
-- Contribution visée : des étiquettes d'encre 3D tracées à la main par Jonathan sur l'encre visible de PHerc. 846A
-  (scan 9,362 µm), au format `stos`, puis un réentraînement de Lift9 v8b avec images avant/après sur au moins
-  3 rouleaux.
+- Contribution (décision de Jonathan du 15/12, option A) : des étiquettes d'encre 3D **automatiques, faites par
+  IA et déclarées comme telles**, sur la feuille primée de PHerc. 846A (scan 9,362 µm), au format `stos`, puis un
+  réentraînement de Lift9 v8b pré-enregistré, testé sur PHerc0846B, PHerc0841 et PHerc1447, avec images
+  avant/après. Jonathan ne trace pas : **pas de test d'une heure**.
 - Hors cible mais à connaître : **3D Ink Detection Prize**, 150 000 $, échéance le 10/01/2027 (modèle qui lit
   l'encre dans le volume 3D, jugé sur le tiers haut en z des 13 rouleaux du Grand Prix 2027).
 
@@ -20,6 +21,9 @@ Dernière mise à jour : 15/12/2026, après-midi (UTC).
 - Jamais d'étiquettes sur un rouleau éligible à First Letters (`prizeEligibility.json` de villa). Jamais de
   données d'entraînement dans le tiers haut en z des rouleaux du Grand Prix 2027.
 - Réponses courtes : Jonathan lit sur téléphone.
+- Ne jamais écrire que l'encre de 846A est invisible à l'œil (le billet du 6/12 sur le prix 3D cite 846A comme
+  exemple d'encre visible : craquelures, zones claires). N'écrire que ce qui a été mesuré.
+- Avant la soumission : retirer le dossier `claude/` du dépôt public (sans réécrire l'historique).
 
 ## Fait le 15/12
 
@@ -56,7 +60,8 @@ Dernière mise à jour : 15/12/2026, après-midi (UTC).
 4. **Observation du scan** : 846A est écrasé ; dans la partie étroite (z ≈ 12 000 à 13 900), les feuilles sont à
    peu près parallèles au plan XZ près de la face y basse. Les signets « Face externe A à D » y mènent, vue XZ en
    grand. À l'œil, sur 4 zones aplaties à pleine résolution, je n'ai pas vu de lettres nettes : seulement les
-   fibres et des grains très clairs (minéraux). **C'est le risque principal du test.**
+   fibres et des grains très clairs (minéraux). Mesure ensuite sur la feuille primée : sous la carte d'encre des
+   Chen, le scan est plus clair de +7,5 niveaux de gris à d = 0 à +1 voxel du maillage.
 5. **Kaggle** : script `kaggle/infer_regions.py` (stos de base et Lift9 v8b sur les 4 zones, cartes aplaties le
    long de la face). Sert d'images « avant » et de repérage. Noyau `jonathan8520/encre3d-846a-stos-infer`.
 
@@ -97,22 +102,19 @@ Dernière mise à jour : 15/12/2026, après-midi (UTC).
 
 ## Plan pour la nouvelle session
 
-1. Lire ce fichier, puis `README.md`.
-2. Si Jonathan n'a pas encore activé Pages : Settings → Pages → Deploy from a branch →
-   `claude/amazing-goodall-qvlbby`, `/ (root)` → Save. L'API Pages est refusée par le proxy de la session.
-3. Résultat du test d'une heure de Jonathan :
-   - **moins d'une vingtaine de traits sûrs** : on arrête la piste et on le note ici ;
-   - **sinon** : récupérer son export JSON, `python tools/to_stos.py <export> --out labels/PHerc0846A_scribbles.parquet
-     --check-volume`, contrôle visuel des traits (images), puis réentraînement.
-4. Réentraînement Lift9 v8b sur Kaggle T4 : partir des poids v8b (`--init-from`), mélange Tier-1 (scribbles stos)
-   + nos traits 846A, quelques centaines de pas ; Python 3.14 et villa requis par Lift9 (prévoir `uv`).
-   Évaluer avec le protocole officiel de Lift9 sur PHerc0841 et PHerc1447 (z < 16 198), plus 846A (zones non
-   tracées). Images avant/après sur 3 rouleaux.
-5. Rapport en anglais, faits pour Discord, réponses du formulaire : à préparer pour Jonathan avant le 31/12.
+1. Lire ce fichier, puis `README.md` et `docs/preregistration.md`.
+2. Suivre les noyaux Kaggle (`encre3d-eval-baseline`, `encre3d-train-846a`) ; sorties avec
+   `kaggle kernels output <noyau> -p <dossier>`.
+3. Suivre le pré-enregistrement à la lettre ; tout changement y est daté.
+4. Rapport anglais (`docs/report.md`), texte Discord et réponses du formulaire pour Jonathan avant le 31/12.
+5. Retirer `claude/` du dépôt public avant la soumission.
 
 ## Risques
 
-- L'encre de 846A n'est peut-être pas assez visible à 9,362 µm pour tracer sûr : c'est le test d'une heure qui le dit.
+- Étiquettes faites par IA à partir de la carte des Chen : valeur plus faible qu'un tracé humain ; la valeur
+  dépend du gain mesuré sur les autres rouleaux.
+- Lift9 a observé (v12) que des cartes 2D portées en 3D peuvent faire baisser le score sur des rouleaux non vus :
+  d'où le rappel des étiquettes humaines `stos` et le test sur 0841 et 1447.
 - Peu de traits : effet mesurable incertain sur Lift9 (déjà proche du hasard sur un rouleau non vu).
 - Le jury décourage les outils isolés : la valeur est dans les données et le gain mesuré.
 - Concurrence : quelqu'un (vincentl065, Jeff Chen) peut publier du 3D sur 846A avant nous. Aller vite.
