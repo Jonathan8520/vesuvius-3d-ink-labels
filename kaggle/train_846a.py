@@ -6,7 +6,9 @@ Inputs: datasets jonathan8520/encre3d-eval-points (pts_*.npz) and jonathan8520/e
 (replay_manifest.json + replay_*_L2.parquet, built by tools/make_replay.py). Code and labels: this repository
 at REPO_COMMIT and ScrollPrize/villa at a pinned commit, fetched over HTTPS. CT: the public Open Data bucket.
 
-PROBE=1 stages the data, runs a few updates to time the GPU and stops.
+PROBE=1 stages the data, runs a few updates to time the GPU and stops. POST_ONLY=1 skips staging and training and
+runs the checkpoint export, selection, tests and pictures on the checkpoints already in TMP_DIR/run (used to test
+this script on a CPU; KAGGLE_INPUT, WORK_DIR, TMP_DIR and TOOLS_DIR move its folders).
 """
 import glob
 import hashlib
@@ -21,8 +23,9 @@ import urllib.request
 
 REPO = os.environ.get("REPO_COMMIT", "@@REPO_COMMIT@@")
 RAW = f"https://raw.githubusercontent.com/Jonathan8520/vesuvius-3d-ink-labels/{REPO}/"
-W = "/kaggle/working"
-T = "/kaggle/tmp" if os.path.isdir("/kaggle/tmp") else "/tmp"
+W = os.environ.get("WORK_DIR", "/kaggle/working")
+T = os.environ.get("TMP_DIR", "/kaggle/tmp" if os.path.isdir("/kaggle/tmp") else "/tmp")
+INPUT = os.environ.get("KAGGLE_INPUT", "/kaggle/input")
 S3 = "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/"
 VOL = {
     "846A": S3 + "PHerc0846A/volumes/20250728152254-9.362um-1.2m-113keV-masked.zarr",
@@ -39,6 +42,7 @@ TRAIN_LABELS = ("labels/PHerc0846A_prizesheet/PHerc0846A_prizesheet_train.parque
 
 E = os.environ.get
 PROBE = E("PROBE", "0") == "1"
+POST_ONLY = E("POST_ONLY", "0") == "1"
 CFG = {
     "updates": int(E("UPDATES", "40" if PROBE else "1500")),
     "batch_size": int(E("BATCH", "16")),
@@ -62,6 +66,11 @@ def sh(cmd, **kw):
 
 
 def fetch(url, path):
+    local = E("TOOLS_DIR")
+    if local and url.startswith(RAW) and os.path.exists(os.path.join(local, url[len(RAW):])):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        shutil.copy(os.path.join(local, url[len(RAW):]), path)
+        return path
     if not os.path.exists(path):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         urllib.request.urlretrieve(url, path + ".part")
@@ -96,8 +105,8 @@ def export_teacher(src, dst):
 
 
 def render(tools, env, models, out):
-    """Before/after pictures: every model on the whole-surface point sets of the three scrolls."""
-    rp = {os.path.basename(p)[5:-4]: p for p in glob.glob("/kaggle/input/**/rpts_*.npz", recursive=True)}
+    """Before/after pictures: the models on the whole-surface point sets of the four scroll pieces."""
+    rp = {os.path.basename(p)[5:-4]: p for p in glob.glob(f"{INPUT}/**/rpts_*.npz", recursive=True)}
     if not rp:
         print("no render point sets", flush=True)
         return
@@ -110,29 +119,12 @@ def render(tools, env, models, out):
     for k, p in sorted(rp.items()):
         sh([sys.executable, os.path.join(tools, "render_maps.py"), p, os.path.join(dst, f"PHerc{k}"),
             *[f"{n}={os.path.join(dst, f'r{k}__{n}.npz')}" for n in models], "--title", f"PHerc{k}"])
-        for n in models:  # the pictures are what we keep; the raw logits are large
-            os.remove(os.path.join(dst, f"r{k}__{n}.npz")) if E("KEEP_RENDER_LOGITS", "0") == "0" else None
+        for n in models:  # the logits are kept by default, to redraw the pictures with references
+            os.remove(os.path.join(dst, f"r{k}__{n}.npz")) if E("KEEP_RENDER_LOGITS", "1") == "0" else None
 
 
-def main():
-    t0 = time.time()
-    out = os.path.join(W, "train_846a")
-    os.makedirs(out, exist_ok=True)
-    json.dump({"cfg": CFG, "repo_commit": REPO, "probe": PROBE}, open(os.path.join(out, "config.json"), "w"), indent=1)
-    for c in (["nvidia-smi"], ["df", "-h", W, T], ["free", "-g"], ["nproc"]):
-        subprocess.run(c)
-    tools = os.path.join(T, "tools")
-    for f in ("eval_points.py", "stos_minipkg.py", "stage_zarr.py"):
-        fetch(RAW + "tools/" + f, os.path.join(tools, f))
-    pkg = os.path.join(T, "stospkg")
-    sh([sys.executable, os.path.join(tools, "stos_minipkg.py"), pkg])
-    env = dict(os.environ, PYTHONPATH=pkg)
-    ck = {}
-    for name, (url, sha) in CKPTS.items():
-        p = fetch(url, os.path.join(T, name + ".pt"))
-        assert sha256(p).startswith(sha), name
-        ck[name] = p
-
+def stage_and_train(tools, env, ck, out):
+    """Stage the CT around the labels, write the manifest and run the upstream stos trainer."""
     data = os.path.join(T, "data")
     lab = fetch(RAW + TRAIN_LABELS[0], os.path.join(data, "PHerc0846A_prizesheet_train.parquet"))
     assert sha256(lab) == TRAIN_LABELS[1], "846A train labels changed"
@@ -140,7 +132,7 @@ def main():
                 "labels": lab, "resolution": 0, "weight": 1.0 - CFG["replay_share"]}]
     stage = [(VOL["846A"], 0, os.path.join(T, "z846A"), lab)]
     if CFG["replay_share"] > 0:
-        man = glob.glob("/kaggle/input/**/replay_manifest.json", recursive=True)
+        man = glob.glob(f"{INPUT}/**/replay_manifest.json", recursive=True)
         assert man, "replay dataset missing"
         rdir = os.path.dirname(man[0])
         for e in json.load(open(man[0])):
@@ -198,6 +190,30 @@ def main():
         shutil.copy(os.path.join(run, "log.jsonl"), os.path.join(out, "log.jsonl"))
     if rc != 0:
         raise SystemExit(rc)
+
+
+def main():
+    t0 = time.time()
+    out = os.path.join(W, "train_846a")
+    os.makedirs(out, exist_ok=True)
+    json.dump({"cfg": CFG, "repo_commit": REPO, "probe": PROBE}, open(os.path.join(out, "config.json"), "w"), indent=1)
+    for c in (["nvidia-smi"], ["df", "-h", W, T], ["free", "-g"], ["nproc"]):
+        subprocess.run(c) if shutil.which(c[0]) else None
+    tools = os.path.join(T, "tools")
+    for f in ("eval_points.py", "stos_minipkg.py", "stage_zarr.py"):
+        fetch(RAW + "tools/" + f, os.path.join(tools, f))
+    pkg = os.path.join(T, "stospkg")
+    sh([sys.executable, os.path.join(tools, "stos_minipkg.py"), pkg])
+    env = dict(os.environ, PYTHONPATH=pkg)
+    ck = {}
+    for name, (url, sha) in CKPTS.items():
+        p = fetch(url, os.path.join(T, name + ".pt"))
+        assert sha256(p).startswith(sha), name
+        ck[name] = p
+
+    run = os.path.join(T, "run")
+    if not POST_ONLY:
+        stage_and_train(tools, env, ck, out)
     if PROBE:
         return
 
@@ -210,7 +226,7 @@ def main():
         export_teacher(os.path.join(run, f"checkpoint-{s}.pt"), dst)
         os.remove(os.path.join(run, f"checkpoint-{s}.pt"))
         names.append((f"u{s}", dst))
-    pts = {os.path.basename(p)[4:-4]: p for p in glob.glob("/kaggle/input/**/pts_*.npz", recursive=True)}
+    pts = {os.path.basename(p)[4:-4]: p for p in glob.glob(f"{INPUT}/**/pts_*.npz", recursive=True)}
     ev = os.path.join(tools, "eval_points.py")
 
     def evaluate(sets, models, dst):
@@ -232,7 +248,10 @@ def main():
     final = evaluate(["846B", "1447", "0841"], [("ft846a", best[1])], os.path.join(out, "eval_final"))
     json.dump({"selected": best[0], "selection": sel, "final": final, "minutes": round((time.time() - t0) / 60, 1)},
               open(os.path.join(out, "summary.json"), "w"), indent=1)
-    render(tools, env, {"base": ck["base"], "v8b": ck["v8b"], "ft846a": best[1]}, out)
+    # base and v8b are drawn by kaggle/eval_baseline.py (RENDER=1) in a parallel session; RENDER_MODELS=base,v8b,ft846a
+    # draws all three here
+    every = {"base": ck["base"], "v8b": ck["v8b"], "ft846a": best[1]}
+    render(tools, env, {n: every[n] for n in E("RENDER_MODELS", "ft846a").split(",")}, out)
     shutil.rmtree(cdir) if E("KEEP_ALL", "1") == "0" else None
 
 

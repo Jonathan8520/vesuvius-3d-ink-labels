@@ -2,6 +2,9 @@
 
 Inputs: dataset jonathan8520/encre3d-eval-points (pts_*.npz). Code: this repository and ScrollPrize/villa at pinned
 commits, fetched over HTTPS. Outputs in /kaggle/working/eval_baseline/.
+RENDER=1 also scores both models on the whole-surface point sets of jonathan8520/encre3d-render-points (rpts_*.npz)
+and keeps the logits in /kaggle/working/render_baseline/, for the before/after pictures (tools/render_maps.py).
+SETS=none skips the labelled sets.
 """
 import hashlib, os, subprocess, sys, urllib.request, glob
 
@@ -51,7 +54,16 @@ def main():
     cmd = [sys.executable, "-u", os.path.join(tools, "eval_points.py"), "--points", *sets, "--checkpoints", *ck,
            "--side", "256", "--batch-size", "2", "--amp", "fp16", "--cache-gb", "8", "--out", os.path.join(W, "eval_baseline")]
     print(" ".join(cmd), flush=True)
-    subprocess.run(cmd, check=True, env=env)
+    if sets:
+        subprocess.run(cmd, check=True, env=env)
+    if os.environ.get("RENDER", "0") == "1":
+        rp = {os.path.basename(p)[5:-4]: p for p in glob.glob("/kaggle/input/**/rpts_*.npz", recursive=True)}
+        print("render points", rp, flush=True)
+        cmd = [sys.executable, "-u", os.path.join(tools, "eval_points.py"), "--points",
+               *[f"r{k}={p}={VOL[k]}" for k, p in sorted(rp.items())], "--checkpoints", *ck, "--side", "256",
+               "--batch-size", "2", "--amp", "fp16", "--cache-gb", "8", "--out", os.path.join(W, "render_baseline")]
+        print(" ".join(cmd), flush=True)
+        subprocess.run(cmd, check=True, env=env)
 
 
 if __name__ == "__main__":

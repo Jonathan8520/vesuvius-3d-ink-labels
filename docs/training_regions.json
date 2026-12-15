@@ -1,0 +1,358 @@
+{
+ "note": "[lo, hi) boxes; every chunk the trainer may read lies inside one of them",
+ "view_side": 128,
+ "volumes": [
+  {
+   "scroll": "PHerc0846A",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0846A/volumes/20250728152254-9.362um-1.2m-113keV-masked.zarr",
+   "level": 0,
+   "level_shape": [
+    14019,
+    7726,
+    7726
+   ],
+   "level0_shape": [
+    14019,
+    7726,
+    7726
+   ],
+   "labels": "PHerc0846A_prizesheet_train.parquet",
+   "label_points": 25568,
+   "chunks": 4875,
+   "margin_voxels": 321,
+   "regions": [
+    {
+     "level_zyx_lo": [
+      11520,
+      2048,
+      2432
+     ],
+     "level_zyx_hi": [
+      14019,
+      3968,
+      6912
+     ],
+     "level0_zyx_lo": [
+      11520,
+      2048,
+      2432
+     ],
+     "level0_zyx_hi": [
+      14019,
+      3968,
+      6912
+     ]
+    }
+   ],
+   "level0_z_max": 14019
+  },
+  {
+   "scroll": "PHerc1667",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1667/volumes/20251217075048-2.399um-0.2m-78keV-masked.zarr",
+   "level": 2,
+   "level_shape": [
+    9269,
+    3808,
+    3808
+   ],
+   "level0_shape": [
+    37076,
+    15229,
+    15229
+   ],
+   "labels": "replay_PHerc1667_L2.parquet",
+   "label_points": 345933,
+   "chunks": 2310,
+   "margin_voxels": 321,
+   "regions": [
+    {
+     "level_zyx_lo": [
+      3328,
+      512,
+      1152
+     ],
+     "level_zyx_hi": [
+      4736,
+      1408,
+      2304
+     ],
+     "level0_zyx_lo": [
+      13312,
+      2048,
+      4608
+     ],
+     "level0_zyx_hi": [
+      18944,
+      5632,
+      9216
+     ]
+    },
+    {
+     "level_zyx_lo": [
+      4992,
+      640,
+      768
+     ],
+     "level_zyx_hi": [
+      7168,
+      3072,
+      2816
+     ],
+     "level0_zyx_lo": [
+      19968,
+      2560,
+      3072
+     ],
+     "level0_zyx_hi": [
+      28672,
+      12288,
+      11264
+     ]
+    }
+   ],
+   "level0_z_max": 28672
+  },
+  {
+   "scroll": "PHerc0139",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/volumes/20260102150214-2.399um-0.2m-78keV-masked.zarr",
+   "level": 2,
+   "level_shape": [
+    19239,
+    6628,
+    6628
+   ],
+   "level0_shape": [
+    76953,
+    26511,
+    26511
+   ],
+   "labels": "replay_PHerc0139_L2.parquet",
+   "label_points": 104257,
+   "chunks": 2309,
+   "margin_voxels": 321,
+   "regions": [
+    {
+     "level_zyx_lo": [
+      2944,
+      2048,
+      1792
+     ],
+     "level_zyx_hi": [
+      3968,
+      3072,
+      2816
+     ],
+     "level0_zyx_lo": [
+      11776,
+      8192,
+      7168
+     ],
+     "level0_zyx_hi": [
+      15872,
+      12288,
+      11264
+     ]
+    },
+    {
+     "level_zyx_lo": [
+      3072,
+      3328,
+      1664
+     ],
+     "level_zyx_hi": [
+      4224,
+      4352,
+      2816
+     ],
+     "level0_zyx_lo": [
+      12288,
+      13312,
+      6656
+     ],
+     "level0_zyx_hi": [
+      16896,
+      17408,
+      11264
+     ]
+    },
+    {
+     "level_zyx_lo": [
+      4352,
+      1792,
+      3328
+     ],
+     "level_zyx_hi": [
+      5504,
+      3968,
+      5120
+     ],
+     "level0_zyx_lo": [
+      17408,
+      7168,
+      13312
+     ],
+     "level0_zyx_hi": [
+      22016,
+      15872,
+      20480
+     ]
+    }
+   ],
+   "level0_z_max": 22016
+  },
+  {
+   "scroll": "PHercParis4",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr",
+   "level": 2,
+   "level_shape": [
+    18946,
+    8174,
+    8174
+   ],
+   "level0_shape": [
+    75784,
+    32693,
+    32693
+   ],
+   "labels": "replay_PHercParis4_L2.parquet",
+   "label_points": 18498,
+   "chunks": 855,
+   "margin_voxels": 321,
+   "regions": [
+    {
+     "level_zyx_lo": [
+      10496,
+      3200,
+      1920
+     ],
+     "level_zyx_hi": [
+      11520,
+      4352,
+      2944
+     ],
+     "level0_zyx_lo": [
+      41984,
+      12800,
+      7680
+     ],
+     "level0_zyx_hi": [
+      46080,
+      17408,
+      11776
+     ]
+    },
+    {
+     "level_zyx_lo": [
+      15232,
+      2944,
+      2944
+     ],
+     "level_zyx_hi": [
+      16128,
+      3840,
+      3840
+     ],
+     "level0_zyx_lo": [
+      60928,
+      11776,
+      11776
+     ],
+     "level0_zyx_hi": [
+      64512,
+      15360,
+      15360
+     ]
+    }
+   ],
+   "level0_z_max": 64512
+  },
+  {
+   "scroll": "PHerc0009B",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/volumes/20250820154339-2.401um-0.3m-77keV-masked.zarr",
+   "level": 2,
+   "level_shape": [
+    7278,
+    7065,
+    7065
+   ],
+   "level0_shape": [
+    29112,
+    28259,
+    28259
+   ],
+   "labels": "replay_PHerc0009B_L2.parquet",
+   "label_points": 3543,
+   "chunks": 336,
+   "margin_voxels": 321,
+   "regions": [
+    {
+     "level_zyx_lo": [
+      5760,
+      3712,
+      3328
+     ],
+     "level_zyx_hi": [
+      6656,
+      4480,
+      4352
+     ],
+     "level0_zyx_lo": [
+      23040,
+      14848,
+      13312
+     ],
+     "level0_zyx_hi": [
+      26624,
+      17920,
+      17408
+     ]
+    }
+   ],
+   "level0_z_max": 26624
+  },
+  {
+   "scroll": "PHerc0500P2",
+   "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/volumes/20250526151718-2.215um-0.4m-111keV-masked.zarr",
+   "level": 2,
+   "level_shape": [
+    7024,
+    4553,
+    4553
+   ],
+   "level0_shape": [
+    28096,
+    18209,
+    18209
+   ],
+   "labels": "replay_PHerc0500P2_L2.parquet",
+   "label_points": 10982,
+   "chunks": 441,
+   "margin_voxels": 321,
+   "regions": [
+    {
+     "level_zyx_lo": [
+      4352,
+      1920,
+      1920
+     ],
+     "level_zyx_hi": [
+      5376,
+      2816,
+      2944
+     ],
+     "level0_zyx_lo": [
+      17408,
+      7680,
+      7680
+     ],
+     "level0_zyx_hi": [
+      21504,
+      11264,
+      11776
+     ]
+    }
+   ],
+   "level0_z_max": 21504
+  }
+ ]
+}
