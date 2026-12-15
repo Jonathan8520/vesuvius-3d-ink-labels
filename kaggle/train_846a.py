@@ -162,22 +162,37 @@ def main():
     stop = threading.Event()
     mon = threading.Thread(target=gpu_monitor, args=(os.path.join(out, "gpu.log"), stop), daemon=True)
     mon.start()
-    cmd = [sys.executable, "-u", "-m", "vesuvius.ink_detection.stos.train", "--run", run, "--manifest", manifest,
-           "--init-from", ck["v8b"], "--updates", CFG["updates"], "--batch-size", CFG["batch_size"],
-           "--parts", CFG["parts"], "--workers", CFG["workers"], "--learning-rate", CFG["learning_rate"],
-           "--final-learning-rate", CFG["final_learning_rate"], "--warmup", CFG["warmup"],
-           "--cooldown-from", CFG["cooldown_from"], "--cooldown-updates", max(1, CFG["cooldown_updates"]),
-           "--precision", CFG["precision"], "--checkpoint-every", CFG["checkpoint_every"],
-           "--log-every", 5 if PROBE else 25, "--seed", CFG["seed"], "--device", "cuda"]
-    ts = time.time()
-    with open(os.path.join(out, "train.log"), "w") as logf:
-        p = subprocess.Popen(list(map(str, cmd)), env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        for line in p.stdout:
-            print(line, end="", flush=True)
-            logf.write(line)
-        rc = p.wait()
+    def train_cmd(parts):
+        return [sys.executable, "-u", "-m", "vesuvius.ink_detection.stos.train", "--run", run, "--manifest", manifest,
+                "--init-from", ck["v8b"], "--updates", CFG["updates"], "--batch-size", CFG["batch_size"],
+                "--parts", parts, "--workers", CFG["workers"], "--learning-rate", CFG["learning_rate"],
+                "--final-learning-rate", CFG["final_learning_rate"], "--warmup", CFG["warmup"],
+                "--cooldown-from", CFG["cooldown_from"], "--cooldown-updates", max(1, CFG["cooldown_updates"]),
+                "--precision", CFG["precision"], "--checkpoint-every", CFG["checkpoint_every"],
+                "--log-every", 5 if PROBE else 25, "--seed", CFG["seed"], "--device", "cuda"]
+
+    # same batch of 16 crops per update; on a CUDA out-of-memory error, split it into more parts and start again
+    parts = CFG["parts"]
+    while True:
+        ts = time.time()
+        shutil.rmtree(run, ignore_errors=True)
+        with open(os.path.join(out, "train.log"), "a") as logf:
+            p = subprocess.Popen(list(map(str, train_cmd(parts))), env=env, stdout=subprocess.PIPE,
+                                 stderr=subprocess.STDOUT, text=True)
+            oom = False
+            for line in p.stdout:
+                print(line, end="", flush=True)
+                logf.write(line)
+                oom |= "out of memory" in line.lower()
+            rc = p.wait()
+        print(f"train exit {rc} after {time.time() - ts:.0f} s (parts {parts})", flush=True)
+        if rc != 0 and oom and parts < CFG["batch_size"]:
+            parts *= 2
+            continue
+        break
     stop.set()
-    print(f"train exit {rc} after {time.time() - ts:.0f} s", flush=True)
+    CFG["parts_used"] = parts
+    json.dump({"cfg": CFG, "repo_commit": REPO, "probe": PROBE}, open(os.path.join(out, "config.json"), "w"), indent=1)
     if os.path.exists(os.path.join(run, "log.jsonl")):
         shutil.copy(os.path.join(run, "log.jsonl"), os.path.join(out, "log.jsonl"))
     if rc != 0:
