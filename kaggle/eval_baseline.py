@@ -17,6 +17,7 @@ VOL = {
     "846A": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0846A/volumes/20250728152254-9.362um-1.2m-113keV-masked.zarr",
     "846B": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0846B/volumes/20250804142305-9.362um-1.2m-113keV-masked.zarr",
     "1447": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked.zarr",
+    "0841": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr",
 }
 
 
@@ -41,12 +42,8 @@ def main():
         ck.append(f"{name}={p}")
     pts = {os.path.basename(p): p for p in glob.glob("/kaggle/input/**/pts_*.npz", recursive=True)}
     print("points", pts, flush=True)
-    sets = [
-        f"846A_scribbles={pts['pts_846A_scribbles.npz']}={VOL['846A']}",
-        f"846A_dense={pts['pts_846A_dense.npz']}={VOL['846A']}",
-        f"846B={pts['pts_846B.npz']}={VOL['846B']}",
-        f"1447={pts['pts_1447.npz']}={VOL['1447']}",
-    ]
+    names = {"846A_scribbles": "846A", "846A_dense": "846A", "846B": "846B", "1447": "1447", "0841": "0841"}
+    sets = [f"{n}={pts[f'pts_{n}.npz']}={VOL[v]}" for n, v in names.items() if f"pts_{n}.npz" in pts]
     only = os.environ.get("SETS")
     if only:
         sets = [s for s in sets if s.split("=")[0] in only.split(",")]

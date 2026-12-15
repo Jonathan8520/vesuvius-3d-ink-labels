@@ -28,6 +28,7 @@ VOL = {
     "846A": S3 + "PHerc0846A/volumes/20250728152254-9.362um-1.2m-113keV-masked.zarr",
     "846B": S3 + "PHerc0846B/volumes/20250804142305-9.362um-1.2m-113keV-masked.zarr",
     "1447": S3 + "PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked.zarr",
+    "0841": S3 + "PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr",
 }
 CKPTS = {
     "base": ("https://huggingface.co/scrollprize/stos/resolve/38deedbfaee18939b94ecaac7fc7d9d2bd493e6a/stos-25.57m-linear-fs4.pt", "6f6e11ce"),
@@ -228,7 +229,7 @@ def main():
     best = max(names, key=lambda nm: (round(bandmax(sel, "846A_dense", nm[0]), 6), -int(nm[0][1:])))
     print("selected", best[0], flush=True)
     shutil.copy(best[1], os.path.join(out, "ft846a_selected.pt"))
-    final = evaluate(["846B", "1447"], [("ft846a", best[1])], os.path.join(out, "eval_final"))
+    final = evaluate(["846B", "1447", "0841"], [("ft846a", best[1])], os.path.join(out, "eval_final"))
     json.dump({"selected": best[0], "selection": sel, "final": final, "minutes": round((time.time() - t0) / 60, 1)},
               open(os.path.join(out, "summary.json"), "w"), indent=1)
     render(tools, env, {"base": ck["base"], "v8b": ck["v8b"], "ft846a": best[1]}, out)

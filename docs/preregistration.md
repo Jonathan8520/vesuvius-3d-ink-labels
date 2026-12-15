@@ -7,8 +7,8 @@ after a run starts are listed at the end, with the reason.
 
 Can the 9 µm 3D ink model Lift9 v8b ([andreBurnt/stos-9um-3d-ink](https://github.com/andreBurnt/stos-9um-3d-ink))
 be improved with the PHerc0846A prize-sheet labels of this repository? The test is whether the model gets better
-on another scroll piece labelled by someone else (PHerc0846B), without getting worse on an unseen scroll
-(PHerc1447).
+on another scroll piece labelled by someone else (PHerc0846B), without getting worse on two scrolls it has never
+seen (PHerc0841 and PHerc1447).
 
 ## Model and trainer
 
@@ -60,21 +60,33 @@ also reported, but they select nothing. No other scroll is looked at before the 
 | Set | Labels | Points |
 |---|---|---:|
 | `846B` | vincentl065's hand strokes on PHerc0846B (Hugging Face `vincentl065/herculaneum-ink-labels`), every 4th pixel | 237,425 (43,960 ink) |
+| `0841` | the organisers' human ink labels of PHerc0841, 9.366 µm scan: the held-out surface benchmark of villa PR #2877 (`surface_benchmark.py`, sha256 `0c4c0d8a…bffdc`), strict points of its 3 segments in its 6 default 5 mm tiles; this is Lift9's main benchmark | 60,213 (16,041 ink) |
 | `1447` | YoussefMoNader's PHerc1447 windings w058 and w060, the vertices inside the certainty mask; this is Lift9's PHerc1447 set | 443,292 (111,061 ink) |
 
-PHerc1447 is a Grand Prize 2027 volume. It is used for evaluation only, and its points lie at z 11,103 to 14,488,
-below its reserved top third, which starts at z 16,198.
+PHerc0846A and PHerc0846B are two pieces of the same scroll, PHerc. 846. PHerc0841 and PHerc1447 are other
+scrolls, never used for training here or in Lift9.
+
+`tools/make_eval_points.py 0841` rebuilds the PHerc0841 points from the public meshes and labels with the same rules
+as `surface_benchmark.py` (labels, strict mask, canvas map to the 9.366 µm mesh, normals, tiles); it gives the same
+60,213 points. PHerc1447 is a Grand Prize 2027 volume. It is used for evaluation only, and its points lie at
+z 11,103 to 14,488, below its reserved top third, which starts at z 16,198. PHerc0841 is not a Grand Prize 2027
+volume.
 
 The metrics are those of Lift9's evaluator. The point AUC is read at the label point. The band-max AUC is the
 maximum over normal offsets of −4 to +4 voxels. Both are macro averages over the groups of a set (segments or
 sheets). The references are the base stos checkpoint and v8b, scored by the same code (`kaggle/eval_baseline.py`).
-Differences come with a paired 64³-block bootstrap (2000 resamples, 95 % interval).
+Differences come with a paired 64³-block bootstrap (2000 resamples, 95 % interval; `tools/compare_models.py`).
+
+Before/after pictures: base, v8b and the selected checkpoint drawn on whole surfaces of PHerc0846A (prize sheet),
+PHerc0846B (z11lasagna page), PHerc0841 (the 3 benchmark segments) and PHerc1447 (w058, w060)
+(`tools/make_render_points.py`, `tools/render_maps.py`).
 
 ## What counts as a result
 
 - The model gets better on PHerc0846B: the band-max AUC rises over v8b, with a bootstrap interval above zero.
   This is the main claim.
-- It does not get worse on PHerc1447: the band-max AUC does not drop more than 1 point under v8b.
+- It does not get worse on the unseen scrolls PHerc0841 and PHerc1447: on each, the band-max AUC does not drop more
+  than 1 point under v8b. A gain there, with a bootstrap interval above zero, would be a second claim.
 - A gain on the 846A held-out columns alone is reported, but it is not a claim, because those columns lie on the
   same sheet as the training labels.
 
@@ -82,4 +94,7 @@ All numbers are published, whatever they are.
 
 ## Changes after the start
 
-None yet.
+- **2026-12-15, before the main run (only a 40-update timing probe had started, and no test set had been scored
+  with a fine-tuned model):** PHerc0841 is added as a third test scroll, with before/after pictures, because
+  PHerc0846A and PHerc0846B are two pieces of one scroll. The question and the result criteria now name it. The
+  recipe and the selection rule do not change.

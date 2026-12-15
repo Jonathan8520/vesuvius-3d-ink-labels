@@ -8,6 +8,13 @@
                                                    picture pixels on a STEP grid (default 4)
   1447 W058_DIR W060_DIR OUT.npz                   YoussefMoNader PHerc1447 windings: tifxyz vertices inside the
                                                    certainty mask, ink = inklabels > 127 (Lift9's PHerc1447 set)
+  0841 DIR OUT.npz [RENDER_OUT.npz]                PHerc0841 at 9.366 um: the held-out surface benchmark of villa PR
+                                                   #2877 (surface_benchmark.py, sha256 0c4c0d8a...), which Lift9
+                                                   scores: strict points of the 3 labelled segments in the 6 default
+                                                   5 mm tiles. DIR holds <segment>/mesh_{2.403um,9.366um}.tifxyz and
+                                                   <segment>/labels/{inklabels,supervision,validation}/{zarr.json,c00}
+                                                   (level 0 of the organisers' sharded Zarr v3 labels). RENDER_OUT
+                                                   gets every 2nd defined grid point of the 3 segments, for pictures.
 """
 import sys, json, numpy as np, tifffile
 from scipy.ndimage import map_coordinates, gaussian_filter
@@ -32,6 +39,98 @@ def place(P, sp, rc, depth=0.0):
 def save(out, zyx, n, lab, grp):
     np.savez_compressed(out, zyx=zyx.astype(np.float32), normal=n.astype(np.float32), label=lab.astype(np.uint8), group=grp.astype(np.int16))
     print(out, len(zyx), "ink", int(lab.sum()), "groups", np.unique(grp).tolist())
+
+
+SEG0841 = ("20260220213127-w00", "20260220214732-auto_grown_20260220144552896",
+           "20260221022814-auto_grown_20260220174252405")
+TILES0841 = {  # surface_benchmark.DEFAULT_TILES: top-left mesh index of 104 x 104 cells
+    "20260220213127-w00": [[312, 624], [416, 624], [520, 520]],
+    "20260220214732-auto_grown_20260220144552896": [[520, 312], [156, 416]],
+    "20260221022814-auto_grown_20260220174252405": [[208, 468]],
+}
+
+
+def read_shard_v3(d):
+    """Level 0 of a single-shard Zarr v3 array (sharding_indexed, bytes + blosc inner codecs, index at the end)."""
+    from numcodecs import Blosc
+    meta = json.load(open(f"{d}/zarr.json"))
+    H, W = meta["shape"]
+    SH, SW = meta["chunk_grid"]["configuration"]["chunk_shape"]
+    cfg = meta["codecs"][0]["configuration"]
+    assert meta["codecs"][0]["name"] == "sharding_indexed" and cfg["index_location"] == "end"
+    ch, cw = cfg["chunk_shape"]
+    raw = open(f"{d}/c00", "rb").read()
+    ny, nx = SH // ch, SW // cw
+    idx = np.frombuffer(raw[-(ny * nx * 16 + 4):-4], dtype="<u8").reshape(ny, nx, 2)
+    out = np.zeros((SH, SW), np.uint8)
+    for i in range(ny):
+        for j in range(nx):
+            off, nb = idx[i, j]
+            if off != 2 ** 64 - 1:
+                out[i * ch:(i + 1) * ch, j * cw:(j + 1) * cw] = np.frombuffer(
+                    Blosc().decode(raw[off:off + nb]), np.uint8).reshape(ch, cw)
+    return out[:H, :W]
+
+
+def xyz_mesh(d):
+    """(H, W, 3) xyz with NaN where any coordinate is -1, and the grid scale (surface_benchmark.read_mesh)."""
+    xyz = np.stack([tifffile.imread(f"{d}/{n}.tif").astype(np.float64) for n in "xyz"], -1)
+    xyz[(xyz == -1).any(-1)] = np.nan
+    return xyz, json.load(open(f"{d}/meta.json"))["scale"][0]
+
+
+def bilinear_nan(g, fy, fx):
+    H, W = g.shape[:2]
+    y0, x0 = np.floor(fy).astype(np.int64), np.floor(fx).astype(np.int64)
+    inside = (y0 >= 0) & (x0 >= 0) & (y0 + 1 < H) & (x0 + 1 < W)
+    y0, x0 = np.clip(y0, 0, H - 2), np.clip(x0, 0, W - 2)
+    wy, wx = (fy - y0)[..., None], (fx - x0)[..., None]
+    out = (g[y0, x0] * (1 - wy) * (1 - wx) + g[y0 + 1, x0] * wy * (1 - wx) + g[y0, x0 + 1] * (1 - wy) * wx
+           + g[y0 + 1, x0 + 1] * wy * wx)
+    out[~inside] = np.nan
+    return out
+
+
+def bench0841(root, out, render_out=None):
+    """Same points, labels, normals and offsets as surface_benchmark.segment_points + DEFAULT_TILES, 9.366 um."""
+    Z, N, L, G, RZ, RN, RG, RC, HW = [], [], [], [], [], [], [], [], []
+    for g, seg in enumerate(SEG0841):
+        xyz24, s24 = xyz_mesh(f"{root}/{seg}/mesh_2.403um.tifxyz")
+        xyz9, s9 = xyz_mesh(f"{root}/{seg}/mesh_9.366um.tifxyz")
+        lab = {k: read_shard_v3(f"{root}/{seg}/labels/{k}") > 0 for k in ("inklabels", "supervision", "validation")}
+        Hc, Wc = lab["inklabels"].shape
+        H, W = xyz24.shape[:2]
+        H9, W9 = xyz9.shape[:2]
+        iy, ix = np.meshgrid(np.arange(H), np.arange(W), indexing="ij")
+        cy = np.clip(np.rint(iy / s24).astype(np.int64), 0, Hc - 1)
+        cx = np.clip(np.rint(ix / s24).astype(np.int64), 0, Wc - 1)
+        g9y, g9x = (iy + 0.5) * (H9 / H) - 0.5, (ix + 0.5) * (W9 / W) - 0.5
+        p9 = bilinear_nan(xyz9, g9y, g9x)
+        defined = np.isfinite(xyz24).all(-1) & np.isfinite(p9).all(-1)
+        strict = lab["supervision"][cy, cx] & lab["validation"][cy, cx] & defined
+        n = np.cross(np.gradient(p9, axis=1), np.gradient(p9, axis=0))
+        with np.errstate(invalid="ignore", divide="ignore"):
+            n = n / np.linalg.norm(n, axis=-1, keepdims=True)
+        tiles = np.zeros((H, W), bool)
+        for y, x in TILES0841[seg]:
+            tiles[y:y + 104, x:x + 104] = True
+        pts = strict & tiles & np.isfinite(n).all(-1)
+        Z.append(p9[pts][:, ::-1]); N.append(n[pts][:, ::-1]); L.append(lab["inklabels"][cy, cx][pts])
+        G.append(np.full(int(pts.sum()), g))
+        print(seg, "strict in tiles", int((strict & tiles).sum()), "with normal", int(pts.sum()),
+              "ink", float(L[-1].mean()))
+        if render_out:  # every 2nd grid point (96 um) of each segment
+            rp = defined & np.isfinite(n).all(-1) & (iy % 2 == 0) & (ix % 2 == 0)
+            RZ.append(p9[rp][:, ::-1]); RN.append(n[rp][:, ::-1]); RG.append(np.full(int(rp.sum()), g))
+            RC.append(np.argwhere(rp) // 2); HW.append([(H + 1) // 2, (W + 1) // 2])
+    save(out, np.concatenate(Z), np.concatenate(N), np.concatenate(L), np.concatenate(G))
+    if render_out:
+        np.savez_compressed(render_out, zyx=np.concatenate(RZ).astype(np.float32),
+                            normal=np.concatenate(RN).astype(np.float32),
+                            label=np.zeros(sum(len(r) for r in RZ), np.uint8),
+                            group=np.concatenate(RG).astype(np.int16), rc=np.concatenate(RC).astype(np.int32),
+                            hw=np.asarray(HW, np.int32))
+        print(render_out, sum(len(r) for r in RZ), "render points")
 
 
 def main():
@@ -95,6 +194,8 @@ def main():
             zyx, n = place(P, 1.0, rc.astype(float))
             Z.append(zyx); N.append(n); L.append(lab[pr, pc] > 127); G.append(np.full(len(rc), g))
         save(out, np.concatenate(Z), np.concatenate(N), np.concatenate(L), np.concatenate(G))
+    elif cmd == "0841":
+        bench0841(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
     else:
         raise SystemExit(__doc__)
 
