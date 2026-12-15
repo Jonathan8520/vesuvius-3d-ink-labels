@@ -82,7 +82,8 @@ Dernière mise à jour : 15/12/2026, après-midi (UTC).
 1. Lire les chiffres « avant » ; vérifier que 1447 retombe près de Lift9 (base ≈ 0,523, v8b ≈ 0,537).
 2. Essai court : vitesse du T4. Ajuster le nombre de pas si besoin (le noter dans la préinscription).
 3. Entraînement complet, choix du point de contrôle sur 846A gardé, test 846B et 1447, images.
-4. Petite page oui/non pour Jonathan (≈ 100 traits tirés au hasard : le point est-il sur la feuille ?).
+4. Page oui/non pour Jonathan : abandonnée. La carte de Jeff est trop floue (taches, pas de lettres nettes)
+   pour qu'un humain juge « lettre ou pas », et l'encre n'est pas visible à l'œil dans le scan.
 5. Rapport anglais, faits Discord et réponses du formulaire pour Jonathan avant le 31/12.
 
 ## Ce qu'on peut gagner (réaliste)
