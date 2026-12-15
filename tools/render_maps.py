@@ -1,13 +1,14 @@
 """Draw model outputs on a render point set (tools/make_render_points.py) as flat pictures, one panel per model.
 
 usage: python render_maps.py RENDER_SET.npz OUT_PREFIX NAME=EVAL_OUTPUT.npz [...] [--metric band_max|point]
-           [--ref GROUP=PICTURE.png:FACTOR] [--title TEXT] [--flip-cols] [--width PX]
+           [--ref GROUP=PICTURE.png:FACTOR] [--title TEXT] [--flip-cols] [--width PX] [--mark-col COL ...]
 
 EVAL_OUTPUT.npz are tools/eval_points.py outputs on that set (SET__MODEL.npz). Each panel shows the band-max
 logit (maximum over normal offsets -4..+4; or the logit at the surface with --metric point), stretched between
 its own 1st and 99.5th percentiles, so models with different calibration can be compared by eye: white is ink.
 A reference picture (labels or another reading) can be put on top: FACTOR is its pixel size in render pixels
-(it is resized to the panel). Writes OUT_PREFIX_g{GROUP}.png per group, plus one image per model.
+(it is resized to the panel). --mark-col draws a dashed vertical line at that render column on every panel (for
+example the edge of the training columns). Writes OUT_PREFIX_g{GROUP}.png per group, plus one image per model.
 """
 import argparse
 
@@ -45,6 +46,7 @@ def main():
     ap.add_argument("--title", default="")
     ap.add_argument("--flip-cols", action="store_true")
     ap.add_argument("--width", type=int, default=1600)
+    ap.add_argument("--mark-col", type=int, action="append", default=[])
     a = ap.parse_args()
     R = np.load(a.render_set)
     rc, hw, grp = R["rc"], R["hw"], R["group"]
@@ -81,7 +83,12 @@ def main():
         for name, t in tiles:
             if a.flip_cols:
                 t = t.transpose(Image.FLIP_LEFT_RIGHT)
-            t = t.resize((a.width, max(1, round(h * scale))), Image.LANCZOS)
+            t = t.resize((a.width, max(1, round(h * scale))), Image.LANCZOS).convert("RGB")
+            d = ImageDraw.Draw(t)
+            for c in a.mark_col:
+                x = round(((w - 1 - c) if a.flip_cols else c) * scale)
+                for y0 in range(0, t.height, 12):
+                    d.line([(x, y0), (x, min(t.height, y0 + 6))], fill=(255, 200, 0), width=2)
             t = label(t, f"{a.title} {name}".strip())
             t.save(f"{a.out}_g{g}_{name}.png")
             out.append(t)
