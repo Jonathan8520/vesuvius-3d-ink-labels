@@ -94,6 +94,25 @@ def export_teacher(src, dst):
     torch.save(out, dst)
 
 
+def render(tools, env, models, out):
+    """Before/after pictures: every model on the whole-surface point sets of the three scrolls."""
+    rp = {os.path.basename(p)[5:-4]: p for p in glob.glob("/kaggle/input/**/rpts_*.npz", recursive=True)}
+    if not rp:
+        print("no render point sets", flush=True)
+        return
+    fetch(RAW + "tools/render_maps.py", os.path.join(tools, "render_maps.py"))
+    dst = os.path.join(out, "render")
+    sh([sys.executable, "-u", os.path.join(tools, "eval_points.py"),
+        "--points", *[f"r{k}={p}={VOL[k]}" for k, p in sorted(rp.items())],
+        "--checkpoints", *[f"{n}={p}" for n, p in models.items()], "--side", 256, "--batch-size", 2,
+        "--amp", "fp16", "--cache-gb", 8, "--out", dst], env=env)
+    for k, p in sorted(rp.items()):
+        sh([sys.executable, os.path.join(tools, "render_maps.py"), p, os.path.join(dst, f"PHerc{k}"),
+            *[f"{n}={os.path.join(dst, f'r{k}__{n}.npz')}" for n in models], "--title", f"PHerc{k}"])
+        for n in models:  # the pictures are what we keep; the raw logits are large
+            os.remove(os.path.join(dst, f"r{k}__{n}.npz")) if E("KEEP_RENDER_LOGITS", "0") == "0" else None
+
+
 def main():
     t0 = time.time()
     out = os.path.join(W, "train_846a")
@@ -197,6 +216,7 @@ def main():
     final = evaluate(["846B", "1447"], [("ft846a", best[1])], os.path.join(out, "eval_final"))
     json.dump({"selected": best[0], "selection": sel, "final": final, "minutes": round((time.time() - t0) / 60, 1)},
               open(os.path.join(out, "summary.json"), "w"), indent=1)
+    render(tools, env, {"base": ck["base"], "v8b": ck["v8b"], "ft846a": best[1]}, out)
     shutil.rmtree(cdir) if E("KEEP_ALL", "1") == "0" else None
 
 

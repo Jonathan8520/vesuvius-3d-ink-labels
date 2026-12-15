@@ -60,6 +60,31 @@ Dernière mise à jour : 15/12/2026, après-midi (UTC).
 5. **Kaggle** : script `kaggle/infer_regions.py` (stos de base et Lift9 v8b sur les 4 zones, cartes aplaties le
    long de la face). Sert d'images « avant » et de repérage. Noyau `jonathan8520/encre3d-846a-stos-infer`.
 
+## Fait le 15/12 (suite : Claude fait tout, Jonathan ne trace pas)
+
+1. **Étiquettes 846A** (`labels/PHerc0846A_prizesheet/`) : portage en 3D de la carte d'encre 2D de Jeff et
+   David Chen (feuille primée, dossier Drive public) sur leur maillage, à la profondeur où le scan montre
+   l'encre (+7,5 niveaux de gris à d = 0 à +1). 936 traits d'entraînement (colonnes < 4100) et 284 traits gardés
+   pour l'évaluation (colonnes ≥ 4250). Déclaré comme étiquettes faites par IA, pas tracées à la main.
+2. **Mesure** : `tools/eval_points.py` (AUC au point et « band-max » de Lift9), jeux de points
+   846A (gardé), 846B (traits de vincentl065), 1447 (jeu de Lift9). `tools/compare_models.py` : bootstrap
+   apparié par blocs de 64³. Noyau Kaggle `encre3d-eval-baseline` : chiffres « avant » (base, v8b).
+3. **Entraînement** : entraîneur `stos` d'origine (villa c7de81c8), paquet minimal `tools/stos_minipkg.py`,
+   données copiées en Zarr local (`tools/stage_zarr.py`), rappel des étiquettes humaines `stos` de 5 rouleaux
+   au niveau 2 (`tools/make_replay.py`). Protocole figé avant tout essai : `docs/preregistration.md`.
+   Noyau `encre3d-train-846a` (d'abord un essai court pour chronométrer le T4).
+4. **Images avant/après** : `tools/make_render_points.py` + `tools/render_maps.py` (surfaces entières de 846A,
+   846B, 1447), lancées à la fin du noyau d'entraînement.
+5. Jeux Kaggle privés : `encre3d-eval-points`, `encre3d-train-replay`, `encre3d-render-points`.
+
+## Plan (mise à jour)
+
+1. Lire les chiffres « avant » ; vérifier que 1447 retombe près de Lift9 (base ≈ 0,523, v8b ≈ 0,537).
+2. Essai court : vitesse du T4. Ajuster le nombre de pas si besoin (le noter dans la préinscription).
+3. Entraînement complet, choix du point de contrôle sur 846A gardé, test 846B et 1447, images.
+4. Petite page oui/non pour Jonathan (≈ 100 traits tirés au hasard : le point est-il sur la feuille ?).
+5. Rapport anglais, faits Discord et réponses du formulaire pour Jonathan avant le 31/12.
+
 ## Ce qu'on peut gagner (réaliste)
 
 - Repères de novembre 2026 : jeux de données et outils d'encre modestes primés de 250 à 1 000 $
