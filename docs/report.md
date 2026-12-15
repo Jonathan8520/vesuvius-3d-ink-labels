@@ -106,7 +106,17 @@ number of updates was not changed.
 
 ## 6. Pictures
 
-@@PICTURES@@
+Each picture is a flattened surface: one pixel per render point (every 4th surface pixel on PHerc0846A and
+PHerc0846B, every 2nd on PHerc0841 and PHerc1447), white where the model says ink. The settings were fixed on
+2026-12-15 from the base and v8b pictures only, before any picture of the fine-tuned model existed:
+band-max logit (maximum over normal offsets −4..+4 voxels), Gaussian blur σ = 1 render pixel ignoring missing
+points, then a stretch from the 50th to the 99.7th percentile of each panel, so that models with different
+calibration can be compared by eye. The top panel of each sheet is the reference: the Chens' 2D ink map on
+PHerc0846A, vincentl065's strokes on PHerc0846B, the organisers' labels on PHerc0841 and YoussefMoNader's labels
+on PHerc1447. On PHerc0846A, the dashed lines mark mesh columns 4100 and 4250: training labels lie left of the
+first, the held-out columns right of the second.
+
+@@PICTURES_RESULTS@@
 
 ## 7. Limits
 
