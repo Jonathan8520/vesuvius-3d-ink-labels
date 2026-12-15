@@ -684,7 +684,7 @@ kbd { background: var(--panel-2); border: 1px solid var(--line); border-radius: 
         if (touches.size === 1) {
           panLast = evPos(v, e); var startPos = panLast;
           clearTimeout(longTimer);
-          longTimer = setTimeout(function () { if (touches.size === 1 && panLast && Math.hypot(panLast[0] - startPos[0], panLast[1] - startPos[1]) < 10) { aimAt(v, e); panLast = null; } }, 480);
+          longTimer = setTimeout(function () { if (touches.size === 1 && panLast && !penMode && Date.now() - lastPen > 600 && Math.hypot(panLast[0] - startPos[0], panLast[1] - startPos[1]) < 10) { aimAt(v, e); panLast = null; } }, 480);
         } else if (touches.size === 2) {
           clearTimeout(longTimer); var p = Array.from(touches.values());
           pinch = { d: Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]), c: [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2] };
@@ -692,7 +692,7 @@ kbd { background: var(--panel-2); border: 1px solid var(--line); border-radius: 
         return;
       }
       try { cv.setPointerCapture(e.pointerId); } catch (er) {}
-      if (e.pointerType === "pen") lastPen = Date.now();
+      if (e.pointerType === "pen") { lastPen = Date.now(); touches.clear(); pinch = null; panLast = null; clearTimeout(longTimer); }
       if (e.pointerType === "mouse" && (e.button === 1 || e.button === 2)) { mousePan = evPos(v, e); return; }
       var mode = isEraserButton(e) ? "erase" : (e.shiftKey ? "aim" : tool);
       penMode = mode;
@@ -703,6 +703,7 @@ kbd { background: var(--panel-2); border: 1px solid var(--line); border-radius: 
       if (e.pointerType === "pen") lastPen = Date.now();
       if (e.pointerType === "touch") {
         if (!touches.has(e.pointerId)) return;
+        if (penMode || Date.now() - lastPen < 600) { touches.delete(e.pointerId); return; }
         var prev = touches.get(e.pointerId), pos = evPos(v, e); touches.set(e.pointerId, pos);
         if (touches.size === 1 && panLast) { v.tx += pos[0] - prev[0]; v.ty += pos[1] - prev[1]; panLast = pos; requestDraw(); }
         else if (touches.size === 2 && pinch) {
