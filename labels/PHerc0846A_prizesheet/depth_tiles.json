@@ -1,0 +1,83 @@
+{
+ "tile_rows": 3,
+ "tile_cols": 6,
+ "depth": [
+  [
+   0.6,
+   1.8,
+   -1.29,
+   0.92,
+   1.43,
+   0.6
+  ],
+  [
+   0.69,
+   0.71,
+   -2.89,
+   0.6,
+   0.6,
+   0.58
+  ],
+  [
+   0.6,
+   -0.16,
+   -1.71,
+   0.6,
+   0.6,
+   -3.04
+  ]
+ ],
+ "exclude_ink": [
+  [
+   true,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  [
+   false,
+   false,
+   false,
+   true,
+   false,
+   false
+  ],
+  [
+   false,
+   false,
+   false,
+   true,
+   true,
+   false
+  ]
+ ],
+ "contrast": [
+  [
+   0.0,
+   16.03,
+   14.99,
+   21.01,
+   16.07,
+   18.37
+  ],
+  [
+   12.95,
+   8.97,
+   6.57,
+   2.17,
+   4.28,
+   9.86
+  ],
+  [
+   4.69,
+   6.5,
+   6.41,
+   -3.23,
+   0.0,
+   11.03
+  ]
+ ],
+ "note": "ink depth along the mesh normal (level-0 voxels) = peak of CT(ink) - CT(background) within +-4, per tile; tiles with contrast < 3 have no CT support for the map and get no ink labels"
+}

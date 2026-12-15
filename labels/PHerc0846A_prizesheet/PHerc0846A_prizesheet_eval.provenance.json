@@ -1,0 +1,34 @@
+{
+  "written_at": "2026-12-15T15:00:36+00:00",
+  "tool": "vesuvius-3d-ink-labels/tools/to_stos.py",
+  "scroll": "PHerc0846A",
+  "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0846A/volumes/20250728152254-9.362um-1.2m-113keV-masked.zarr",
+  "rows": 284,
+  "points": 8093,
+  "labels": {
+    "ink": 39,
+    "no_ink": 245
+  },
+  "uncertain_dropped": 0,
+  "include_uncertain": false,
+  "volume_checked": true,
+  "volume_shape_zyx": [
+    14019,
+    7726,
+    7726
+  ],
+  "parquet_sha256": "88424492030686233569831531e195811f7c3c6b2d00b9e054d86fc0d73f6ff9",
+  "inputs": [
+    {
+      "file": "lift_v4_eval.json",
+      "sha256": "2679c964d67c73ea7cae711067e943d9ae89d35fb0274e609c28751c724474f9",
+      "scroll": "PHerc0846A",
+      "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0846A/volumes/20250728152254-9.362um-1.2m-113keV-masked.zarr",
+      "annotator": "lift of the Chen & Chen prize-sheet ensemble (automatic, no human tracing)",
+      "exported_at": "2026-12-15T15:00:28+00:00",
+      "active_seconds": 0,
+      "app_version": "0.1.0",
+      "scribbles": 284
+    }
+  ]
+}
