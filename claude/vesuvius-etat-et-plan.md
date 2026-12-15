@@ -1,0 +1,73 @@
+# Vesuvius : état et plan (étiquettes d'encre 3D sur PHerc. 846A)
+
+Dernière mise à jour : 15/12/2026, après-midi (UTC).
+
+## Objectif
+
+- **Progress Prizes de décembre 2026** : échéance le 31/12 à 23 h 59, heure du Pacifique (1er janvier, 8 h 59 à Paris).
+- Contribution visée : des étiquettes d'encre 3D tracées à la main par Jonathan sur l'encre visible de PHerc. 846A
+  (scan 9,362 µm), au format `stos`, puis un réentraînement de Lift9 v8b avec images avant/après sur au moins
+  3 rouleaux.
+- Hors cible mais à connaître : **3D Ink Detection Prize**, 150 000 $, échéance le 10/01/2027 (modèle qui lit
+  l'encre dans le volume 3D, jugé sur le tiers haut en z des 13 rouleaux du Grand Prix 2027).
+
+## Règles
+
+- Commits au seul nom de `Jonathan8520 <103694268+Jonathan8520@users.noreply.github.com>`, sans ligne
+  Co-Authored-By ni Claude-Session.
+- Aucun secret dans le dépôt (public). Kaggle : variable `KAGGLE_API_TOKEN` de l'environnement cloud, jamais écrite.
+- Pas de sous-agents. Jonathan écrit lui-même Discord et les formulaires ; la session prépare les faits.
+- Jamais d'étiquettes sur un rouleau éligible à First Letters (`prizeEligibility.json` de villa). Jamais de
+  données d'entraînement dans le tiers haut en z des rouleaux du Grand Prix 2027.
+- Réponses courtes : Jonathan lit sur téléphone.
+
+## Fait le 15/12
+
+1. **Antériorité** (S3, Hugging Face, GitHub, posts du challenge) : aucune étiquette 3D de 846A publiée.
+   - Les seules étiquettes 3D natives publiques sont celles de `stos` (6 rouleaux, tous à ~2,4 µm).
+   - Lift9 (andreBurnt/stos-9um-3d-ink) écrit le 10/12 que 846A n'a pas encore de segments publics.
+   - Jeff Chen a des étiquettes **2D** sur des feuilles de 846A (maillages chiffrés dans son dépôt HercUeNet) ;
+     prix de 250 $ en novembre pour « PHerc0846 training data ».
+   - 846A a eu son prix First Letters le 24/11 : il n'est plus dans la liste d'éligibilité. Règle respectée.
+2. **Outil de tracé** : `index.html` (GitHub Pages), XY/XZ/YZ liés, contraste, gamma, épaisseur, S Pen
+   (pointe = trace, bouton = gomme), doigts = déplacer/zoomer/viser, encre / pas d'encre, sûr / incertain,
+   sauvegarde automatique (IndexedDB), export JSON, vraies modales (`<dialog>`). Testé sous Chromium (paysage
+   1000×600, portrait 600×1000, stylet simulé, gomme, annulation, rechargement).
+3. **Conversion** : `tools/to_stos.py` écrit le schéma exact du Parquet `stos` publié (vérifié sur son en-tête),
+   un manifeste et une provenance. Tests : `python tests/test_to_stos.py`.
+4. **Observation du scan** : 846A est écrasé ; dans la partie étroite (z ≈ 12 000 à 13 900), les feuilles sont à
+   peu près parallèles au plan XZ près de la face y basse. Les signets « Face externe A à D » y mènent, vue XZ en
+   grand. À l'œil, sur 4 zones aplaties à pleine résolution, je n'ai pas vu de lettres nettes : seulement les
+   fibres et des grains très clairs (minéraux). **C'est le risque principal du test.**
+5. **Kaggle** : script `kaggle/infer_regions.py` (stos de base et Lift9 v8b sur les 4 zones, cartes aplaties le
+   long de la face). Sert d'images « avant » et de repérage. Noyau `jonathan8520/encre3d-846a-stos-infer`.
+
+## Ce qu'on peut gagner (réaliste)
+
+- Repères de novembre 2026 : jeux de données et outils d'encre modestes primés de 250 à 1 000 $
+  (« PHerc0846 training data » 250 $, ScribblePU + Reader V4 1 000 $). 20 000 $ pour un très gros jeu de données
+  (ATLAS-15k).
+- Une vingtaine à quelques centaines de traits 3D sur un rouleau + un Lift9 réentraîné : **250 à 1 000 $** si le
+  gain est mesuré sur plusieurs rouleaux ; 0 $ si aucun gain. Le prix 3D à 150 000 $ n'est pas atteignable par
+  cette seule piste.
+
+## Plan pour la nouvelle session
+
+1. Lire ce fichier, puis `README.md`.
+2. Si Jonathan n'a pas encore activé Pages : Settings → Pages → Deploy from a branch →
+   `claude/amazing-goodall-qvlbby`, `/ (root)` → Save. L'API Pages est refusée par le proxy de la session.
+3. Résultat du test d'une heure de Jonathan :
+   - **moins d'une vingtaine de traits sûrs** : on arrête la piste et on le note ici ;
+   - **sinon** : récupérer son export JSON, `python tools/to_stos.py <export> --out labels/PHerc0846A_scribbles.parquet
+     --check-volume`, contrôle visuel des traits (images), puis réentraînement.
+4. Réentraînement Lift9 v8b sur Kaggle T4 : partir des poids v8b (`--init-from`), mélange Tier-1 (scribbles stos)
+   + nos traits 846A, quelques centaines de pas ; Python 3.14 et villa requis par Lift9 (prévoir `uv`).
+   Évaluer avec le protocole officiel de Lift9 sur PHerc0841 et PHerc1447 (z < 16 198), plus 846A (zones non
+   tracées). Images avant/après sur 3 rouleaux.
+5. Rapport en anglais, faits pour Discord, réponses du formulaire : à préparer pour Jonathan avant le 31/12.
+
+## Risques
+
+- L'encre de 846A n'est peut-être pas assez visible à 9,362 µm pour tracer sûr : c'est le test d'une heure qui le dit.
+- Peu de traits : effet mesurable incertain sur Lift9 (déjà proche du hasard sur un rouleau non vu).
+- Le jury décourage les outils isolés : la valeur est dans les données et le gain mesuré.
