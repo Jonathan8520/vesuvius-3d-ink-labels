@@ -98,3 +98,14 @@ All numbers are published, whatever they are.
   with a fine-tuned model):** PHerc0841 is added as a third test scroll, with before/after pictures, because
   PHerc0846A and PHerc0846B are two pieces of one scroll. The question and the result criteria now name it. The
   recipe and the selection rule do not change.
+
+## Addendum: secondary analyses, registered after the main result
+
+- **2026-12-16, after the main test results were known, before any of the following was computed:** two
+  analyses are added. They do not change the selected checkpoint, the main result or the claims above.
+  1. **Secondary, pre-specified here:** a WiSE-FT weight average of v8b and the selected checkpoint (u750), with
+     α = 0.5 (each teacher tensor = 0.5 · v8b + 0.5 · u750; the default of WiSE-FT and the value Lift9 used for its
+     soups). It is scored once on the three tests and judged by the same criteria as the main model. α is not
+     tuned.
+  2. **Exploratory:** every saved checkpoint (u250 to u1500) is scored on the three tests, to show how the test
+     scores move during training. No checkpoint is chosen from these numbers.
