@@ -1,0 +1,433 @@
+{
+ "map": "r3_846A.tif",
+ "settings": {
+  "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0846A/volumes/20250728152254-9.362um-1.2m-113keV-masked.zarr",
+  "tile": 512,
+  "n_tiles": 0,
+  "no_spread": true,
+  "cols": null,
+  "split": "train",
+  "t_region": 128,
+  "t_core": 160,
+  "t_bg": 70,
+  "t_near": 100,
+  "bg_dist": 15,
+  "bg_spacing": 32,
+  "edge": 64,
+  "min_tile_ink": 0.01,
+  "min_contrast": 3.0,
+  "min_len": 8,
+  "fixed_depth": 0.0,
+  "ink_runs": 8
+ },
+ "tiles": [
+  {
+   "r0": 512,
+   "c0": 1024,
+   "ink_share": 0.0165,
+   "n_ink_px": 4163,
+   "n_bg_px": 58463,
+   "bg_papyrus_share": 0.959,
+   "depth_profile": [
+    -13.11,
+    -14.16,
+    -12.93,
+    -9.97,
+    -6.18,
+    -3.26,
+    -1.91,
+    -1.58,
+    -1.93
+   ],
+   "profile_peak": 3.0,
+   "contrast": -1.58,
+   "depth": 0.0,
+   "papyrus_grey": 96.2,
+   "scribbles": {
+    "ink": 13,
+    "no_ink": 29,
+    "no_ink_dropped_dark": 0
+   }
+  },
+  {
+   "r0": 512,
+   "c0": 1536,
+   "ink_share": 0.0605,
+   "n_ink_px": 1164,
+   "n_bg_px": 64039,
+   "bg_papyrus_share": 0.692,
+   "depth_profile": [
+    -5.49,
+    -7.44,
+    -4.52,
+    -0.64,
+    3.87,
+    11.56,
+    19.1,
+    19.7,
+    13.32
+   ],
+   "profile_peak": 3.0,
+   "contrast": 19.7,
+   "depth": 0.0,
+   "papyrus_grey": 133.5,
+   "scribbles": {
+    "ink": 4,
+    "no_ink": 29,
+    "no_ink_dropped_dark": 4
+   }
+  },
+  {
+   "r0": 512,
+   "c0": 2048,
+   "ink_share": 0.0491,
+   "n_ink_px": 1762,
+   "n_bg_px": 59422,
+   "bg_papyrus_share": 0.938,
+   "depth_profile": [
+    3.52,
+    5.64,
+    4.73,
+    2.51,
+    -0.3,
+    -3.63,
+    -5.01,
+    -2.99,
+    0.94
+   ],
+   "profile_peak": -3.0,
+   "contrast": 5.64,
+   "depth": 0.0,
+   "papyrus_grey": 94.0,
+   "scribbles": {
+    "ink": 13,
+    "no_ink": 33,
+    "no_ink_dropped_dark": 0
+   }
+  },
+  {
+   "r0": 512,
+   "c0": 2560,
+   "ink_share": 0.0567,
+   "n_ink_px": 10440,
+   "n_bg_px": 54510,
+   "bg_papyrus_share": 0.913,
+   "depth_profile": [
+    -0.12,
+    1.8,
+    2.42,
+    0.72,
+    -1.36,
+    -1.77,
+    -0.89,
+    -0.25,
+    -0.29
+   ],
+   "profile_peak": -2.0,
+   "contrast": 2.42,
+   "depth": 0.0,
+   "papyrus_grey": 100.8,
+   "scribbles": {
+    "ink": 36,
+    "no_ink": 31,
+    "no_ink_dropped_dark": 1
+   }
+  },
+  {
+   "r0": 512,
+   "c0": 3072,
+   "ink_share": 0.1365,
+   "n_ink_px": 14965,
+   "n_bg_px": 79608,
+   "bg_papyrus_share": 0.914,
+   "depth_profile": [
+    -5.8,
+    -4.44,
+    -2.76,
+    -0.32,
+    2.84,
+    5.27,
+    7.14,
+    8.19,
+    7.91
+   ],
+   "profile_peak": 3.0,
+   "contrast": 8.19,
+   "depth": 0.0,
+   "papyrus_grey": 98.9,
+   "scribbles": {
+    "ink": 48,
+    "no_ink": 38,
+    "no_ink_dropped_dark": 0
+   }
+  },
+  {
+   "r0": 1024,
+   "c0": 512,
+   "ink_share": 0.0267,
+   "n_ink_px": 4979,
+   "n_bg_px": 52238,
+   "bg_papyrus_share": 0.935,
+   "depth_profile": [
+    -4.81,
+    -0.83,
+    1.8,
+    2.07,
+    1.03,
+    -0.43,
+    -2.53,
+    -4.98,
+    -8.07
+   ],
+   "profile_peak": -1.0,
+   "contrast": 2.07,
+   "depth": 0.0,
+   "papyrus_grey": 97.8,
+   "scribbles": {
+    "ink": 16,
+    "no_ink": 26,
+    "no_ink_dropped_dark": 0
+   }
+  },
+  {
+   "r0": 1024,
+   "c0": 1024,
+   "ink_share": 0.0232,
+   "n_ink_px": 182,
+   "n_bg_px": 55665,
+   "dropped": "too few ink or background pixels"
+  },
+  {
+   "r0": 1024,
+   "c0": 1536,
+   "ink_share": 0.068,
+   "n_ink_px": 31,
+   "n_bg_px": 81679,
+   "dropped": "too few ink or background pixels"
+  },
+  {
+   "r0": 1024,
+   "c0": 2048,
+   "ink_share": 0.1382,
+   "n_ink_px": 21293,
+   "n_bg_px": 56516,
+   "bg_papyrus_share": 0.931,
+   "depth_profile": [
+    3.19,
+    3.98,
+    1.81,
+    -1.68,
+    -3.66,
+    -3.53,
+    -2.59,
+    -1.31,
+    -0.16
+   ],
+   "profile_peak": -3.0,
+   "contrast": 3.98,
+   "depth": 0.0,
+   "papyrus_grey": 90.1,
+   "scribbles": {
+    "ink": 72,
+    "no_ink": 30,
+    "no_ink_dropped_dark": 0
+   }
+  },
+  {
+   "r0": 1024,
+   "c0": 2560,
+   "ink_share": 0.1051,
+   "n_ink_px": 20957,
+   "n_bg_px": 42689,
+   "bg_papyrus_share": 0.898,
+   "depth_profile": [
+    2.16,
+    6.02,
+    6.71,
+    2.78,
+    -1.16,
+    -2.1,
+    -1.78,
+    -1.05,
+    1.32
+   ],
+   "profile_peak": -2.0,
+   "contrast": 6.71,
+   "depth": 0.0,
+   "papyrus_grey": 89.6,
+   "scribbles": {
+    "ink": 63,
+    "no_ink": 21,
+    "no_ink_dropped_dark": 0
+   }
+  },
+  {
+   "r0": 1024,
+   "c0": 3072,
+   "ink_share": 0.0737,
+   "n_ink_px": 18786,
+   "n_bg_px": 50419,
+   "bg_papyrus_share": 0.865,
+   "depth_profile": [
+    6.13,
+    7.66,
+    6.54,
+    2.73,
+    -0.39,
+    0.06,
+    2.48,
+    3.9,
+    3.32
+   ],
+   "profile_peak": -3.0,
+   "contrast": 7.66,
+   "depth": 0.0,
+   "papyrus_grey": 106.1,
+   "scribbles": {
+    "ink": 55,
+    "no_ink": 28,
+    "no_ink_dropped_dark": 2
+   }
+  },
+  {
+   "r0": 1024,
+   "c0": 4096,
+   "ink_share": 0.0194,
+   "n_ink_px": 1816,
+   "n_bg_px": 80444,
+   "bg_papyrus_share": 0.944,
+   "depth_profile": [
+    7.59,
+    5.09,
+    0.03,
+    -5.53,
+    -8.85,
+    -8.37,
+    -4.51,
+    -0.97,
+    -1.36
+   ],
+   "profile_peak": -4.0,
+   "contrast": 7.59,
+   "depth": 0.0,
+   "papyrus_grey": 100.7,
+   "scribbles": {
+    "ink": 13,
+    "no_ink": 40,
+    "no_ink_dropped_dark": 0
+   }
+  },
+  {
+   "r0": 1536,
+   "c0": 512,
+   "ink_share": 0.0482,
+   "n_ink_px": 11535,
+   "n_bg_px": 12992,
+   "bg_papyrus_share": 0.945,
+   "depth_profile": [
+    1.01,
+    -2.48,
+    -4.55,
+    -3.9,
+    -2.52,
+    -3.4,
+    -5.75,
+    -6.69,
+    -5.04
+   ],
+   "profile_peak": -4.0,
+   "contrast": 1.01,
+   "depth": 0.0,
+   "papyrus_grey": 99.8,
+   "scribbles": {
+    "ink": 36,
+    "no_ink": 9,
+    "no_ink_dropped_dark": 0
+   }
+  },
+  {
+   "r0": 1536,
+   "c0": 1024,
+   "ink_share": 0.0218,
+   "n_ink_px": 2163,
+   "n_bg_px": 25851,
+   "bg_papyrus_share": 0.948,
+   "depth_profile": [
+    -1.38,
+    -6.7,
+    -12.15,
+    -12.66,
+    -3.39,
+    10.16,
+    15.77,
+    9.69,
+    1.81
+   ],
+   "profile_peak": 2.0,
+   "contrast": 15.77,
+   "depth": 0.0,
+   "papyrus_grey": 89.7,
+   "scribbles": {
+    "ink": 12,
+    "no_ink": 12,
+    "no_ink_dropped_dark": 0
+   }
+  },
+  {
+   "r0": 1536,
+   "c0": 2048,
+   "ink_share": 0.0603,
+   "n_ink_px": 9811,
+   "n_bg_px": 59387,
+   "bg_papyrus_share": 0.943,
+   "depth_profile": [
+    6.54,
+    3.28,
+    0.05,
+    -2.42,
+    -3.96,
+    -4.66,
+    -4.0,
+    -2.77,
+    -2.27
+   ],
+   "profile_peak": -4.0,
+   "contrast": 6.54,
+   "depth": 0.0,
+   "papyrus_grey": 95.3,
+   "scribbles": {
+    "ink": 28,
+    "no_ink": 36,
+    "no_ink_dropped_dark": 0
+   }
+  },
+  {
+   "r0": 1536,
+   "c0": 2560,
+   "ink_share": 0.0438,
+   "n_ink_px": 8121,
+   "n_bg_px": 65563,
+   "bg_papyrus_share": 0.954,
+   "depth_profile": [
+    -5.73,
+    -4.83,
+    -5.52,
+    -7.03,
+    -9.86,
+    -12.39,
+    -10.54,
+    -4.88,
+    -1.64
+   ],
+   "profile_peak": 4.0,
+   "contrast": -1.64,
+   "depth": 0.0,
+   "papyrus_grey": 86.7,
+   "scribbles": {
+    "ink": 33,
+    "no_ink": 34,
+    "no_ink_dropped_dark": 1
+   }
+  }
+ ]
+}

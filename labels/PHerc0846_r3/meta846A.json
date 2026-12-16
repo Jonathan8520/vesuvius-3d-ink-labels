@@ -1,0 +1,4 @@
+{"scroll": "PHerc0846A", "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0846A/volumes/20250728152254-9.362um-1.2m-113keV-masked.zarr",
+ "voxel_size_um": 9.362, "volume_shape_zyx": [14019, 7726, 7726], "id_prefix": "846A-r3",
+ "annotator": "lift of reader-v3 (domenicor046/reader-v3, run here) on our 28-layer render of the surface (automatic, no human tracing)",
+ "source": "PRIZESHEET_11_16 tifxyz mesh (Jeff Chen's public Drive folder, HercUeNet, MIT), surface volume by tools/render_surface_volume.py, reader-v3 forward map by villa ink_detection.inference.infer; depth from the CT contrast profile"}

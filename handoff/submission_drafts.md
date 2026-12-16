@@ -53,7 +53,7 @@ Thanks to Jeff & David Chen, andreBurnt, vincentl065, YoussefMoNader and the vil
 Commit sur `main` : `7cbc711` (rapport section 7, README, README des étiquettes, note datée dans la pré-inscription).
 Vérifié le 16/12 : HercUeNet commit `d671acd` (`utils/mix6.py`, corpus par défaut `mix28`, `PRIZE_SHEET =
 "PRIZESHEET_11_16"`, étiquettes et masques présents pour `20260220213127`, `20260221022814`, `20260930144760`) ;
-config de `reader-v3.pth` (sha256 `ea405417…d984d8a`) ; fiche `YoussefMoNader/ink-8um-v8in` ; nombres de points
+config de `reader-v3.pth` (sha256 `ea405417…efe984d8a`) ; fiche `YoussefMoNader/ink-8um-v8in` ; nombres de points
 recopiés de `results/train_846a/eval_final_results.json`.
 
 ### Réponse dans le fil #robots (en anglais, à coller telle quelle)

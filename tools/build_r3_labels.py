@@ -10,12 +10,15 @@ Per segment:
    (cracks, air: they would measure papyrus against no papyrus, not ink against papyrus). d* = argmax of
    mean(ink) - mean(background). A tile whose peak is under MIN_CONTRAST grey levels is dropped.
 3. Scribbles: as tools/lift_surface_labels.py (ink = centre lines of map >= T_REGION kept where map >= T_CORE,
-   chains of 12 px or more; no_ink = horizontal runs of 20 to 60 px where map < T_BG and BG_DIST px from map >= T_NEAR,
+   chains of MIN_LEN px or more; no_ink = horizontal runs of 20 to 60 px where map < T_BG and BG_DIST px from map >= T_NEAR,
    every BG_SPACING rows), each point placed at mesh + d* x normal. A no_ink run whose mean CT at d* is under the
    same papyrus threshold (10th percentile of the ink pixels at d*) is dropped.
 The map is never resampled: map pixel (r, c) is mesh grid (r * scale, c * scale) (map shape = grid / scale, checked).
+All map thresholds apply to the map smoothed by a Gaussian of sigma 2 px. --fixed-depth D skips the depth choice
+(the profile is still measured and reported) and places every label at D; --ink-runs N adds ink runs inside
+map >= T_CORE every N rows.
 """
-import argparse, json, datetime, os, sys, urllib.request, numpy as np, tifffile
+import argparse, json, datetime, os, sys, urllib.error, urllib.request, numpy as np, tifffile
 from concurrent.futures import ThreadPoolExecutor
 from scipy.ndimage import map_coordinates, gaussian_filter, distance_transform_edt
 from skimage.morphology import skeletonize
@@ -33,27 +36,46 @@ class Chunks:
         self.C, self.shape, self.cache = m["chunks"][0], m["shape"], {}
 
     def _get(self, k):
-        try:
-            b = urllib.request.urlopen(f"{self.url}/0/{k[0]}/{k[1]}/{k[2]}", timeout=120).read()
-            return k, np.frombuffer(b, np.uint8).reshape(self.C, self.C, self.C)
-        except Exception:
+        if any(k[i] < 0 or k[i] * self.C >= self.shape[i] for i in range(3)):
             return k, np.zeros((self.C,) * 3, np.uint8)
+        for attempt in range(4):
+            try:
+                b = urllib.request.urlopen(f"{self.url}/0/{k[0]}/{k[1]}/{k[2]}", timeout=120).read()
+                return k, np.frombuffer(b, np.uint8).reshape(self.C, self.C, self.C)
+            except urllib.error.HTTPError as e:
+                if e.code == 404:  # chunk not stored: all zero
+                    return k, np.zeros((self.C,) * 3, np.uint8)
+            except Exception:
+                pass
+        raise RuntimeError(f"chunk {k} failed 4 times")
 
     def sample(self, zyx):
-        C = self.C
-        base = np.floor(zyx).astype(int)
-        keys = {tuple(x) for x in np.unique(np.concatenate([(base + o) // C for o in np.ndindex(2, 2, 2)]), axis=0)}
-        need = [k for k in keys if k not in self.cache]
+        """trilinear CT grey levels at level-0 zyx (N,3); voxels outside the volume are clamped (mode nearest).
+        Memory stays small whatever the spread of the points: corners are looked up chunk by chunk."""
+        C, shp = self.C, np.array(self.shape)
+        base = np.floor(zyx).astype(np.int64)
+        frac = (zyx - base).astype(np.float32)
+        corners = [np.clip(base + o, 0, shp - 1) for o in np.ndindex(2, 2, 2)]
+        keys, inv = np.unique(np.concatenate(corners) // C, axis=0, return_inverse=True)
+        need = [tuple(int(v) for v in k) for k in keys if tuple(int(v) for v in k) not in self.cache]
         with ThreadPoolExecutor(16) as ex:
             self.cache.update(dict(ex.map(self._get, need)))
-        lo = np.array([min(k[i] for k in keys) for i in range(3)])
-        hi = np.array([max(k[i] for k in keys) for i in range(3)]) + 1
-        vol = np.zeros(tuple((hi - lo) * C), np.uint8)
-        for k in keys:
-            o = (np.array(k) - lo) * C
-            vol[o[0]:o[0] + C, o[1]:o[1] + C, o[2]:o[2] + C] = self.cache[k]
-        q = zyx - lo * C
-        out = map_coordinates(vol, [q[:, 0], q[:, 1], q[:, 2]], order=1, mode="nearest").astype(np.float32)
+        allc = np.concatenate(corners)
+        vals = np.empty(len(allc), np.float32)
+        inv = inv.ravel()
+        order = np.argsort(inv, kind="stable")
+        bounds = np.searchsorted(inv[order], np.arange(len(keys) + 1))
+        for j, k in enumerate(keys):
+            sel = order[bounds[j]:bounds[j + 1]]
+            loc = allc[sel] - k * C
+            vals[sel] = self.cache[tuple(int(v) for v in k)][loc[:, 0], loc[:, 1], loc[:, 2]]
+        vals = vals.reshape(8, len(zyx))
+        out = np.zeros(len(zyx), np.float32)
+        for i, o in enumerate(np.ndindex(2, 2, 2)):
+            w = np.ones(len(zyx), np.float32)
+            for ax in range(3):
+                w *= frac[:, ax] if o[ax] else 1 - frac[:, ax]
+            out += w * vals[i]
         return out
 
     def drop(self):
@@ -68,7 +90,11 @@ def main():
     ap.add_argument("--meta", required=True, help="json: scroll, volume, voxel_size_um, volume_shape_zyx, annotator, source, id_prefix")
     ap.add_argument("--out", required=True)
     ap.add_argument("--tile", type=int, default=512)
-    ap.add_argument("--n-tiles", type=int, default=5)
+    ap.add_argument("--n-tiles", type=int, default=5, help="0 = every tile that passes the checks")
+    ap.add_argument("--no-spread", action="store_true", help="do not limit to one tile per 2 x 2 block")
+    ap.add_argument("--cols", type=int, nargs=2, default=None, metavar=("C0", "C1"),
+                    help="only tiles lying fully in map columns [C0, C1); the tile grid starts at C0")
+    ap.add_argument("--split", default="train", help="split name written in the encre3d file")
     ap.add_argument("--t-region", type=float, default=128)
     ap.add_argument("--t-core", type=float, default=160)
     ap.add_argument("--t-bg", type=float, default=70)
@@ -79,6 +105,11 @@ def main():
     ap.add_argument("--min-tile-ink", type=float, default=0.01)
     ap.add_argument("--min-contrast", type=float, default=3.0)
     ap.add_argument("--min-len", type=float, default=8)
+    ap.add_argument("--fixed-depth", type=float, default=None,
+                    help="place every label at this depth (voxels along the mesh normal) instead of searching the CT "
+                         "profile; the profile is still measured and reported, and the contrast check is skipped")
+    ap.add_argument("--ink-runs", type=int, default=0,
+                    help="also add ink runs (horizontal runs of 6 to 60 px where map >= T_CORE) every N rows; 0 = off")
     a = ap.parse_args()
 
     P, valid, spacing = load_mesh(a.mesh)
@@ -86,11 +117,18 @@ def main():
     assert M.shape == (round(P.shape[0] * spacing), round(P.shape[1] * spacing)), (M.shape, P.shape, spacing)
     H, W = M.shape
     T = a.tile
+    c_lo, c_hi = (a.cols if a.cols else (0, W))
+    c_hi = min(c_hi, W)
+    # exact per-pixel mesh validity: all 4 mesh nodes around the pixel are defined
+    rr_all, cc_all = np.mgrid[0:H, 0:W]
+    validpx = map_coordinates(valid.astype(np.float32), [rr_all / spacing, cc_all / spacing], order=1,
+                              mode="constant", cval=0) > 0.999
+    del rr_all, cc_all
     # inside-mesh mask on the tile grid (coarse check on the mesh grid, exact per pixel below)
     vg = valid.astype(np.float32)
     cand = []
     for r0 in range(0, H - T + 1, T):
-        for c0 in range(0, W - T + 1, T):
+        for c0 in range(c_lo, c_hi - T + 1, T):
             rr, cc = np.mgrid[r0:r0 + T:16, c0:c0 + T:16]
             if map_coordinates(vg, [rr / spacing, cc / spacing], order=0).mean() < 0.999:
                 continue
@@ -103,12 +141,13 @@ def main():
     cand.sort(reverse=True)
     used, tiles = set(), []
     for ink, r0, c0 in cand:
-        b = (r0 // (2 * T), c0 // (2 * T))
-        if b in used:
+        b = (r0 // (2 * T), (c0 - c_lo) // (2 * T))
+        if b in used and not a.no_spread:
             continue
         used.add(b); tiles.append((r0, c0, ink))
         if len(tiles) == a.n_tiles:
             break
+    tiles.sort(key=lambda t: (t[0], t[1]))
     vol = Chunks(a.volume)
     meta = json.load(open(a.meta))
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
@@ -119,6 +158,7 @@ def main():
         m = gaussian_filter(M[r0:r0 + T, c0:c0 + T], 2)
         inside = np.zeros_like(m, bool); e = a.edge
         inside[e:T - e, e:T - e] = True
+        inside &= validpx[r0:r0 + T, c0:c0 + T]
         far = distance_transform_edt(~(m >= a.t_near)) >= a.bg_dist
         inkpx = np.argwhere((m >= a.t_core) & inside)
         bgpx = np.argwhere((m < a.t_bg) & far & inside)
@@ -135,14 +175,31 @@ def main():
             vol.drop(); rec["dropped"] = "too few background pixels on papyrus"; report.append(rec); continue
         prof = [float(gi[int(d)].mean() - gb[int(d)][paper].mean()) for d in D]
         k = int(np.argmax(prof)); dstar = float(D[k])
-        thr = float(np.percentile(gi[int(dstar)], 10))
-        rec.update(depth_profile=[round(x, 2) for x in prof], depth=dstar, contrast=round(prof[k], 2), papyrus_grey=round(thr, 1))
-        if prof[k] < a.min_contrast:
+        rec.update(depth_profile=[round(x, 2) for x in prof], profile_peak=dstar, contrast=round(prof[k], 2))
+        if a.fixed_depth is not None:
+            dstar = float(a.fixed_depth)
+        thr = float(np.percentile(gi[int(round(dstar))] if int(round(dstar)) in gi else
+                                  vol.sample(place(P, spacing, si.astype(float), dstar)), 10))
+        rec.update(depth=dstar, papyrus_grey=round(thr, 1))
+        if a.fixed_depth is None and prof[k] < a.min_contrast:
             vol.drop(); rec["dropped"] = f"peak contrast {prof[k]:.2f} < {a.min_contrast}"; report.append(rec); continue
         region = (m >= a.t_region) & inside
         skel = skeletonize(region) & (m >= a.t_core)
         lines = [rdp(ch, 0.7) for ch in chains(skel)]
         lines = [("ink", l) for l in lines if np.linalg.norm(np.diff(l, axis=0), axis=1).sum() >= a.min_len]
+        if a.ink_runs:
+            core = (m >= a.t_core) & inside
+            for r in range(a.ink_runs // 2, T, a.ink_runs):
+                row, c = core[r], 0
+                while c < T:
+                    if not row[c]:
+                        c += 1; continue
+                    c1 = c
+                    while c1 < T and row[c1] and c1 - c < 60:
+                        c1 += 1
+                    if c1 - c >= 6:
+                        lines.append(("ink", np.array([[r, c], [r, c1 - 1]], float)))
+                    c = c1 + 2
         bg = (m < a.t_bg) & far & inside
         for r in range(a.bg_spacing // 2, T, a.bg_spacing):
             row, c = bg[r], 0
@@ -175,7 +232,7 @@ def main():
            "scroll": meta["scroll"], "volume": meta["volume"], "resolution": 0, "voxel_size_um": meta["voxel_size_um"],
            "volume_shape_zyx": meta["volume_shape_zyx"], "coordinates": "level-0 voxel indices zyx, integer = voxel centre",
            "annotator": meta["annotator"], "exported_at": now, "active_seconds": 0, "source": meta["source"],
-           "split": "train", "scribbles": scribbles}
+           "split": a.split, "scribbles": scribbles}
     json.dump(doc, open(f"{a.out}_train.json", "w"))
     json.dump({"map": os.path.basename(a.map), "settings": {k: v for k, v in vars(a).items() if k not in ("map", "mesh", "meta", "out")},
                "tiles": report}, open(f"{a.out}_tiles.json", "w"), indent=1)

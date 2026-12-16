@@ -8,6 +8,10 @@
                                                    picture pixels on a STEP grid (default 4)
   1447 W058_DIR W060_DIR OUT.npz                   YoussefMoNader PHerc1447 windings: tifxyz vertices inside the
                                                    certainty mask, ink = inklabels > 127 (Lift9's PHerc1447 set)
+  0306b-w074 LABEL.png MESHDIR OUT.npz [STEP]       PHerc0306B w074_retraced (vincentl065 ink-labels-clean
+                                                   origin_label.png: 1 ink, 0 background ring), rows reversed onto
+                                                   Prodigle's claim render, placed on his claim mesh; every STEP-th
+                                                   render pixel (default 4); keeps rc and hw for 2D maps
   0841 DIR OUT.npz [RENDER_OUT.npz]                PHerc0841 at 9.366 um: the held-out surface benchmark of villa PR
                                                    #2877 (surface_benchmark.py, sha256 0c4c0d8a...), which Lift9
                                                    scores: strict points of the 3 labelled segments in the 6 default
@@ -194,6 +198,32 @@ def main():
             zyx, n = place(P, 1.0, rc.astype(float))
             Z.append(zyx); N.append(n); L.append(lab[pr, pc] > 127); G.append(np.full(len(rc), g))
         save(out, np.concatenate(Z), np.concatenate(N), np.concatenate(L), np.concatenate(G))
+    elif cmd == "0306b-w074":
+        # vincentl065 ink-labels-clean w074_retraced origin_label.png (classes 1 ink, 0 background ring), rows reversed
+        # onto Prodigle's claim render (label row y = render row 4899 - y), placed on Prodigle's claim mesh
+        # (render pixel (r, c) = mesh grid (r * scale, c * scale)). Every STEP-th render pixel, only where the 4 mesh
+        # nodes around it are defined. Keeps rc (render pixel) and hw so a 2D map of the same render can be scored.
+        from PIL import Image
+        Image.MAX_IMAGE_PIXELS = None
+        lab_png, md, out = sys.argv[2:5]
+        step = int(sys.argv[5]) if len(sys.argv) > 5 else 4
+        P, valid, sp = mesh(md)
+        L = np.array(Image.open(lab_png))[::-1]
+        H, W = L.shape
+        assert (H, W) == (round(P.shape[0] * sp), round(P.shape[1] * sp)), (L.shape, P.shape, sp)
+        R, C = np.mgrid[0:H:step, 0:W:step]
+        R, C = R.ravel(), C.ravel()
+        v = map_coordinates(valid.astype(np.float32), [R / sp, C / sp], order=1, mode="constant", cval=0) > 0.999
+        cls = L[R, C]
+        keep = v & ((cls == 0) | (cls == 1))
+        print("label px ink", int((L == 1).sum()), "bg", int((L == 0).sum()), "| grid points ink", int((cls == 1).sum()),
+              "bg", int((cls == 0).sum()), "| kept ink", int((keep & (cls == 1)).sum()), "bg", int((keep & (cls == 0)).sum()))
+        R, C, cls = R[keep], C[keep], cls[keep]
+        zyx, n = place(P, sp, np.stack([R, C], 1).astype(float))
+        np.savez_compressed(out, zyx=zyx.astype(np.float32), normal=n.astype(np.float32), label=(cls == 1).astype(np.uint8),
+                            group=np.zeros(len(R), np.int16), rc=np.stack([R, C], 1).astype(np.int32),
+                            hw=np.asarray([[H, W]], np.int32))
+        print(out, len(R), "ink", int((cls == 1).sum()))
     elif cmd == "0841":
         bench0841(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
     else:

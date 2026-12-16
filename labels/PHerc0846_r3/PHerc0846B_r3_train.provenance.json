@@ -1,0 +1,34 @@
+{
+  "written_at": "2026-12-16T11:34:03+00:00",
+  "tool": "vesuvius-3d-ink-labels/tools/to_stos.py",
+  "scroll": "PHerc0846B",
+  "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0846B/volumes/20250804142305-9.362um-1.2m-113keV-masked.zarr",
+  "rows": 544,
+  "points": 14093,
+  "labels": {
+    "ink": 209,
+    "no_ink": 335
+  },
+  "uncertain_dropped": 0,
+  "include_uncertain": false,
+  "volume_checked": true,
+  "volume_shape_zyx": [
+    13926,
+    7859,
+    7859
+  ],
+  "parquet_sha256": "e2cc884d75239bbf89e753cf14601fe6e489aa6d5cdb850916fe5ed0e5cc9003",
+  "inputs": [
+    {
+      "file": "PHerc0846B_r3_train.json",
+      "sha256": "5713d412ff77bff146f724f58e5fe7fc10500a048c1407f551fb75cd42438ea7",
+      "scroll": "PHerc0846B",
+      "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0846B/volumes/20250804142305-9.362um-1.2m-113keV-masked.zarr",
+      "annotator": "lift of reader-v3 (domenicor046/reader-v3, run here) on our 28-layer render of the surface (automatic, no human tracing)",
+      "exported_at": "2026-12-16T11:28:42+00:00",
+      "active_seconds": 0,
+      "app_version": "0.1.0",
+      "scribbles": 544
+    }
+  ]
+}

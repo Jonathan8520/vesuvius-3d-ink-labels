@@ -1,0 +1,10 @@
+[
+  {
+    "name": "PHerc0846A",
+    "scroll": "PHerc0846A",
+    "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0846A/volumes/20250728152254-9.362um-1.2m-113keV-masked.zarr",
+    "labels": "PHerc0846A_r3_train.parquet",
+    "resolution": 0,
+    "weight": 1.0
+  }
+]

@@ -1,0 +1,257 @@
+{
+ "map": "r3_846B.tif",
+ "settings": {
+  "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0846B/volumes/20250804142305-9.362um-1.2m-113keV-masked.zarr",
+  "tile": 512,
+  "n_tiles": 0,
+  "no_spread": true,
+  "cols": null,
+  "split": "train",
+  "t_region": 128,
+  "t_core": 160,
+  "t_bg": 70,
+  "t_near": 100,
+  "bg_dist": 15,
+  "bg_spacing": 32,
+  "edge": 64,
+  "min_tile_ink": 0.01,
+  "min_contrast": 3.0,
+  "min_len": 8,
+  "fixed_depth": 0.0,
+  "ink_runs": 8
+ },
+ "tiles": [
+  {
+   "r0": 0,
+   "c0": 2560,
+   "ink_share": 0.0182,
+   "n_ink_px": 4666,
+   "n_bg_px": 82559,
+   "bg_papyrus_share": 0.737,
+   "depth_profile": [
+    -7.07,
+    -5.45,
+    -1.72,
+    2.84,
+    6.97,
+    8.32,
+    4.4,
+    -0.7,
+    -1.63
+   ],
+   "profile_peak": 1.0,
+   "contrast": 8.32,
+   "depth": 0.0,
+   "papyrus_grey": 108.9,
+   "scribbles": {
+    "ink": 16,
+    "no_ink": 38,
+    "no_ink_dropped_dark": 5
+   }
+  },
+  {
+   "r0": 512,
+   "c0": 1536,
+   "ink_share": 0.1192,
+   "n_ink_px": 20811,
+   "n_bg_px": 91610,
+   "bg_papyrus_share": 0.816,
+   "depth_profile": [
+    0.94,
+    0.6,
+    0.33,
+    -0.32,
+    -0.8,
+    -0.76,
+    -0.7,
+    -0.39,
+    0.46
+   ],
+   "profile_peak": -4.0,
+   "contrast": 0.94,
+   "depth": 0.0,
+   "papyrus_grey": 95.5,
+   "scribbles": {
+    "ink": 63,
+    "no_ink": 45,
+    "no_ink_dropped_dark": 4
+   }
+  },
+  {
+   "r0": 512,
+   "c0": 2048,
+   "ink_share": 0.0912,
+   "n_ink_px": 13392,
+   "n_bg_px": 90335,
+   "bg_papyrus_share": 0.873,
+   "depth_profile": [
+    1.99,
+    0.92,
+    -0.71,
+    -3.08,
+    -3.61,
+    0.29,
+    6.34,
+    9.67,
+    8.35
+   ],
+   "profile_peak": 3.0,
+   "contrast": 9.67,
+   "depth": 0.0,
+   "papyrus_grey": 91.5,
+   "scribbles": {
+    "ink": 41,
+    "no_ink": 44,
+    "no_ink_dropped_dark": 1
+   }
+  },
+  {
+   "r0": 512,
+   "c0": 2560,
+   "ink_share": 0.0184,
+   "n_ink_px": 2207,
+   "n_bg_px": 89260,
+   "bg_papyrus_share": 0.804,
+   "depth_profile": [
+    -1.8,
+    2.24,
+    4.32,
+    4.03,
+    1.88,
+    -0.99,
+    -3.65,
+    -6.0,
+    -7.99
+   ],
+   "profile_peak": -2.0,
+   "contrast": 4.32,
+   "depth": 0.0,
+   "papyrus_grey": 104.4,
+   "scribbles": {
+    "ink": 20,
+    "no_ink": 40,
+    "no_ink_dropped_dark": 2
+   }
+  },
+  {
+   "r0": 1024,
+   "c0": 512,
+   "ink_share": 0.0173,
+   "n_ink_px": 0,
+   "n_bg_px": 102905,
+   "dropped": "too few ink or background pixels"
+  },
+  {
+   "r0": 1024,
+   "c0": 1024,
+   "ink_share": 0.0668,
+   "n_ink_px": 1436,
+   "n_bg_px": 95450,
+   "bg_papyrus_share": 0.826,
+   "depth_profile": [
+    6.33,
+    5.93,
+    7.77,
+    8.63,
+    4.94,
+    -0.96,
+    -4.99,
+    -7.27,
+    -9.53
+   ],
+   "profile_peak": -1.0,
+   "contrast": 8.63,
+   "depth": 0.0,
+   "papyrus_grey": 103.6,
+   "scribbles": {
+    "ink": 7,
+    "no_ink": 49,
+    "no_ink_dropped_dark": 2
+   }
+  },
+  {
+   "r0": 1024,
+   "c0": 1536,
+   "ink_share": 0.0659,
+   "n_ink_px": 929,
+   "n_bg_px": 79463,
+   "bg_papyrus_share": 0.762,
+   "depth_profile": [
+    7.32,
+    8.15,
+    5.54,
+    -1.59,
+    -8.87,
+    -10.65,
+    -7.19,
+    -2.78,
+    1.06
+   ],
+   "profile_peak": -3.0,
+   "contrast": 8.15,
+   "depth": 0.0,
+   "papyrus_grey": 100.2,
+   "scribbles": {
+    "ink": 9,
+    "no_ink": 36,
+    "no_ink_dropped_dark": 6
+   }
+  },
+  {
+   "r0": 1024,
+   "c0": 2048,
+   "ink_share": 0.1109,
+   "n_ink_px": 9790,
+   "n_bg_px": 97954,
+   "bg_papyrus_share": 0.773,
+   "depth_profile": [
+    22.52,
+    20.53,
+    18.18,
+    14.8,
+    13.53,
+    17.5,
+    24.66,
+    30.7,
+    33.13
+   ],
+   "profile_peak": 4.0,
+   "contrast": 33.13,
+   "depth": 0.0,
+   "papyrus_grey": 91.9,
+   "scribbles": {
+    "ink": 28,
+    "no_ink": 45,
+    "no_ink_dropped_dark": 4
+   }
+  },
+  {
+   "r0": 1024,
+   "c0": 2560,
+   "ink_share": 0.0395,
+   "n_ink_px": 8691,
+   "n_bg_px": 82147,
+   "bg_papyrus_share": 0.809,
+   "depth_profile": [
+    10.03,
+    9.11,
+    6.77,
+    3.73,
+    2.11,
+    4.07,
+    7.94,
+    9.35,
+    7.32
+   ],
+   "profile_peak": -4.0,
+   "contrast": 10.03,
+   "depth": 0.0,
+   "papyrus_grey": 103.5,
+   "scribbles": {
+    "ink": 25,
+    "no_ink": 38,
+    "no_ink_dropped_dark": 5
+   }
+  }
+ ]
+}
