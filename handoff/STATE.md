@@ -1,6 +1,6 @@
-# État au 16/12/2026 (mis à jour en soirée)
+# État au 16/12/2026 (mis à jour l'après-midi)
 
-## Mis à jour le 16/12 au soir
+## Mis à jour le 16/12
 
 - Correction de lignée sur `main` (`7cbc711`) : les modèles des Chen derrière nos étiquettes 846A (corpus `mix28`,
   HercUeNet `d671acd`) ont vu 2 des 3 segments de test de 0841 et 1447 w060 ; pas 846B.
@@ -21,8 +21,11 @@
 
 ## Ce qui est fait et publié
 
-Dépôt public `Jonathan8520/vesuvius-3d-ink-labels`, `main` = commit `72acabe` (tout le travail). La branche
-`claude/amazing-goodall-qvlbby` = `main` + ce dossier `handoff/`.
+Dépôt public `Jonathan8520/vesuvius-3d-ink-labels`, `main` = commit `7cbc711` (tout le travail de v1). La branche
+`claude/amazing-goodall-qvlbby` = `main` + ce dossier `handoff/` (jamais à fusionner dans `main`) + le code et les
+étiquettes de 1b (`kaggle/train_1b.py`, `labels/PHerc0846_r3/`, outils `build_r3_labels.py`, `gap_share.py`,
+`mesh_orientation.py`, `render_surface_volume.py`, `score_map_points.py`, `make_eval_points.py` étendu), à porter
+dans `main` avec l'accord de Jonathan.
 
 - `labels/PHerc0846A_prizesheet/` : 936 + 284 gribouillis 3D encre / pas encre (format stos), automatiques, tirés
   de la carte 2D des Chen, profondeur mesurée dans le CT (+7,5 niveaux de gris à d = 0…+1 voxel).

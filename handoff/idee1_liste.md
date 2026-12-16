@@ -4,9 +4,10 @@ Variante 1b (accord de Jonathan le 16/12) : l'élève 3D (départ Lift9 v8b) app
 sur deux surfaces de PHerc0846 (846A et 846B), avec le même rappel que ft846a. Plus aucune étiquette des Chen ni
 aucun poids ft846a. 846B passe de test (v1) à entraînement.
 
-**Amendement du 16/12 (après les cartes du professeur, avant tout entraînement, 0306B non touché).** La règle
+**Amendement du 16/12 (après les cartes du professeur, avant tout entraînement, aucune sortie de modèle sur 0306B).** La règle
 commitée dans `8ef97ac` ne tenait pas sur les données d'entraînement (détail et chiffres dans le journal) :
-profondeur par le CT instable d'une tuile à l'autre, 39 traits d'encre en tout, mise de côté vide (846A : 0 tuile
+profondeur par le CT instable d'une tuile à l'autre, 39 traits d'encre à l'entraînement (44 avec la mise de
+côté), mise de côté vide (846A : 0 tuile
 avec 1 % d'encre ; 846B : bande de 487 px, plus étroite qu'une tuile). Changements : étiquettes posées sur le
 maillage (d = 0) avec des segments d'encre en plus des lignes centrales ; plus de mise de côté ni de choix
 d'étape (l'élève est la dernière étape, fixée d'avance) ; arrêt (c) jugé sur 0841 et 1447, qui restent des
@@ -20,7 +21,14 @@ résultats secondaires déclarés comme déjà regardés. Le reste est inchangé
    8,64 µm, couche k à ((n − 1)/2 − k) voxels le long de la normale **sortante** (convention de l'équipe, vérifiée
    sur 8 segments de 6 rouleaux ; sens de la normale par `tools/mesh_orientation.py`). Commandes :
    846A `--slices 28 --first -13.5 --sign -1` ; 846B `--slices 28 --first -13.5 --sign 1` ; 0306B (passage final)
-   `--slices 31 --first -15 --sign 1`.
+   `--slices 31 --first -15 --sign 1`. Secondaires (précisé le 16/12, avant tout entraînement) : 0841, maillages
+   9,366 µm des 3 segments du banc, `--slices 28 --sign -1`, fenêtres `--window` 1400 3380 2468 3915 (w00),
+   601 3358 1401 2848 (`20260220214732`), 868 1781 2202 3115 (`20260221022814`) ; 1447, `tifxyz` de w058 et w060,
+   `--slices 31 --sign -1`, fenêtres 2676 4512 480 4625 et 488 4141 1184 4385. Fenêtre = boîte des points de test
+   + 192 px (`tools/make_eval_points.py 0841-rc` et `1447-rc`). Sens : normale sortante sur 75 à 85 % des nœuds de
+   chaque maillage ; dans les fenêtres, 98,5 à 100 % avec l'axe au centre de la section du rouleau (niveau 5 du
+   scan) ; w00 est le maillage du segment d'équipe `PHerc0841_20260220213127` (même `x.tif`) déjà vérifié contre le
+   rendu de l'équipe. Maillages de 1447 entre z 11 000 et 14 500, sous le tiers réservé (z ≥ 16 198).
 2. **Surfaces d'entraînement.** 846A : `PRIZESHEET_11_16` (maillage des Chen, `x.tif` sha256 `832520a7…`), scan
    `20250728152254`. 846B : `z11lasagna` de vincentl065 (`x.tif` sha256 `ef2cb04c…`), scan `20250804142305`.
 3. **Étiquettes** (amendé) : `tools/build_r3_labels.py --n-tiles 0 --no-spread --fixed-depth 0 --ink-runs 8`, autres
@@ -54,12 +62,19 @@ résultats secondaires déclarés comme déjà regardés. Le reste est inchangé
      comble (`tools/gap_share.py`, non donnée si l'intervalle de reader-v3 − v8b contient 0). Note : reader-v3 est
      noté au pixel (2D), les modèles 3D au maximum sur ±4 voxels.
    - **Lecture imposée :** « l'élève 3D se rapproche-t-il de son professeur sur un rouleau qu'aucun maillon n'a
-     vu (selon les sources publiées) ». Pas une preuve indépendante : les étiquettes de w074 favorisent les modèles
+     vu (selon les sources publiées ; seule la géométrie du maillage 846A a été choisie par les Chen, sans valeur
+     d'encre) ». Pas une preuve indépendante : les étiquettes de w074 favorisent les modèles
      proches de reader-v3 (point d1).
    - **Secondaires, déjà regardés :** PHerc0841 (banc PR #2877, 3 segments) et PHerc1447 (w058, w060), v8b et
-     l'élève (les chiffres de l'arrêt (c)), plus reader-v3 au passage final. Déclarés comme déjà regardés : leurs
+     l'élève (les chiffres de l'arrêt (c), calculés par le noyau), plus reader-v3 (précisé le 16/12) : après le
+     noyau et quelle que soit l'issue de (c), sur CPU, rendus de la règle 1, carte `--direction forward`, puis
+     `tools/score_map_points.py 'r3_0841_g{g}.tif' pts_0841_rc.npz …` (de même pour 1447) avec `--ok-from` les
+     sorties v8b et élève du noyau, `compare_models` et `gap_share` comme pour 0306B. Points : les ensembles déjà
+     utilisés, inchangés (mêmes zyx, étiquettes et groupes, vérifié), plus le pixel de rendu de chaque point
+     (`0841-rc` : distance point-pixel ≤ 0,77 voxel, médiane 0,4 ; `1447-rc` : 0 ; 66 points de 1447 w058 dont le
+     gabarit de normale touche un trou ne sont pas notés pour reader-v3). Déclarés comme déjà regardés : leurs
      chiffres v1 sont publiés. Le corpus mix28 des Chen contenait 2 des 3 segments de 0841 et 1447 w060 ; il n'est
-     pas dans la chaîne de 1b.
+     pas dans la chaîne de 1b. reader-v3 sur 0306B, lui, seulement si (c) le permet, dans le passage final.
    - Images avant/après sur 0306B, 0841 et 1447 avec les réglages figés de v1, faites après les chiffres, sans
      changer aucun choix.
 
@@ -68,7 +83,7 @@ résultats secondaires déclarés comme déjà regardés. Le reste est inchangé
 | maillon | rôle | rouleaux vus à l'entraînement | source | 0306B ? |
 |---|---|---|---|---|
 | Lift9 v8b | poids de départ | étiquettes reader-v2-labels portées en 3D (0139, 0814, 0500P2, 0009B, 0343P, 0172) ; gribouillis humains stos de 1667, 0139, Paris4, 0009B, 0500P2 ; Tier-2 0139 et 0500P2 ; validation 0814 seulement | README GitHub `andreBurnt/stos-9um-3d-ink` (Method, Data split policy), `reserved_regions.json`, `scripts/build_tier1_replay.py` | non |
-| `scrollprize/stos` | base de v8b | 1667, 0139, Paris4, 0814, 0009B, 0500P2 (initialisation non documentée) | fiche HF ; `manifest.json` du bucket stos | non |
+| `scrollprize/stos` | base de v8b et professeur Tier-2 de v8b | 1667, 0139, Paris4, 0814, 0009B, 0500P2 (initialisation non documentée) | fiche HF ; `manifest.json` du bucket stos | non |
 | reader-v2-labels | étiquettes de v8b | 70 cartes : 66 de l'équipe sur les scans 2,2–2,4 µm de 0139, 0814, 0500P2, 0009B, 0343P ; 4 cartes même scan pour 0172 (`timesformer_scroll5_july_retreat`) | fiche HF et `manifest.csv` de `domenicor046/reader-v2-labels` | non |
 | modèle 2 µm de l'équipe (`ink_canonical_2um`) | a fait les 66 cartes de 0139, 0814, 0500P2, 0009B, 0343P (nom de recette `new_canon_autoresearch_recipe` dans les fichiers) | non publié | fiche HF ; S3 : 0306B n'a aucun scan à ~2 µm | ne peut pas l'avoir lu à 2 µm |
 | reader-v3 | professeur (lancé par nous sur 846A et 846B) | reader-v2 continué sur des tuiles plus grandes, mêmes données : 0139, 1667, Paris4, 0814, 0009B, 0343P, 0500P2, 0172 | README GitHub `DomRusso2/reader-v3` ; `target_batch_counts` et `description` du point de contrôle | non |
@@ -79,7 +94,7 @@ résultats secondaires déclarés comme déjà regardés. Le reste est inchangé
 | **étiquettes 1b** | données d'entraînement | **846A** (`PRIZESHEET_11_16`) et **846B** (`z11lasagna`), cartes reader-v3 faites par nous | ce fichier | non |
 | maillage 846A (Chen) | géométrie des étiquettes | 846A ; feuille choisie par les Chen, sans doute guidés par leurs cartes (modèles mix28, qui ont vu 0306B) : géométrie seulement, aucune valeur d'encre des Chen n'entre dans 1b | Drive public des Chen ; sha256 vérifiées ; HercUeNet `d671acd` | non (maillage) ; lecture qui a guidé : modèles des Chen |
 | maillage 846B (vincentl065) | géométrie des étiquettes | 846B ; v1.1 gardée à gauche, hors de la fenêtre des lettres et sous les traits que v1.1 « lit mieux » (lecture non précisée) | `meta.json` du maillage | non (maillage) ; lecture qui a guidé : inconnue |
-| rappel | données d'entraînement | gribouillis humains stos de 1667, 0139, Paris4, 0009B, 0500P2 | `docs/report.md` | non |
+| rappel | données d'entraînement | gribouillis humains stos de 1667, 0139, Paris4, 0009B, 0500P2 | `manifest.json` du bucket stos, lu par `tools/make_replay.py` ; `docs/report.md` | non |
 
 Exclus : nos étiquettes 846A v1 et les poids ft846a et wise05 ; tous les modèles des Chen (leur `mix28` contient
 `p306b_letters`, une feuille 0306B du 4/11, HercUeNet `d671acd`, `utils/mix6.py`) ; v8-in et ses dérivés (A-hn,
@@ -128,14 +143,50 @@ inversion) : le sens est établi par les contrôles d'alignement (Vérifications
   l'entraînement de Prodigle et textes : en cours. Corrections reportées ici (hash de reader-v3, sources des lignes
   timesformer et modèle 2 µm, réserves sur les maillages, mise de côté vide qui a mené à l'amendement).
 
+## b. Affirmations publiques prévues et leur source (chacune relue le jour du texte)
+
+- « Aucun maillon de la chaîne 1b n'a vu 0306B, selon les sources publiées » : tableau a, colonne source de chaque
+  ligne (relu deux fois le 16/12, sources locales et en ligne).
+- « 846, 0306B et 0841 ne sont ni éligibles First Letters ni volumes du Grand Prix 2027 ; 1447 en est un, lu
+  seulement sous z 16 198 » : `prizeEligibility.json` de villa (lu en ligne le 16/12), `docs/preregistration.md`,
+  `meta.json` des maillages 1447 (z ≤ 14 500).
+- « Étiquettes de test : `w074_retraced` de vincentl065, à 2,586 mm au moins de l'entraînement de Prodigle » :
+  `provenance.json` du jeu HF `vincentl065/herculaneum-ink-labels` ; `ez_training_tiles.npz`, `ez_zone.json` et
+  `exclusion_audit_v7.py` de Prodigle ; calcul dans `handoff/checks/2026-12-16/`.
+- « Notre rendu et notre inférence reproduisent la carte reader-v3 de l'équipe (r = 0,974 et 0,962) » : section
+  Vérifications ; cartes de l'équipe sur S3.
+- « Porter des cartes 2D en 3D a déjà échoué sur des rouleaux non vus (Lift9 v12) » : README de
+  `andreBurnt/stos-9um-3d-ink`, ligne 531.
+- Divulgation IA et limites (points d1 à d3) dans chaque texte.
+
+## c. Chiffres et fichier d'où chacun est copié
+
+- v8b 58,30 (0841), 53,72 (1447), 57,57 (846B) : `macro_band_max_auc` de `results/eval_baseline/results_0841.json`
+  et `results/eval_baseline/results_846A_846B_1447.json` ; mêmes valeurs dans `V8B_REF` de `kaggle/train_1b.py`.
+- Écarts ft846a et wise05 contre v8b : `results/bootstrap/*_vs_v8b.json`.
+- Étiquettes 1b (traits, points, tuiles, sha256) : `labels/PHerc0846_r3/*_tiles.json`, `*.provenance.json`, parquets.
+- Points 0306B (51 158, 13 851 d'encre, z 9037 à 9764) : sortie de `tools/make_eval_points.py 0306b-w074`,
+  recomptée par une relecture.
+- Distance à Prodigle (2,586 ; 2,69 ; 2,93 ; 2,571 sans inversion) : `handoff/checks/2026-12-16/overlap-independent/
+  overlap_result.json` ; contrôles de placement : `rowflip_result.json` du même dossier.
+- Points 0841 et 1447 avec pixel de rendu (correspondance, fenêtres, 66 points sans gabarit) : sortie de
+  `make_eval_points.py 0841-rc` et `1447-rc`, recopiée dans la règle 1 et la règle 8 ; sens des maillages :
+  `handoff/checks/2026-12-16/orient_window.py`.
+- Arrêt (a) (r = 0,706 et 0,572) : `handoff/checks/2026-12-16/cmp_ref846a.py` sur nos cartes (gardées hors dépôt).
+- Lift9 v12 (−2,58 [−4,37 ; −0,72] ; −0,38) : README de Lift9, ligne 531.
+- Profondeurs v1 : `labels/PHerc0846A_prizesheet/depth_tiles.json` ; essai de la règle commitée : sorties
+  `*_tiles.json` de l'essai (hors dépôt), recomptées par une relecture.
+
 ## d. Ce qui peut rendre le résultat faux ou trompeur
 
 1. Les étiquettes de w074 suivent l'image du prix (TRACE v3B × A-hn), et A-hn a appris d'étiquettes machine qui
    moyennent v8-in, reader-v3, reader-v2 et TRACE v3B ailleurs sur 0306B : elles favorisent les modèles proches de
    reader-v3, et 1b apprend de reader-v3. Un gain sur 0306B peut en venir en partie. Parade : reader-v3 noté sur les
    mêmes points, lecture « se rapproche de son professeur », jamais « preuve indépendante ».
-2. Le fond de w074 est un anneau de 0,3 mm autour des traits : le test mesure la netteté des bords, pas les fausses
-   alarmes loin du texte ; une seule ligne de 11 lettres, intervalle large. À déclarer.
+2. Le fond de w074 est un anneau autour des traits (distance au trait le plus proche : médiane 0,29 mm, 95 % sous
+   0,53 mm, au plus 0,73 mm ; mesuré sur `origin_label.png`) : le test mesure la netteté des bords, pas les fausses
+   alarmes loin du texte. Une seule ligne de texte étiquetée (3,6 mm de haut), donc intervalle large. Déclaré dans
+   tout texte public.
 3. Fuite ou mauvais placement : vérifiés ci-dessus (tableau, distance à l'entraînement de Prodigle, placement par le
    CT seul). Reste possible : une erreur dans notre code d'évaluation ; parade : v8b doit retrouver sur 0841 et 1447
    ses chiffres de v1 (58,30 et 53,72) à 0,2 point près avant toute lecture du chiffre 0306B.
@@ -167,8 +218,11 @@ inversion) : le sens est établi par les contrôles d'alignement (Vérifications
   mis de côté : 0 tuile (encre < 1 %). 846B < 2586 : 6 tuiles, 4 gardées, profondeurs +3, −1, −3, +4 ; 9 traits
   d'encre (320 points). 846B mis de côté (≥ 2736) : 2 tuiles, 5 traits d'encre. Diagnostic (profils bruts, sans le
   filtre papyrus, d = −6…+6) : le pic du CT sous l'encre du professeur va de d = −5 à +2 selon la tuile, filtre ou
-  pas ; le CT ne donne pas de profondeur stable pour cette carte (v1, avec la carte des Chen : +0,6 à +0,9 sur la
-  plupart des tuiles). Les règles 3, 4, 6 et l'arrêt (b) ne tenaient donc pas : amendement (en tête de fichier).
+  pas ; le CT ne donne pas de profondeur stable pour cette carte. (v1, avec la carte des Chen, n'était pas plus
+  stable par tuile : pic de −3,0 à +1,8 sur les 12 tuiles mesurées, 6 autres à 0,6 par défaut,
+  `labels/PHerc0846A_prizesheet/depth_tiles.json` ; seul le profil d'ensemble était net, +7,5 à d = 0…+1.) Les
+  règles 3, 4 et 6 ne tenaient donc pas ; l'arrêt (b) passait (8 tuiles sur 15, 4 sur 6) mais ne voyait pas cette
+  instabilité : amendement (en tête de fichier).
 - 16/12, étiquettes amendées (d = 0, segments d'encre) : 846A 14 tuiles sur 16, 442 traits d'encre (10 013 points),
   396 sans encre (10 566) ; 846B 8 tuiles sur 9, 209 traits d'encre (4 682 points), 335 sans encre (9 411). Pour
   comparaison, v1 : 936 traits, 25 568 points.

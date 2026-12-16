@@ -42,7 +42,14 @@ meilleurs même si personne n'atteint le seuil (10 lettres lisibles dans 5 roule
 4. Livrables : `docs/3d_ink_prize.md` (méthode, lignée, zones d'entraînement, commande), script, brouillon des
    réponses au formulaire pour Jonathan.
 
-## Soumissions (décidé par Jonathan le 16/12 : une seule fois, à la fin)
+**Mise à jour du 16/12 après-midi :** l'option 1 est devenue l'idée 1, variante 1b (`handoff/idee1_liste.md`,
+qui remplace `docs/preregistration_v2.md` pour l'instant ; une copie publique dans `docs/` est à prévoir avant le
+texte). 0841 et 1447 ne sont plus des rouleaux inconnus (corpus mix28 des Chen, puis arrêt (c) de 1b) : ce sont
+des résultats secondaires déjà regardés ; le test de 1b est PHerc0306B w074. Le post Discord et le formulaire
+sont déjà partis (Jonathan, 16/12), avec une correction : voir `submission_drafts.md` et `STATE.md`. Le plan
+ci-dessous est gardé comme historique.
+
+## Soumissions (décidé par Jonathan le 16/12 : une seule fois, à la fin ; dépassé, voir la mise à jour plus haut)
 
 - Progress Prize de décembre : UN seul formulaire, envoyé par Jonathan au plus tard le 30/12 (marge d'un jour), avec
   le travail actuel + les résultats de l'option 1, bons ou mauvais. Si l'option 1 n'est pas finie le 29/12, préparer

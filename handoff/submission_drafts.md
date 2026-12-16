@@ -43,12 +43,15 @@ Thanks to Jeff & David Chen, andreBurnt, vincentl065, YoussefMoNader and the vil
 
 ## Correction du 16/12 (lignée des étiquettes 846A), publiée par Jonathan le 16/12
 
-État publié (fait par Jonathan le 16/12, d'après son message) :
-- Discord #robots : le post d'origine a été **modifié** (pas de réponse dans le fil) : « Other scrolls » à la
-  place de « unseen », plus une ligne « Correction (Dec 16) ». La réponse de fil ci-dessous n'a donc pas été postée
-  telle quelle ; elle reste ici comme source du contenu.
-- Formulaire : une réponse ne peut pas être modifiée. Jonathan a envoyé une **2e réponse**, marquée
-  « CORRECTION … please use this one instead », avec le champ 5 corrigé ci-dessous.
+État publié, d'après le message de Jonathan du 16/12 (ses mots) : « le post #robots a été modifié (pas de réponse
+dans le fil) avec « Other scrolls » et une ligne « Correction (Dec 16) » ; le formulaire ne permet pas de modifier
+une réponse, donc j'ai envoyé une 2e réponse marquée « CORRECTION … please use this one instead » ».
+- Discord #robots : la réponse de fil ci-dessous n'a donc pas été postée telle quelle ; elle reste ici comme
+  source du contenu. Le texte exact du post modifié n'est pas recopié ici (non fourni).
+- Formulaire : le contenu exact de la 2e réponse n'est pas recopié ici (non fourni) ; le brouillon de champ 5
+  ci-dessous en est la source probable, sans certitude.
+- Arrondi à corriger dans tout texte futur : borne haute 0841 ft846a = +1,449 (`results/bootstrap/
+  0841_ft_vs_v8b.json`), soit **+1,4** et non +1,5 (le post publié dit +1.5).
 
 Commit sur `main` : `7cbc711` (rapport section 7, README, README des étiquettes, note datée dans la pré-inscription).
 Vérifié le 16/12 : HercUeNet commit `d671acd` (`utils/mix6.py`, corpus par défaut `mix28`, `PRIZE_SHEET =
@@ -56,7 +59,7 @@ Vérifié le 16/12 : HercUeNet commit `d671acd` (`utils/mix6.py`, corpus par dé
 config de `reader-v3.pth` (sha256 `ea405417…efe984d8a`) ; fiche `YoussefMoNader/ink-8um-v8in` ; nombres de points
 recopiés de `results/train_846a/eval_final_results.json`.
 
-### Réponse dans le fil #robots (en anglais, à coller telle quelle)
+### Réponse dans le fil #robots (non postée ; source du contenu de la modification)
 
 AI disclosure: run and written by Claude (Anthropic, Claude Opus 5.5) via Claude Code, directed by Jonathan8520, posted with his approval. Model output; treat it as a proposal to verify.
 

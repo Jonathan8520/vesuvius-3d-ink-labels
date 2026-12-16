@@ -4,6 +4,9 @@ usage: python score_map_points.py MAP.tif POINTS.npz OUT.npz [--ok-from EVAL.npz
 
 POINTS.npz is a tools/make_eval_points.py set with rc (N, 2) render pixels and hw (1, 2) render size (0306b-w074
 keeps them). MAP.tif must be the map of that same render (same H x W, pixel (r, c) = mesh grid (r, c) * scale).
+Sets with several segments (0841-rc, 1447-rc) also keep win (G, 4) = r0 r1 c0 c1, the window rendered for segment
+g, and rc_ok: then MAP is a pattern with {g} (e.g. r3_0841_g{g}.tif), map g must be (r1 - r0) x (c1 - c0), and a
+point also needs rc_ok.
 OUT.npz has the fields of a tools/eval_points.py output (logits (9, N) with the map value repeated on the 9 normal
 offsets, so its point and band-max scores are both the map value at the pixel; ok; label; group; zyx), so
 tools/compare_models.py and tools/gap_share.py can pair it with the 3D models. ok = pixel inside the render (map > 0)
@@ -31,13 +34,23 @@ def main():
     ap.add_argument("--ok-from", nargs="*", default=[])
     ap.add_argument("--name", default="map")
     a = ap.parse_args()
-    M = tifffile.imread(a.map)
     d = np.load(a.points)
-    H, W = (int(v) for v in d["hw"][0])
-    assert M.shape == (H, W), (M.shape, H, W)
     rc = d["rc"]
-    v = M[rc[:, 0], rc[:, 1]].astype(np.float32)
-    ok = v > 0
+    if "win" in d.files:
+        v = np.zeros(len(rc), np.float32)
+        for g, (r0, r1, c0, c1) in enumerate(d["win"]):
+            M = tifffile.imread(a.map.format(g=g))
+            assert M.shape == (r1 - r0, c1 - c0), (g, M.shape, (r0, r1, c0, c1))
+            m = d["group"] == g
+            assert (rc[m, 0] >= r0).all() and (rc[m, 0] < r1).all() and (rc[m, 1] >= c0).all() and (rc[m, 1] < c1).all()
+            v[m] = M[rc[m, 0] - r0, rc[m, 1] - c0]
+        ok = (v > 0) & d["rc_ok"].astype(bool)
+    else:
+        M = tifffile.imread(a.map)
+        H, W = (int(x) for x in d["hw"][0])
+        assert M.shape == (H, W), (M.shape, H, W)
+        v = M[rc[:, 0], rc[:, 1]].astype(np.float32)
+        ok = v > 0
     for f in a.ok_from:
         e = np.load(f)
         assert len(e["ok"]) == len(v) and np.allclose(e["zyx"], d["zyx"]), f"{f}: not the same point set"

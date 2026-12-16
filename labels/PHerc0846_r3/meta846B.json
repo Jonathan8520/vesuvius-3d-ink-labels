@@ -1,4 +1,4 @@
 {"scroll": "PHerc0846B", "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0846B/volumes/20250804142305-9.362um-1.2m-113keV-masked.zarr",
  "voxel_size_um": 9.362, "volume_shape_zyx": [13926, 7859, 7859], "id_prefix": "846B-r3",
  "annotator": "lift of reader-v3 (domenicor046/reader-v3, run here) on our 28-layer render of the surface (automatic, no human tracing)",
- "source": "z11lasagna tifxyz mesh (vincentl065 ink-labels-clean, CC BY-NC 4.0), surface volume by tools/render_surface_volume.py, reader-v3 forward map by villa ink_detection.inference.infer; depth from the CT contrast profile"}
+ "source": "z11lasagna tifxyz mesh (vincentl065 ink-labels-clean, CC BY-NC 4.0), surface volume by tools/render_surface_volume.py, reader-v3 forward map by villa ink_detection.inference.infer; placed on the mesh (d = 0, --fixed-depth 0); the CT contrast profile is measured and reported in the tiles JSON, not used"}

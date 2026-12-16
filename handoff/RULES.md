@@ -9,6 +9,9 @@ Citées telles quelles :
 - « Mêmes règles : commits au seul nom de Jonathan8520 <103694268+Jonathan8520@users.noreply.github.com>, sans
   Co-Authored-By ni Claude-Session, sans réécrire l'historique. »
 - « N'écris nulle part que l'encre de 846A est invisible à l'œil. […] Écris seulement ce que tu as mesuré. »
+- Exception à « Pas de sous-agents », donnée par Jonathan le 16/12 : « je te met en ultracode si besoin » puis
+  « Ok continue défoule toi vérifie tout au moins 2 fois » : sous-agents et workflows permis pour vérifier, chaque
+  point au moins deux fois. Les autres règles ne changent pas.
 
 Et aussi :
 

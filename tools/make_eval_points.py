@@ -19,6 +19,14 @@
                                                    <segment>/labels/{inklabels,supervision,validation}/{zarr.json,c00}
                                                    (level 0 of the organisers' sharded Zarr v3 labels). RENDER_OUT
                                                    gets every 2nd defined grid point of the 3 segments, for pictures.
+  0841-rc DIR PTS.npz OUT.npz [MARGIN]             the 0841 set (same points, same order, checked) with, for each
+  1447-rc W058_DIR W060_DIR PTS.npz OUT.npz [MARGIN]  point, its pixel rc in the render of its segment's mesh
+                                                   (tools/render_surface_volume.py: 9.366 um mesh for 0841, the
+                                                   8.64 um tifxyz for 1447), hw = full render size per segment, win =
+                                                   render window per segment (box of its points + MARGIN px, default
+                                                   192, clipped), rc_ok = the pixel and its normal stencil lie between
+                                                   defined nodes (as in the render), rc_err = distance in voxels from
+                                                   the point to the 3D position of its render pixel
 """
 import sys, json, numpy as np, tifffile
 from scipy.ndimage import map_coordinates, gaussian_filter
@@ -137,6 +145,48 @@ def bench0841(root, out, render_out=None):
         print(render_out, sum(len(r) for r in RZ), "render points")
 
 
+def render_px(P, valid, sc, gy, gx):
+    """Render pixel of fractional grid positions (gy, gx), as tools/render_surface_volume.py lays it out (pixel (r, c)
+    = grid (r * sc, c * sc)): rc, rc_ok (pixel and its +-0.5 px stencil between defined nodes) and the 3D position of
+    that pixel (zyx, P with 0 at undefined nodes)."""
+    r, c = np.rint(gy / sc).astype(np.int64), np.rint(gx / sc).astype(np.int64)
+    vg = valid.astype(np.float32)
+    ok = np.ones(len(r), bool)
+    for dr, dc in ((0, 0), (0.5, 0), (-0.5, 0), (0, 0.5), (0, -0.5)):
+        ok &= map_coordinates(vg, [(r + dr) * sc, (c + dc) * sc], order=1, mode="constant", cval=0) > 0.999
+    P0 = np.where(valid[..., None], P, 0.0)
+    q = np.stack([map_coordinates(P0[..., k], [r * sc, c * sc], order=1, mode="nearest") for k in range(3)], -1)
+    return np.stack([r, c], 1), ok, q
+
+
+def with_rc(pts, out, per_group, margin):
+    """per_group[g] = (P zyx grid, valid, scale, candidate zyx (M, 3), candidate grid y, grid x). Each point of group g
+    is matched to its candidate (exact rebuild: distance < 1e-3 voxel asserted), then to its render pixel."""
+    from scipy.spatial import cKDTree
+    d = np.load(pts)
+    Z, grp = d["zyx"].astype(np.float64), d["group"]
+    RC = np.zeros((len(Z), 2), np.int32); OK = np.zeros(len(Z), bool); ERR = np.zeros(len(Z), np.float32)
+    HW, WIN = [], []
+    for g, (P, valid, sc, cand, gy, gx) in enumerate(per_group):
+        m = grp == g
+        keep = np.isfinite(cand).all(1)
+        cand, gy, gx = cand[keep], gy[keep], gx[keep]
+        dist, i = cKDTree(cand).query(Z[m])
+        assert dist.max() < 1e-3, (g, float(dist.max()))
+        assert len(np.unique(i)) == m.sum(), (g, "two points on one candidate")
+        rc, ok, q = render_px(P, valid, sc, gy[i], gx[i])
+        H, W = int(round(P.shape[0] / sc)), int(round(P.shape[1] / sc))
+        RC[m], OK[m], ERR[m] = rc, ok, np.linalg.norm(q - Z[m], axis=1)
+        lo, hi = rc.min(0) - margin, rc.max(0) + 1 + margin
+        WIN.append([max(0, lo[0]), min(H, hi[0]), max(0, lo[1]), min(W, hi[1])]); HW.append([H, W])
+        print("group", g, "points", int(m.sum()), "match max", float(dist.max()), "render", (H, W), "window", WIN[-1],
+              "rc_ok", int(ok.sum()), "rc_err max", round(float(ERR[m].max()), 3), "median",
+              round(float(np.median(ERR[m])), 3))
+    np.savez_compressed(out, **{k: d[k] for k in d.files}, rc=RC, hw=np.asarray(HW, np.int32),
+                        win=np.asarray(WIN, np.int32), rc_ok=OK, rc_err=ERR)
+    print(out, len(Z), "points with rc")
+
+
 def main():
     cmd = sys.argv[1]
     if cmd == "846a-scribbles":
@@ -226,6 +276,33 @@ def main():
         print(out, len(R), "ink", int((cls == 1).sum()))
     elif cmd == "0841":
         bench0841(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
+    elif cmd == "0841-rc":
+        root, pts, out = sys.argv[2:5]
+        margin = int(sys.argv[5]) if len(sys.argv) > 5 else 192
+        per = []
+        for seg in SEG0841:  # candidates: every 2.403 um grid node in the tiles, mapped as bench0841 does
+            xyz24, s24 = xyz_mesh(f"{root}/{seg}/mesh_2.403um.tifxyz")
+            xyz9, s9 = xyz_mesh(f"{root}/{seg}/mesh_9.366um.tifxyz")
+            H, W = xyz24.shape[:2]
+            H9, W9 = xyz9.shape[:2]
+            tiles = np.zeros((H, W), bool)
+            for y, x in TILES0841[seg]:
+                tiles[y:y + 104, x:x + 104] = True
+            iy, ix = np.nonzero(tiles)
+            g9y, g9x = (iy + 0.5) * (H9 / H) - 0.5, (ix + 0.5) * (W9 / W) - 0.5
+            cand = bilinear_nan(xyz9, g9y, g9x)[:, ::-1]
+            P9, valid9, sc9 = mesh(f"{root}/{seg}/mesh_9.366um.tifxyz")
+            per.append((P9, valid9, 1.0 / sc9, cand, g9y, g9x))
+        with_rc(pts, out, per, margin)
+    elif cmd == "1447-rc":
+        dirs, pts, out = sys.argv[2:4], sys.argv[4], sys.argv[5]
+        margin = int(sys.argv[6]) if len(sys.argv) > 6 else 192
+        per = []
+        for d in dirs:  # candidates: every defined tifxyz node (the 1447 points are nodes, place() at integer rc)
+            P, valid, sp = mesh(f"{d}/tifxyz")
+            gy, gx = np.nonzero(valid)
+            per.append((P, valid, 1.0 / sp, P[gy, gx], gy.astype(float), gx.astype(float)))
+        with_rc(pts, out, per, margin)
     else:
         raise SystemExit(__doc__)
 
