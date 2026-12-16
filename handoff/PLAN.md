@@ -2,7 +2,7 @@
 
 Jonathan veut viser haut. Rester honnête : ne rien promettre, tout mesurer, tout publier.
 
-## Option 1 : un modèle meilleur sur les rouleaux inconnus (avant le 31/12, 2e soumission de décembre)
+## Option 1 : un modèle meilleur sur les rouleaux inconnus (avant le 31/12)
 
 But : un gain sur PHerc0841 et PHerc1447 avec un intervalle au-dessus de zéro, pas seulement sur le 846. C'est ce
 que le jury demande (« diverse real data, not one cherry-picked region »).
@@ -42,6 +42,11 @@ meilleurs même si personne n'atteint le seuil (10 lettres lisibles dans 5 roule
 4. Livrables : `docs/3d_ink_prize.md` (méthode, lignée, zones d'entraînement, commande), script, brouillon des
    réponses au formulaire pour Jonathan.
 
-## À faire par Jonathan (rappel)
+## Soumissions (décidé par Jonathan le 16/12 : une seule fois, à la fin)
 
-Poster le texte Discord dans #robots et envoyer le formulaire du Progress Prize de décembre, dès que possible.
+- Progress Prize de décembre : UN seul formulaire, envoyé par Jonathan au plus tard le 30/12 (marge d'un jour), avec
+  le travail actuel + les résultats de l'option 1, bons ou mauvais. Si l'option 1 n'est pas finie le 29/12, préparer
+  quand même le texte avec ce qui existe : ne jamais rater la date.
+- 3D Ink Detection Prize : formulaire à part, avant le 10/01/2027.
+- Conseillé à Jonathan, à lui de décider : poster déjà sur Discord (#robots) pour dater le travail.
+- Préparer pour Jonathan les textes Discord et formulaire mis à jour ; il les envoie lui-même.
