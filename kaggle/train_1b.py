@@ -48,8 +48,22 @@ GATE_SETS = ("0841", "1447")  # human labels on other scrolls, already looked at
 STEP = 1500       # the student is the last EMA checkpoint, fixed before training (no step selection)
 GO_MEAN = 0.005   # stop (c): go only if the student beats v8b by >= 0.5 point on the mean of 0841 and 1447 ...
 GO_FLOOR = -0.01  # ... and is not more than 1 point below v8b on either of them
-V8B_REF = {"0841": 0.5830334567261458, "1447": 0.5371857761162886}
-PTS_SHA = {"0841": "ab065ff1", "1447": "7081a02a", "0306B_w074": "40793e5d"}  # sha256 prefixes of the point sets  # results/eval_baseline (d-point 3: within 0.2 pt)
+V8B_REF = {"0841": 0.5830334567261458, "1447": 0.5371857761162886}  # results/eval_baseline (d-point 3: within 0.2 pt)
+PTS_SHA = {  # sha256 of the registered point sets (datasets encre3d-eval-points and encre3d-0306b-points)
+    "0841": "ab065ff139aa4fd9e68190108b9dd163caf37c3ed66cd2eccef49dcd99aec97d",
+    "1447": "7081a02abe2126b9cd55c4d304a5d8bf96512725b33655d69ec995d18453d71a",
+    "0306B_w074": "40793e5db03ff0d00197e0ca39e212793faabd47ce7fb1a44bb4834082cd8135",
+}
+REPLAY_SHA = {  # sha256 of the replay dataset files (jonathan8520/encre3d-train-replay, as used by ft846a)
+    "replay_manifest.json": "4039719ce7939fe30879b2afc776fe8b70e62c8f9709151fd12fd52541706cb0",
+    "replay_PHerc1667_L2.parquet": "68fc5ea8904efbe709827826c86f12947bead22634e26f090af3a301d0c2f5de",
+    "replay_PHerc0139_L2.parquet": "e98b07ab0e7448a02bdf325b7e93d86985b0f918cd3b564aac8ed0e117f9a408",
+    "replay_PHercParis4_L2.parquet": "d48ea61958dd0c3ed8b4d19b3edd30303c490442fe02ac5481302cd8fadc3091",
+    "replay_PHerc0009B_L2.parquet": "3734e99eede8ce2b92b4a654dc074518132c08c18dc9338a2e26cbfa1ccfb96e",
+    "replay_PHerc0500P2_L2.parquet": "4858bf716401434fe2bc5ddfe41dd6ff7de93006f6061df86ce7d21ae39b1f35",
+}
+GPU_BUDGET_H = 8.0  # stop (d): GPU hours for 1b this week (training, stop (c), PHerc0306B)
+PRIOR_GPU_H = float(os.environ.get("PRIOR_GPU_H", "0"))  # GPU hours already spent on 1b in earlier sessions
 
 E = os.environ.get
 PROBE = E("PROBE", "0") == "1"
@@ -182,30 +196,56 @@ def stage_and_train(tools, env, ck, out):
         break
     stop.set()
     CFG["parts_used"] = parts
-    json.dump({"cfg": CFG, "repo_commit": REPO, "probe": PROBE}, open(os.path.join(out, "config.json"), "w"), indent=1)
+    cp = os.path.join(out, "config.json")
+    conf = json.load(open(cp))
+    conf["cfg"] = CFG
+    json.dump(conf, open(cp, "w"), indent=1)
     if os.path.exists(os.path.join(run, "log.jsonl")):
         shutil.copy(os.path.join(run, "log.jsonl"), os.path.join(out, "log.jsonl"))
     if rc != 0:
         raise SystemExit(rc)
 
 
-def find_points():
-    """The registered point sets, checked before any GPU work (CHECK_PTS=0 only for the CPU dry run on subsets)."""
+def find_points(record=None):
+    """The registered point sets, checked before any GPU work (CHECK_PTS=0 only for the CPU dry run on subsets).
+    With record (a dict), the full sha256 of each set used and whether the check ran are written into it."""
     pts = {os.path.basename(p)[4:-4]: p for p in glob.glob(f"{INPUT}/**/pts_*.npz", recursive=True)}
     need = list(GATE_SETS) + (["0306B_w074"] if FINAL and not PROBE else [])
     assert all(k in pts for k in need), f"missing point sets: {[k for k in need if k not in pts]}"
-    if E("CHECK_PTS", "1") == "1":
+    checked = E("CHECK_PTS", "1") != "0"
+    hashes = {k: sha256(pts[k]) for k in need}
+    if checked:
         for k in need:
-            assert sha256(pts[k]).startswith(PTS_SHA[k]), f"point set {k} is not the registered one"
+            assert hashes[k] == PTS_SHA[k], f"point set {k} is not the registered one"
+    if record is not None:
+        record.update(pts_sha256=hashes, pts_checked=checked)
+    print("point sets", {k: h[:12] for k, h in hashes.items()}, "checked" if checked else "NOT CHECKED", flush=True)
     return pts
+
+
+def check_replay(record=None):
+    """The replay files must be the ones ft846a used (sha256 pinned), checked before any GPU work."""
+    if CFG["replay_share"] <= 0 or POST_ONLY:  # POST_ONLY reads no replay data
+        return
+    man = glob.glob(f"{INPUT}/**/replay_manifest.json", recursive=True)
+    assert man, "replay dataset missing"
+    rdir = os.path.dirname(man[0])
+    got = {f: sha256(os.path.join(rdir, f)) for f in REPLAY_SHA}
+    bad = [f for f in REPLAY_SHA if got[f] != REPLAY_SHA[f]]
+    assert not bad, f"replay files changed: {bad}"
+    if record is not None:
+        record.update(replay_sha256=got)
 
 
 def main():
     t0 = time.time()
-    find_points()
+    inputs = {}
+    find_points(inputs)
+    check_replay(inputs)
     out = os.path.join(W, "train_1b")
     os.makedirs(out, exist_ok=True)
-    json.dump({"cfg": CFG, "repo_commit": REPO, "probe": PROBE}, open(os.path.join(out, "config.json"), "w"), indent=1)
+    json.dump({"cfg": CFG, "repo_commit": REPO, "probe": PROBE, "inputs": inputs, "prior_gpu_h": PRIOR_GPU_H},
+              open(os.path.join(out, "config.json"), "w"), indent=1)
     for c in (["nvidia-smi"], ["df", "-h", W, T], ["free", "-g"], ["nproc"]):
         subprocess.run(c) if shutil.which(c[0]) else None
     tools = os.path.join(T, "tools")
@@ -235,7 +275,7 @@ def main():
         export_teacher(os.path.join(run, f"checkpoint-{s}.pt"), dst)
         os.remove(os.path.join(run, f"checkpoint-{s}.pt"))
         names.append((f"u{s}", dst))
-    pts = find_points()
+    pts = find_points(inputs)
     ev = os.path.join(tools, "eval_points.py")
 
     def evaluate(sets, models, dst):
@@ -262,12 +302,19 @@ def main():
           "v8b NOT reproduced (evaluation code check failed)", "go" if go else "stop", flush=True)
     shutil.copy(student, os.path.join(out, "r3s_u%d.pt" % STEP))
     summary = {"student": f"u{STEP}", "gains": gains, "mean_gain": gain, "v8b_reproduced": repro, "go": go,
+               "inputs": inputs,
                "secondary": gate,
                "minutes": round((time.time() - t0) / 60, 1)}
     json.dump(summary, open(os.path.join(out, "summary.json"), "w"), indent=1)
     if not go or not FINAL:
         return
-    # single final pass (rule 8): PHerc0306B w074, v8b and the selected step, into its own folder, not printed
+    gpu_h = PRIOR_GPU_H + (time.time() - t0) / 3600 + 0.1  # + about 5 min for the 0306B pass
+    if gpu_h > GPU_BUDGET_H:  # stop (d): over budget before PHerc0306B, nothing is run on it
+        summary.update(go=False, stop="d", gpu_hours=round(gpu_h, 2))
+        json.dump(summary, open(os.path.join(out, "summary.json"), "w"), indent=1)
+        print(f"stop (d): {gpu_h:.2f} GPU hours > {GPU_BUDGET_H}, PHerc0306B not used", flush=True)
+        return
+    # single final pass (rule 8): PHerc0306B w074, v8b and the fixed student u1500, into its own folder, not printed
     models = [("v8b", ck["v8b"]), ("r3s", student)]
     test = os.path.join(out, "eval_0306B")
     os.makedirs(test, exist_ok=True)

@@ -16,17 +16,22 @@ résultats secondaires déclarés comme déjà regardés. Le reste est inchangé
 ## Règle de décision (fixée avant tout entraînement, commitée)
 
 1. **Professeur.** reader-v3 (`domenicor046/reader-v3`, sha256 `ea405417…efe984d8a`), inférence de villa
-   (`vesuvius.ink_detection.inference.infer`, villa `8ff06f76`), `--overlap 0.5 --blend-mode hann --direction forward`,
+   (`vesuvius.ink_detection.inference.infer`, villa `8ff06f76`), `--overlap 0.5 --blend-mode hann`, `--direction both`
+   pour 846 (carte directe utilisée), `--direction forward` pour 0306B et les secondaires,
    sur nos rendus de surface (`tools/render_surface_volume.py`) : 28 couches pour un scan de 9,36 µm, 31 pour
-   8,64 µm, couche k à ((n − 1)/2 − k) voxels le long de la normale **sortante** (convention de l'équipe, vérifiée
-   sur 8 segments de 6 rouleaux ; normale = produit vectoriel des vecteurs zyx d/dligne × d/dcolonne, sens par
-   `tools/mesh_orientation.py`). Commandes exactes gardées dans `handoff/checks/2026-12-16/run_*.sh`. Commandes :
+   8,64 µm, couche k à ((n − 1)/2 − k) voxels le long de la normale **sortante** (convention de l'équipe : couche 0
+   du côté de +normale sur 8 segments, normale sortante établie sur 6 segments de 5 rouleaux ; normale = produit
+   vectoriel des vecteurs zyx d/dligne × d/dcolonne, sens par `tools/mesh_orientation.py`). Commandes exactes :
+   `handoff/checks/2026-12-16/run_*.sh` (846, rendus des secondaires), `handoff/run/run_secondary_r3.sh` (reader-v3
+   sur 0841 et 1447) et `handoff/run/run_final_r3_0306b.sh` (reader-v3 sur 0306B, refuse de tourner sans le feu
+   vert de (c) dans `summary.json`). Commandes :
    846A `--slices 28 --first -13.5 --sign -1` ; 846B `--slices 28 --first -13.5 --sign 1` ; 0306B (passage final)
    `--slices 31 --first -15 --sign 1`. Secondaires (précisé le 16/12, avant tout entraînement) : 0841, maillages
    9,366 µm des 3 segments du banc, `--slices 28 --sign -1`, fenêtres `--window` 1400 3380 2468 3915 (w00),
    601 3358 1401 2848 (`20260220214732`), 868 1781 2202 3115 (`20260221022814`) ; 1447, `tifxyz` de w058 et w060,
    `--slices 31 --sign -1`, fenêtres 2676 4512 480 4625 et 488 4141 1184 4385. Fenêtre = boîte des points de test
-   + 192 px (`tools/make_eval_points.py 0841-rc` et `1447-rc`). Sens : normale sortante sur 75 à 85 % des nœuds de
+   + 192 px (`tools/make_eval_points.py 0841-rc` et `1447-rc` ; `pts_0841_rc.npz` sha256 `aa159890…`,
+   `pts_1447_rc.npz` sha256 `babab86c…`, vérifiés par `run_secondary_r3.sh`). Sens : normale sortante sur 75 à 85 % des nœuds de
    chaque maillage ; dans les fenêtres, 98,5 à 100 % avec l'axe au centre de la section du rouleau (niveau 5 du
    scan) ; w00 est le maillage du segment d'équipe `PHerc0841_20260220213127` (même `x.tif`) déjà vérifié contre le
    rendu de l'équipe. Maillages de 1447 entre z 11 000 et 14 500, sous le tiers réservé (z ≥ 16 198).
@@ -43,11 +48,18 @@ résultats secondaires déclarés comme déjà regardés. Le reste est inchangé
 4. **Mise de côté** (amendé) : aucune. Les deux surfaces entières servent à l'entraînement.
 5. **Entraînement.** Recette ft846a inchangée (`stos.train` de villa `c7de81c8`, départ v8b EMA sha256 `96264699…`,
    1500 mises à jour, point de contrôle EMA toutes les 250), données 25 % 846A + 25 % 846B + 50 % rappel stos.
-   Script : `kaggle/train_1b.py`.
+   Script : `kaggle/train_1b.py`, noyau Kaggle privé `jonathan8520/encre3d-train-1b` (T4), `REPO_COMMIT` = le commit
+   de ce dépôt qui fixe le code et les étiquettes (noté au journal au lancement), réglages par défaut du script
+   (`FINAL=1`, `PRIOR_GPU_H=0`, aucune variable modifiée). Le noyau vérifie les sha256 des jeux de points et du
+   rappel avant tout GPU. Mémoire : le lot de 16 coupes par mise à jour est traité en 4 parts ; sur une erreur
+   « out of memory », le script relance l'entraînement depuis le début en 8 puis 16 parts (même lot effectif,
+   même graine) ; le nombre de parts utilisé est écrit dans `config.json`.
 6. **Élève** (amendé) : le point de contrôle EMA de la mise à jour 1500, fixé d'avance. Pas de choix d'étape.
    Si l'entraînement n'atteint pas 1500, il est relancé une fois à l'identique (même script, graine 0) dans la
-   limite de (d) ; aucun autre point de contrôle ne le remplace. Les points de contrôle 250 à 1250 (gardés) ne
-   sont jamais notés sur 0306B.
+   limite de (d) ; aucun autre point de contrôle ne le remplace ; deux échecs : arrêt. Si l'évaluation plante
+   après l'entraînement, elle est relancée une fois à l'identique sur le même u1500, pris dans la sortie du
+   noyau ; aucun résultat partiel n'est ouvert avant. Les points de contrôle 250 à 1250 (gardés) ne sont jamais
+   notés sur 0306B.
 7. **Arrêts.** (a) Sur 846A, la carte reader-v3 en sens direct doit montrer les lettres du prix : passé (voir
    journal). (b) (amendé ; seuils fixés après avoir vu les comptes : contrôle de quantité, pas un test) Au moins
    100 traits d'encre et 2000 points d'encre par surface : passé (442 et 10 013 ; 209 et 4 682). (c) (amendé) v8b
@@ -62,7 +74,7 @@ résultats secondaires déclarés comme déjà regardés. Le reste est inchangé
    passe). Sinon arrêt, **0306B n'est pas utilisé**. (d) ≤ 8 h de GPU cette semaine pour l'entraînement, (c) et
    0306B (prévu : environ 5 h 30, 20 min, 5 min) ; dépassement avant 0306B : arrêt. Les images avant/après sont
    hors de ce budget et faites après les chiffres.
-   En cas d'arrêt (b), (c) ou (d), on publie : AUC de v8b et de l'élève sur 0841 et 1447, les deux écarts avec
+   En cas d'arrêt (b), (c) ou (d), ou de deux entraînements échoués, on publie : AUC de v8b et de l'élève sur 0841 et 1447, les deux écarts avec
    bootstrap (`compare_models.py`), reader-v3 sur 0841 et 1447 (règle 8), le journal d'entraînement et la raison
    de l'arrêt. Aucun modèle (v8b, élève, reader-v3) n'est alors lancé sur 0306B pour 1b, et cet élève ne l'est
    jamais plus tard.
@@ -83,10 +95,14 @@ résultats secondaires déclarés comme déjà regardés. Le reste est inchangé
      lue au pixel de chaque point (`score_map_points.py --ok-from` des deux sorties 3D) ; un point où la carte vaut
      0 (non lu par l'inférence) est retiré de la comparaison à trois (`gap_share.py`), et leur nombre est donné.
      Points : sha256 `40793e5d…` (vérifié par le noyau), scan `20250521133212-8.640um`.
-   - **Lecture imposée :** « l'élève 3D se rapproche-t-il de son professeur sur un rouleau qu'aucun maillon n'a
-     vu (selon les sources publiées ; seule la géométrie du maillage 846A a été choisie par les Chen, sans valeur
-     d'encre) ». Pas une preuve indépendante : les étiquettes de w074 favorisent les modèles
-     proches de reader-v3 (point d1).
+     Le résultat 0306B est publié quelle que soit sa classe : les trois AUC, l'écart élève − v8b et son
+     intervalle, la part comblée si elle est donnée, le nombre de points retirés.
+   - **Lecture imposée :** « l'élève 3D se rapproche-t-il de son professeur sur un rouleau qu'aucun maillon de
+     l'entraînement (poids, professeur, étiquettes, rappel) n'a vu, selon les sources publiées ; exceptions
+     déclarées : la carte de référence des Chen pour l'arrêt (a), la géométrie des maillages 846A et 846B ».
+     Pas une preuve indépendante : les étiquettes de w074 favorisent les modèles proches de reader-v3 (point d1).
+     Si l'intervalle de reader-v3 − v8b n'est pas entièrement > 0, on donne seulement l'écart élève − v8b, sans
+     la lecture « se rapproche », et toujours pas comme preuve indépendante.
    - **Secondaires, déjà regardés :** PHerc0841 (banc PR #2877, 3 segments) et PHerc1447 (w058, w060), v8b et
      l'élève (les chiffres de l'arrêt (c), calculés par le noyau), plus reader-v3 (précisé le 16/12) : après le
      noyau et quelle que soit l'issue de (c), sur CPU, rendus de la règle 1, carte `--direction forward`, puis
@@ -116,7 +132,7 @@ résultats secondaires déclarés comme déjà regardés. Le reste est inchangé
 | **étiquettes 1b** | données d'entraînement | **846A** (`PRIZESHEET_11_16`) et **846B** (`z11lasagna`), cartes reader-v3 faites par nous | ce fichier | non |
 | maillage 846A (Chen) | géométrie des étiquettes | 846A ; feuille choisie par les Chen, sans doute guidés par leurs cartes (modèles mix28, qui ont vu 0306B) : géométrie seulement, aucune valeur d'encre des Chen n'entre dans 1b | Drive public des Chen ; sha256 vérifiées ; HercUeNet `d671acd` | non (maillage) ; lecture qui a guidé : modèles des Chen |
 | maillage 846B (vincentl065) | géométrie des étiquettes | 846B ; v1.1 gardée à gauche, hors de la fenêtre des lettres et sous les traits que v1.1 « lit mieux » (lecture non précisée) | `meta.json` du maillage ; `provenance.json` (« trois lectures d'encre 2D et une lecture 3D » en fond) | non (maillage) ; lecture qui a guidé : non nommée, peut inclure un modèle qui a vu 0306B (non vérifiable) |
-| carte de référence 846A des Chen (modèles mix28, `d671acd`) | arrêt (a) seulement (oui ou non) | 846A, 846B et autres donneurs, dont 0306B | `assemble_training_segments.py`, `utils/mix6.py` de `d671acd` | **oui** : `p306b_letters` = la surface w074 ; aucune valeur n'entre dans 1b |
+| carte de référence 846A des Chen (modèles mix28, `d671acd`) | arrêt (a) seulement (oui ou non) | 846A et des donneurs d'autres rouleaux (0009B, 1447 w060, 0841, 0172, 0343, 0139, 1667, 0500P2), dont 0306B (w074) ; aucun 846B | `assemble_training_segments.py`, `utils/mix6.py` de `d671acd` | **oui** : `p306b_letters` = la surface w074 ; aucune valeur n'entre dans 1b |
 | rappel | données d'entraînement | gribouillis humains et régions agrandies (« grown », méthode non documentée) publiés avec stos, de 1667, 0139, Paris4, 0009B, 0500P2 | `manifest.json` du bucket stos, lu par `tools/make_replay.py` ; `docs/report.md` | non |
 
 Exclus : nos étiquettes 846A v1 et les poids ft846a et wise05 ; tous les modèles des Chen (leur `mix28` contient
@@ -134,6 +150,9 @@ cartes de l'équipe (reader-v3 et autres) pour le segment w074 : noms de fichier
 `style_A.png` de vincentl065 (dont la classe « ignorer » dépend en partie de lectures de modèles) ouvert
 seulement pour compter les pixels 255. **La carte de référence 846A des Chen** (modèles mix28, qui ont vu w074)
 a servi à l'arrêt (a) sur 846A (oui ou non, passé) ; aucune de ses valeurs n'entre dans l'entraînement.
+L'étiquette à la main des Chen pour w074 (`dilated_inklabels/20261104000001.png` à `d671acd`) a été ouverte pour
+mesurer son recouvrement avec w074 (92,4 %). Le dépôt de Prodigle cloné contient les images d'encre du prix : non
+ouvertes comme images, seule une recherche de texte les a parcourues.
 
 Recouvrement avec l'entraînement de Prodigle : distance 3D minimale, de surface à surface, entre les 818 462 pixels
 étiquetés de w074_retraced et l'emprise de leurs 23 331 tuiles (5 surfaces), élargie à [−64, +128) px = 2,586 mm
@@ -151,10 +170,10 @@ pour entraîner : rôle « reference » (évaluation) dans le jeu de vincentl065
 un usage non publié ne peut pas être exclu. Pixel de w074 : 8,64 µm (rendu de Prodigle ; le « 9.362 » de
 `provenance.json` est la valeur nominale du jeu, non utilisée).
 
-## Vérifications faites le 16/12 (CT seul pour 0306B, aucune sortie de modèle ouverte sur 0306B)
+## Vérifications faites le 16/12 (CT seul pour 0306B : aucune carte ni prédiction de modèle ouverte sur 0306B ; seul le contraste publié par vincentl065 lu)
 
 - Placement des étiquettes de test : couche 10 de `layers.zarr` de vincentl065 = couche 20 du rendu de Prodigle,
-  lignes inversées (identique sur les 4 blocs disponibles, corrélation 1,000 ; sans inversion 0,15 ; sur toute
+  lignes inversées (identique sur les 4 blocs disponibles, corrélation 1,000 ; sans inversion −0,06 à 0,31 selon le bloc ; sur toute
   l'image, la classe « hors papyrus » tombe sur le CT nul : corrélation 0,935 contre 0,33 sans inversion) ; notre rendu du maillage de Prodigle retombe sur leur image de
   surface (pic 0,43 contre 0,07 ailleurs) et sur leur rendu à 41 couches couche par couche (r = 0,96 à 0,98, sans
   décalage entier ; contre les rendus de l'équipe, un décalage constant d'environ 0,5 px sous le pixel). Le maillage S3 du même segment est paramétré autrement : pas utilisé.
@@ -181,7 +200,12 @@ un usage non publié ne peut pas être exclu. Pixel de w074 : 8,64 µm (rendu de
   timesformer et modèle 2 µm, réserves sur les maillages, mise de côté vide (amendement), reader-v3 sur 0841/1447
   rendu exécutable, sections b et c, profondeurs de v1, anneau de w074, critère de succès fixé d'avance, cas
   d'échec et de reprise, `p306b_letters` = la surface de test elle-même (recompté : 92,4 % de l'encre de w074 dans
-  l'étiquette des Chen à `d671acd`), carte de référence des Chen déclarée pour l'arrêt (a).
+  l'étiquette des Chen à `d671acd`), carte de référence des Chen déclarée pour l'arrêt (a). Seconde passe (deux
+  relectures, code ajouté et règle finale) : rien de bloquant dans la règle ; reportés : budget (d) appliqué par
+  le noyau, sha256 complets des points et du rappel vérifiés par le noyau, rendu contrôlé par `score_map_points
+  --render`, relance sur manque de mémoire déclarée, reprise de l'évaluation, publication de 0306B quelle que soit
+  sa classe, formulation de la lecture avec ses exceptions, ligne des Chen précisée (aucun 846B ; donneurs
+  revérifiés dans `utils/mix6.py` à `d671acd`).
 - Points 0841 et 1447 avec pixel de rendu : contrôle indépendant du CT lu au point contre le rendu au pixel trouvé
   (couche d = 0, ou les deux couches à ±0,5) : 0841 r = 0,991 / 0,988 / 0,991, 1447 r = 1,000 / 1,000 (nœuds
   exacts), contre 0,23 à 0,43 avec un décalage de 8 px (`handoff/checks/2026-12-16/check_rc_ct.py`, 3000 points par
@@ -190,8 +214,9 @@ un usage non publié ne peut pas être exclu. Pixel de w074 : 8,64 µm (rendu de
 
 ## b. Affirmations publiques prévues et leur source (chacune relue le jour du texte)
 
-- « Aucun maillon de la chaîne 1b n'a vu 0306B, selon les sources publiées » : tableau a, colonne source de chaque
-  ligne (relu deux fois le 16/12, sources locales et en ligne).
+- « Aucun maillon de l'entraînement de 1b (poids, professeur, étiquettes, rappel) n'a vu 0306B, selon les sources
+  publiées ; exceptions déclarées : la carte de référence des Chen pour l'arrêt (a), la géométrie des maillages
+  846A et 846B » : tableau a, colonne source de chaque ligne (relu deux fois le 16/12, sources locales et en ligne).
 - « 846, 0306B et 0841 ne sont ni éligibles First Letters ni volumes du Grand Prix 2027 ; 1447 en est un, lu
   seulement sous z 16 198 » : `prizeEligibility.json` de villa (lu en ligne le 16/12), `docs/preregistration.md`,
   `meta.json` des maillages 1447 (z ≤ 14 500).
@@ -206,14 +231,17 @@ un usage non publié ne peut pas être exclu. Pixel de w074 : 8,64 µm (rendu de
 
 ## c. Chiffres et fichier d'où chacun est copié
 
-- v8b 58,30 (0841), 53,72 (1447), 57,57 (846B) : `macro_band_max_auc` de `results/eval_baseline/results_0841.json`
+- v8b 58,30 (0841), 53,72 (1447) : `macro_band_max_auc` de `results/eval_baseline/results_0841.json`
   et `results/eval_baseline/results_846A_846B_1447.json` ; mêmes valeurs dans `V8B_REF` de `kaggle/train_1b.py`.
+  57,57 (846B) : chiffre de v1, plus utilisé (846B est de l'entraînement dans 1b).
 - Écarts ft846a et wise05 contre v8b : `results/bootstrap/*_vs_v8b.json`.
 - Étiquettes 1b (traits, points, tuiles, sha256) : `labels/PHerc0846_r3/*_tiles.json`, `*.provenance.json`, parquets.
 - Points 0306B (51 158, 13 851 d'encre, z 9037 à 9764) : sortie de `tools/make_eval_points.py 0306b-w074`,
   recomptée par une relecture.
 - Distance à Prodigle (2,586 ; 2,69 ; 2,93 ; 2,571 sans inversion) : `handoff/checks/2026-12-16/overlap-independent/
-  overlap_result.json` ; contrôles de placement : `rowflip_result.json` du même dossier.
+  overlap_result.json` ; second calcul sur les points de test (2,5878) : `subsample_out.txt` ; contrôles de
+  placement : `rowflip_result.json` (−0,06 à 0,31 sans inversion) et `labelct_out.txt` (0,935 contre 0,334) du
+  même dossier.
 - Points 0841 et 1447 avec pixel de rendu (correspondance, fenêtres, 66 points sans gabarit) : sortie de
   `make_eval_points.py 0841-rc` et `1447-rc`, recopiée dans la règle 1 et la règle 8 ; sens des maillages :
   `handoff/checks/2026-12-16/orient_window.py`.

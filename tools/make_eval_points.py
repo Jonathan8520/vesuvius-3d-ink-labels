@@ -165,6 +165,7 @@ def with_rc(pts, out, per_group, margin):
     from scipy.spatial import cKDTree
     d = np.load(pts)
     Z, grp = d["zyx"].astype(np.float64), d["group"]
+    assert set(np.unique(grp).tolist()) == set(range(len(per_group))), "every group needs its mesh"
     RC = np.zeros((len(Z), 2), np.int32); OK = np.zeros(len(Z), bool); ERR = np.zeros(len(Z), np.float32)
     HW, WIN = [], []
     for g, (P, valid, sc, cand, gy, gx) in enumerate(per_group):

@@ -6,8 +6,8 @@ Inputs are tools/eval_points.py outputs on the same point set (the teacher may c
 Only points scored by all three are used; band-max AUC (for a 2D map it is the map value at the pixel), macro
 average over groups, blocks of BLOCK^3 voxels resampled inside each group as in tools/compare_models.py.
 share = (student - start) / (teacher - start). The report gives the three AUCs, both differences with their 95 %
-percentile intervals, and the share with its interval; the share is not reported when the teacher - start interval
-contains 0 (the ratio is then unstable).
+percentile intervals, and the share with its interval; the share is reported only when the teacher - start interval
+is entirely above 0 (otherwise the ratio is unstable or its sign meaningless).
 """
 import argparse
 import json
