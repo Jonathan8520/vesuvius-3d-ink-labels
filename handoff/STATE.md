@@ -29,6 +29,11 @@
   `jonathan8520/encre3d-0306b-points` envoyé (sha256 relu après envoi : `40793e5d…`), noyau privé
   `jonathan8520/encre3d-train-1b` version 1 poussé à 14:56 UTC (`REPO_COMMIT` `d348dc4`). Fin prévue vers 21 h UTC.
   Ensuite : `kaggle kernels output`, `run_secondary_r3.sh`, et `run_final_r3_0306b.sh` seulement si go.
+- **1b fini, arrêt (c)** (16/12 soir) : élève −1,8 [−5,8 ; +2,0] sur 0841 et −1,3 [−3,2 ; +0,5] sur 1447 contre
+  v8b (reproduit à l'identique) ; 0306B non utilisé, toujours jamais regardé. reader-v3 sur les mêmes points :
+  85,4 et 81,5 (+27 sur v8b ; +17 et +12 entre les traits), vérifié deux fois, sans bug ; étiquettes de style
+  « lecteur 2D » (détail et sources dans le journal de `idee1_liste.md`). Sorties : `results/train_1b/`. À faire :
+  texte public du résultat négatif (avant le 28/12), prochaine idée.
 - Rapport corrigé sur `main` le 16/12 (`a179c55`, `f10a151`) : borne 0841 +1,4 ; base 846B 0,538 ; 4 tuiles sur 18.
 
 

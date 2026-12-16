@@ -320,9 +320,34 @@ un usage non publié ne peut pas être exclu. Pixel de w074 : 8,64 µm (rendu de
   cet élève ne le sera jamais). reader-v3 sur 0841 et 1447 (règle 8, après le noyau, CPU, `run_secondary_r3.sh`) :
   AUC 85,44 et 81,46 sur les mêmes points (1447 : 443 226 points notés, 66 sans gabarit) ; écart reader-v3 − v8b
   +27,1 [+22,5 ; +31,6] et +27,7 [+25,7 ; +29,7] ; part comblée par l'élève −0,07 [−0,23 ; +0,07] et
-  −0,05 [−0,12 ; +0,02] (`*_gap_share.json`). Contrôle (hors règle, après coup) : la carte décalée de 32 px garde
-  75 à 78, décalée de 128 px 50,6 (0841) et 62,1 (1447) ; analyse en cours (origine des étiquettes, points sans
-  encre proches de l'encre) avant toute lecture publique de ces chiffres.
+  −0,05 [−0,12 ; +0,02] (`*_gap_share.json`).
+- 16/12 soir, contrôles de reader-v3 sur 0841 et 1447 (hors règle, après coup ; `handoff/checks/2026-12-16/
+  r3_secondary/`), chacun fait deux fois (un sous-agent, puis moi avec mon propre code) :
+  - Aucun bug : AUC refaites à 10⁻³ près ; la note de chaque point = la carte à son pixel (100 % des points) ;
+    tailles des cartes, fenêtres et rendus concordantes ; carte retournée : 47 à 63.
+  - Ordre de grandeur confirmé par l'auteur de reader-v3 (`DomRusso2/reader-v3`, `results/suite_reader-v3.json`,
+    lu le 16/12) : 84,8 (0841) et 80,7 (1447) avec ses propres rendus. La PR #2877 donne 0,875 sur ces 60 213 points
+    (lu par le sous-agent seulement).
+  - Carte décalée : 32 px (environ 0,3 mm) garde 75 à 78 ; 128 px dans 8 directions : 0841 moyenne 48,7 (45,9 à
+    53,5), 1447 moyenne 52,1 (47,0 à 62,1 ; 62,1 seulement le long des lignes) (`shift128.txt`).
+  - Fond proche de l'encre seulement (points sans encre à ≤ 8 px d'un point d'encre sur 0841, ≤ 4 px sur 1447 ;
+    `localneg_out.txt`) : v8b / élève / reader-v3 = 55,0 / 57,2 / 71,6 (0841) et 52,6 / 52,2 / 64,6 (1447).
+    reader-v3 garde donc +17 et +12 points sur v8b entre les traits ; environ 40 % (0841) à 55 % (1447) de son
+    avance totale vient du fond loin du texte. Sur une bande de 8 px de part et d'autre des bords : 56 à 58, bords
+    flous (sous-agent seulement).
+  - Origine des étiquettes (sous-agents, sources dans `audit_workflow_result.json`) : 0841 = étiquettes de l'équipe
+    dessinées sur un rendu du scan à 2,4 µm, méthode documentée « un modèle prédit, un humain marque les traits
+    visibles, on réentraîne » (modèles de surface 2,4 µm de l'équipe, pas reader-v3) ; 1447 = « refined ink labels »
+    de Youssef Nader, traits au pinceau d'environ 0,6 mm, sans doute guidés par son modèle 2D v8-in (inférence, non
+    écrit dans la source). Aucune ne vient de reader-v3, qui n'a pas été entraîné sur 0841 ni 1447 (point de
+    contrôle, manifestes, fiches) ; son auteur a seulement évalué ses versions dessus. Ces étiquettes favorisent
+    les lecteurs 2D de surface par leur style, sans fuite connue.
+  - Réserves : reader-v3 lit 28 à 31 couches (±13,5 à ±15 voxels), les modèles 3D ±4 voxels ; segment 0841
+    `20260221022814` : meilleur score de reader-v3 avec un décalage de +20 lignes (étiquettes sans doute décalées
+    d'environ 20 px sur ce segment ; vu par le sous-agent seulement, cela baisse reader-v3, ne le gonfle pas).
+- Bilan 1b : l'élève 3D ne se rapproche pas de son professeur sur les deux rouleaux de contrôle (part comblée
+  −0,07 et −0,05). Sur ces étiquettes humaines, le lecteur 2D reader-v3 dépasse de loin les modèles 3D (+27 points,
+  +12 à +17 entre les traits). 0306B w074 n'a été noté par aucun modèle : il reste un test jamais regardé.
 - Précédent à connaître : Lift9 a essayé de porter en 3D des cartes 2,5D (`ink_9um`, noyau gaussien en profondeur ;
   son `v12`, README de Lift9). Sur des rouleaux non vus, c'était un échec : 0841 −2,58 [−4,37 ; −0,72] point contre
   v8b, 1447 −0,38 contre v11a. Notre v1 (carte

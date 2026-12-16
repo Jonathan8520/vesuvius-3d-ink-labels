@@ -1,0 +1,72 @@
+{
+ "0841_g0": {
+  "auc0": 91.66,
+  "argmax_full": [
+   8,
+   -2
+  ],
+  "max_full": 92.2,
+  "auc0_local": 75.31,
+  "argmax_local": [
+   8,
+   -2
+  ],
+  "max_local": 76.68
+ },
+ "0841_g1": {
+  "auc0": 87.78,
+  "argmax_full": [
+   4,
+   2
+  ],
+  "max_full": 87.94,
+  "auc0_local": 71.37,
+  "argmax_local": [
+   6,
+   6
+  ],
+  "max_local": 71.81
+ },
+ "0841_g2": {
+  "auc0": 76.88,
+  "argmax_full": [
+   16,
+   6
+  ],
+  "max_full": 80.14,
+  "auc0_local": 68.16,
+  "argmax_local": [
+   16,
+   10
+  ],
+  "max_local": 73.98
+ },
+ "1447_g0": {
+  "auc0": 85.24,
+  "argmax_full": [
+   0,
+   0
+  ],
+  "max_full": 85.24,
+  "auc0_local": 68.26,
+  "argmax_local": [
+   0,
+   2
+  ],
+  "max_local": 68.28
+ },
+ "1447_g1": {
+  "auc0": 77.68,
+  "argmax_full": [
+   6,
+   2
+  ],
+  "max_full": 77.88,
+  "auc0_local": 61.02,
+  "argmax_local": [
+   4,
+   4
+  ],
+  "max_local": 61.26
+ }
+}

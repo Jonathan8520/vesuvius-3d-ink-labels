@@ -1,0 +1,8 @@
+0841 R<= 8 {'v8b': np.float32(55.0), 'r3s': np.float32(57.2), 'r3': np.float32(71.6)}
+0841 R<= 16 {'v8b': np.float32(55.7), 'r3s': np.float32(58.5), 'r3': np.float32(75.8)}
+0841 R<= 32 {'v8b': np.float32(56.5), 'r3s': np.float32(59.5), 'r3': np.float32(81.0)}
+0841 R<= None {'v8b': np.float32(58.3), 'r3s': np.float32(56.5), 'r3': np.float32(85.4)}
+1447 R<= 4 {'v8b': np.float32(52.6), 'r3s': np.float32(52.2), 'r3': np.float32(64.6)}
+1447 R<= 16 {'v8b': np.float32(53.2), 'r3s': np.float32(52.4), 'r3': np.float32(68.7)}
+1447 R<= 32 {'v8b': np.float32(53.5), 'r3s': np.float32(52.5), 'r3': np.float32(73.0)}
+1447 R<= None {'v8b': np.float32(53.7), 'r3s': np.float32(52.4), 'r3': np.float32(81.5)}
