@@ -1,3 +1,4 @@
+# reader-v3 maps rolled by 128 px in 8 directions (np.roll), same scoring; last line: mean, min, max per set
 d128_0 0841 45.9
 d128_0 1447 49.2
 d-128_0 0841 53.5

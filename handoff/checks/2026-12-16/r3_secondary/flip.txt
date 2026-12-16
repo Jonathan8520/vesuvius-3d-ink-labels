@@ -1,0 +1,5 @@
+# reader-v3 maps flipped (np.flip, axis 0 = rows, axis 1 = columns), same scoring; macro and per-segment AUC x100
+flip axis 0 0841 macro 56.9 groups {'0': 62.7, '1': 58.0, '2': 49.9}
+flip axis 0 1447 macro 49.8 groups {'0': 48.3, '1': 51.2}
+flip axis 1 0841 macro 55.1 groups {'0': 56.3, '1': 62.2, '2': 46.8}
+flip axis 1 1447 macro 55.3 groups {'0': 56.6, '1': 54.0}

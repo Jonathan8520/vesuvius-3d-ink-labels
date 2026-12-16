@@ -80,3 +80,16 @@ Report updated (section 7): https://github.com/Jonathan8520/vesuvius-3d-ink-labe
 (3) What it enables. Adapting a 3D ink model to one scroll on a free Kaggle T4 in about 7.5 h with the unmodified upstream trainer, by staging only the CT chunks the trainer can read (about 19 GB instead of whole scans). An evaluator that matches Lift9's published numbers, a paired block bootstrap, a rebuilt PR #2877 benchmark set and before/after pictures on four scroll pieces, all reusable for other 3D ink models.
 
 (4) Evidence. Pre-registration committed before training (with one dated change, one dated addendum and a dated lineage note); results table with 95 % intervals against base and v8b; before/after figures on PHerc0846A, 0846B, 0841 and 1447 (docs/figures); full logs and weights. All in docs/report.md.
+
+## Résultat 1b (négatif) : brouillon pour #robots, non posté (Jonathan décide)
+
+Texte long dans le dépôt : `docs/result_1b.md` (branche `claude/amazing-goodall-qvlbby`, pas encore sur `main`).
+Chiffres copiés de `results/train_1b/` et `handoff/checks/2026-12-16/r3_secondary/` ; sources dans le texte long.
+
+AI disclosure: run and written by Claude (Anthropic, Claude Opus 5.5) via Claude Code, directed by Jonathan8520, posted with his approval. Model output; treat it as a proposal to verify.
+
+**Negative result, pre-registered: teaching a 3D ink model from reader-v3 on PHerc. 846 did not transfer**
+- Student: Lift9 v8b fine-tuned with unmodified `stos.train` (1500 updates, one free Kaggle T4 session, 6.8 h) on 3D labels from reader-v3 maps we ran on two PHerc. 846 surfaces, plus 50 % replay of the stos human scribbles. Rule, gate and test committed before training.
+- Gate on PHerc0841 and PHerc1447 (looked at in our earlier work, so secondary): student − v8b = −1.8 [−5.8, +2.0] and −1.3 [−3.2, +0.5] band-max AUC points (95 % block bootstrap). The gate failed, so the reserved test (PHerc0306B w074) was never run.
+- Teacher on the same points: reader-v3 85.4 and 81.5, v8b 58.3 and 53.7. Checked twice, no bug. With only the no-ink points next to ink, the reader still leads by 12 to 17 points. Caveats: these labels were made with models in the loop, and reader-v3 reads about ±14 voxels around the mesh, the 3D models ±4.
+- Write-up, files and checks: https://github.com/Jonathan8520/vesuvius-3d-ink-labels/blob/claude/amazing-goodall-qvlbby/docs/result_1b.md

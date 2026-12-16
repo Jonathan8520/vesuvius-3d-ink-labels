@@ -1,0 +1,5 @@
+# reader-v3 maps rolled by 32 px (np.roll, shift.py), scored with score_map_points.py on the same points; macro AUC x100
+s0_32 (rows,cols) 0841 78.4
+s0_32 (rows,cols) 1447 78.1
+s32_0 (rows,cols) 0841 75.2
+s32_0 (rows,cols) 1447 75.3
