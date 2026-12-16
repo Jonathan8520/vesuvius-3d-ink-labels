@@ -45,13 +45,27 @@ résultats secondaires déclarés comme déjà regardés. Le reste est inchangé
    1500 mises à jour, point de contrôle EMA toutes les 250), données 25 % 846A + 25 % 846B + 50 % rappel stos.
    Script : `kaggle/train_1b.py`.
 6. **Élève** (amendé) : le point de contrôle EMA de la mise à jour 1500, fixé d'avance. Pas de choix d'étape.
+   Si l'entraînement n'atteint pas 1500, il est relancé une fois à l'identique (même script, graine 0) dans la
+   limite de (d) ; aucun autre point de contrôle ne le remplace. Les points de contrôle 250 à 1250 (gardés) ne
+   sont jamais notés sur 0306B.
 7. **Arrêts.** (a) Sur 846A, la carte reader-v3 en sens direct doit montrer les lettres du prix : passé (voir
-   journal). (b) (amendé) Au moins 100 traits d'encre et 2000 points d'encre par surface : passé (442 et 10 013 ;
-   209 et 4 682). (c) (amendé) v8b et l'élève notés sur PHerc0841 et PHerc1447 ; v8b doit retrouver 58,30 et 53,72
-   à 0,2 point près (sinon erreur de code : arrêt) ; on ne passe à 0306B que si l'élève gagne au moins 0,5 point
-   en moyenne sur les deux et ne perd pas plus de 1 point sur l'un des deux. Sinon arrêt, **0306B n'est pas
-   utilisé**, échec rapporté. (d) ≤ 8 h de GPU cette semaine (prévu : environ 5 h 30 d'entraînement,
-   15 min sur 0841 et 1447, 5 min sur 0306B).
+   journal). (b) (amendé ; seuils fixés après avoir vu les comptes : contrôle de quantité, pas un test) Au moins
+   100 traits d'encre et 2000 points d'encre par surface : passé (442 et 10 013 ; 209 et 4 682). (c) (amendé) v8b
+   et l'élève notés sur PHerc0841 (`pts_0841.npz`, 60 213 points, 3 segments) et PHerc1447 (`pts_1447.npz`,
+   443 292 points, 2 enroulements), mêmes fichiers (sha256 vérifiés par le noyau) et réglages que v1
+   (`tools/eval_points.py --side 256 --amp fp16`, T4) ; mesure : AUC band-max, moyenne macro sur les segments, ×100.
+   v8b doit retrouver 58,30 et 53,72 à 0,20 près. Si non : arrêt de la passe ; la cause est cherchée sans rien
+   lancer sur 0306B ; une correction (commit daté, raison écrite, sans changer les points, la mesure ni l'élève
+   u1500, gardé dans la sortie du noyau) permet de renoter v8b et le même élève sur 0841 et 1447 une seule fois,
+   puis (c) s'applique aux nouveaux chiffres ; les deux passages sont publiés. On passe à 0306B seulement si
+   (écart 0841 + écart 1447)/2 ≥ 0,50 et chaque écart ≥ −1,00 (écart = élève − v8b, v8b remesuré dans la même
+   passe). Sinon arrêt, **0306B n'est pas utilisé**. (d) ≤ 8 h de GPU cette semaine pour l'entraînement, (c) et
+   0306B (prévu : environ 5 h 30, 20 min, 5 min) ; dépassement avant 0306B : arrêt. Les images avant/après sont
+   hors de ce budget et faites après les chiffres.
+   En cas d'arrêt (b), (c) ou (d), on publie : AUC de v8b et de l'élève sur 0841 et 1447, les deux écarts avec
+   bootstrap (`compare_models.py`), reader-v3 sur 0841 et 1447 (règle 8), le journal d'entraînement et la raison
+   de l'arrêt. Aucun modèle (v8b, élève, reader-v3) n'est alors lancé sur 0306B pour 1b, et cet élève ne l'est
+   jamais plus tard.
 8. **Passage final unique** (une seule fois, sur l'élève, si (c) le permet) :
    - **Principal : PHerc0306B w074.** Étiquettes `origin_label.png` de vincentl065 (`w074_retraced`, sha256
      `af37d079…`), lignes inversées sur le rendu de Prodigle, maillage de Prodigle (`x.tif` sha256 `e6f14ec2…`),
@@ -60,8 +74,15 @@ résultats secondaires déclarés comme déjà regardés. Le reste est inchangé
      band-max, `tools/eval_points.py`) et **reader-v3** lui-même (sa carte 2D au pixel de chaque point,
      `tools/score_map_points.py`, rendu à 31 couches de la même surface, règle 1). Écart élève − v8b avec bootstrap
      par blocs 64³ (`tools/compare_models.py`), intervalle à 95 %, et part de l'écart v8b → reader-v3 que l'élève
-     comble (`tools/gap_share.py`, non donnée si l'intervalle de reader-v3 − v8b contient 0). Note : reader-v3 est
-     noté au pixel (2D), les modèles 3D au maximum sur ±4 voxels.
+     comble (`tools/gap_share.py`, donnée seulement si l'intervalle de reader-v3 − v8b est entièrement > 0). Note :
+     reader-v3 est noté au pixel (2D), les modèles 3D au maximum sur ±4 voxels.
+   - **Critère fixé d'avance :** résultat principal = écart élève − v8b en AUC band-max sur les points 0306B
+     (`compare_models.py v8b.npz élève.npz`, blocs 64³, 2000 tirages, graine 0, points notés par les deux).
+     **Positif** si l'intervalle à 95 % est entièrement > 0, **négatif** s'il est entièrement < 0, sinon **non
+     concluant**. L'AUC au point est secondaire. reader-v3 : carte directe (uint8) de notre rendu à 31 couches,
+     lue au pixel de chaque point (`score_map_points.py --ok-from` des deux sorties 3D) ; un point où la carte vaut
+     0 (non lu par l'inférence) est retiré de la comparaison à trois (`gap_share.py`), et leur nombre est donné.
+     Points : sha256 `40793e5d…` (vérifié par le noyau), scan `20250521133212-8.640um`.
    - **Lecture imposée :** « l'élève 3D se rapproche-t-il de son professeur sur un rouleau qu'aucun maillon n'a
      vu (selon les sources publiées ; seule la géométrie du maillage 846A a été choisie par les Chen, sans valeur
      d'encre) ». Pas une preuve indépendante : les étiquettes de w074 favorisent les modèles
@@ -94,18 +115,25 @@ résultats secondaires déclarés comme déjà regardés. Le reste est inchangé
 | `timesformer_scroll5_july_retreat` | a fait les 4 cartes 0172 de reader-v2-labels (donc corpus reader-v2/v3 et étiquettes de v8b) | 0172 (initialisation non documentée ; poids de 2025, avant tout segment public de 0306B) | fiche HF ; `manifest.csv` de reader-v2-labels | non |
 | **étiquettes 1b** | données d'entraînement | **846A** (`PRIZESHEET_11_16`) et **846B** (`z11lasagna`), cartes reader-v3 faites par nous | ce fichier | non |
 | maillage 846A (Chen) | géométrie des étiquettes | 846A ; feuille choisie par les Chen, sans doute guidés par leurs cartes (modèles mix28, qui ont vu 0306B) : géométrie seulement, aucune valeur d'encre des Chen n'entre dans 1b | Drive public des Chen ; sha256 vérifiées ; HercUeNet `d671acd` | non (maillage) ; lecture qui a guidé : modèles des Chen |
-| maillage 846B (vincentl065) | géométrie des étiquettes | 846B ; v1.1 gardée à gauche, hors de la fenêtre des lettres et sous les traits que v1.1 « lit mieux » (lecture non précisée) | `meta.json` du maillage | non (maillage) ; lecture qui a guidé : inconnue |
-| rappel | données d'entraînement | gribouillis humains stos de 1667, 0139, Paris4, 0009B, 0500P2 | `manifest.json` du bucket stos, lu par `tools/make_replay.py` ; `docs/report.md` | non |
+| maillage 846B (vincentl065) | géométrie des étiquettes | 846B ; v1.1 gardée à gauche, hors de la fenêtre des lettres et sous les traits que v1.1 « lit mieux » (lecture non précisée) | `meta.json` du maillage ; `provenance.json` (« trois lectures d'encre 2D et une lecture 3D » en fond) | non (maillage) ; lecture qui a guidé : non nommée, peut inclure un modèle qui a vu 0306B (non vérifiable) |
+| carte de référence 846A des Chen (modèles mix28, `d671acd`) | arrêt (a) seulement (oui ou non) | 846A, 846B et autres donneurs, dont 0306B | `assemble_training_segments.py`, `utils/mix6.py` de `d671acd` | **oui** : `p306b_letters` = la surface w074 ; aucune valeur n'entre dans 1b |
+| rappel | données d'entraînement | gribouillis humains et régions agrandies (« grown », méthode non documentée) publiés avec stos, de 1667, 0139, Paris4, 0009B, 0500P2 | `manifest.json` du bucket stos, lu par `tools/make_replay.py` ; `docs/report.md` | non |
 
 Exclus : nos étiquettes 846A v1 et les poids ft846a et wise05 ; tous les modèles des Chen (leur `mix28` contient
-`p306b_letters`, une feuille 0306B du 4/11, HercUeNet `d671acd`, `utils/mix6.py`) ; v8-in et ses dérivés (A-hn,
+`p306b_letters`, le rendu à 41 couches de la surface w074 de Prodigle, c'est-à-dire **la surface de test
+elle-même**, étiqueté à la main le 4/11 : 92 % des pixels d'encre de w074 tombent dans leur étiquette dilatée ;
+HercUeNet `d671acd`, `assemble_training_segments.py`, `utils/mix6.py`) ; v8-in et ses dérivés (A-hn,
 `Prodigle/pherc0306b-ink-ahn`, entraîné sur 0306B ; le v8-in des Chen en part) ; TRACE v3B ; Studio ; les traits à
-la main de vincentl065 sur 846B (ni entraînement ni arrêt).
+la main de vincentl065 sur 846B (ni entraînement ni arrêt ; vus seulement pour juger le sens de la carte 846B).
 
 Contacts avec 0306B hors entraînement : la règle de sens des couches a été vérifiée sur un segment 0306B de
 l'équipe (CT, rendu et maillage seulement) ; le sens de reader-v3 pour le passage final s'appuie sur le contraste
-rapporté par vincentl065 sur w074 (0,329 contre 0,000). S3 contient déjà des cartes de l'équipe (reader-v3 et
-autres) pour le segment w074 : noms de fichiers vus, aucune ouverte.
+rapporté par vincentl065 sur w074 (0,329 contre 0,000, avec « Reader V3 (V3_t512) », sha256 `a06d656c…`, un autre
+fichier que le nôtre, `ea405417…` ; le sens repose d'abord sur la règle de convention). S3 contient déjà des
+cartes de l'équipe (reader-v3 et autres) pour le segment w074 : noms de fichiers vus, aucune ouverte.
+`style_A.png` de vincentl065 (dont la classe « ignorer » dépend en partie de lectures de modèles) ouvert
+seulement pour compter les pixels 255. **La carte de référence 846A des Chen** (modèles mix28, qui ont vu w074)
+a servi à l'arrêt (a) sur 846A (oui ou non, passé) ; aucune de ses valeurs n'entre dans l'entraînement.
 
 Recouvrement avec l'entraînement de Prodigle : distance 3D minimale, de surface à surface, entre les 818 462 pixels
 étiquetés de w074_retraced et l'emprise de leurs 23 331 tuiles (5 surfaces), élargie à [−64, +128) px = 2,586 mm
@@ -145,11 +173,17 @@ un usage non publié ne peut pas être exclu. Pixel de w074 : 8,64 µm (rendu de
   marqués « hors papyrus » dans le style A du même jeu (air ou bord) : gardés tels quels, comme le veut la règle 8.
 - Étiquettes 1b reproduites à l'identique (mêmes sha256) après le durcissement du code (lecture des blocs CT avec
   reprise, erreur franche sauf bloc absent).
-- Vérification indépendante en double (8 relectures, 16/12) : tableau « vu par » contre les sources locales et en
-  ligne (aucun maillon n'a vu 0306B selon les sources publiées ; 846, 0306B, 0841 hors des listes First Letters et
-  Grand Prix de `prizeEligibility.json`) ; règle contre le code ; relecture ligne à ligne des outils ; distance à
-  l'entraînement de Prodigle et textes : en cours. Corrections reportées ici (hash de reader-v3, sources des lignes
-  timesformer et modèle 2 µm, réserves sur les maillages, mise de côté vide qui a mené à l'amendement).
+- Vérification indépendante en double (8 relectures, 16/12, deux par sujet) : tableau « vu par » contre les sources
+  locales et en ligne (aucun maillon de l'entraînement n'a vu 0306B selon les sources publiées ; 846, 0306B, 0841
+  hors des listes First Letters et Grand Prix de `prizeEligibility.json`) ; règle contre le code ; relecture ligne
+  à ligne des outils ; distance à l'entraînement de Prodigle (deux calculs indépendants : 2,586 mm) ; textes (deux
+  lectures, dont une hostile). Rien de bloquant. Corrections reportées ici : hash de reader-v3, sources des lignes
+  timesformer et modèle 2 µm, réserves sur les maillages, mise de côté vide (amendement), reader-v3 sur 0841/1447
+  rendu exécutable, sections b et c, profondeurs de v1, anneau de w074, critère de succès fixé d'avance, cas
+  d'échec et de reprise, `p306b_letters` = la surface de test elle-même (recompté : 92,4 % de l'encre de w074 dans
+  l'étiquette des Chen à `d671acd`), carte de référence des Chen déclarée pour l'arrêt (a).
+- Points 0841 et 1447 avec pixel de rendu : contrôle indépendant du CT lu au point contre le rendu au pixel trouvé
+  (deux couches du milieu) : 0841 r = 0,991 / 0,988 / 0,991 contre 0,23 à 0,43 avec un décalage de 8 px.
 
 ## b. Affirmations publiques prévues et leur source (chacune relue le jour du texte)
 
@@ -197,7 +231,10 @@ un usage non publié ne peut pas être exclu. Pixel de w074 : 8,64 µm (rendu de
    tout texte public.
 3. Fuite ou mauvais placement : vérifiés ci-dessus (tableau, distance à l'entraînement de Prodigle, placement par le
    CT seul). Reste possible : une erreur dans notre code d'évaluation ; parade : v8b doit retrouver sur 0841 et 1447
-   ses chiffres de v1 (58,30 et 53,72) à 0,2 point près avant toute lecture du chiffre 0306B.
+   ses chiffres de v1 (58,30 et 53,72, `results/eval_baseline/`) à 0,20 près avant toute lecture du chiffre 0306B.
+   Ce contrôle couvre `eval_points.py` et l'environnement Kaggle, pas le code propre à 0306B ; celui-ci est couvert
+   par le placement vérifié par le CT, les points reconstruits à l'identique (deux fois), et `score_map_points.py`
+   et `gap_share.py` testés sur des données synthétiques.
 
 ## Journal des essais
 
@@ -224,7 +261,8 @@ un usage non publié ne peut pas être exclu. Pixel de w074 : 8,64 µm (rendu de
 - 16/12, étiquettes selon la règle commitée (`8ef97ac`), essai sans GPU : 846A colonnes < 4100 : 15 tuiles, 8 gardées
   (pic ≥ 3), profondeurs +3, −3, +3, −3, −2, −3, +2, −4 ; 30 traits d'encre (1 118 points), 226 sans encre. 846A
   mis de côté : 0 tuile (encre < 1 %). 846B < 2586 : 6 tuiles, 4 gardées, profondeurs +3, −1, −3, +4 ; 9 traits
-  d'encre (320 points). 846B mis de côté (≥ 2736) : 2 tuiles, 5 traits d'encre. Diagnostic (profils bruts, sans le
+  d'encre (320 points). 846B mis de côté (colonnes ≥ 2736, une tuile de large, et non ≥ 85 % = 2761 comme écrit
+  dans `8ef97ac`) : 2 tuiles, 5 traits d'encre. Diagnostic (profils bruts, sans le
   filtre papyrus, d = −6…+6) : le pic du CT sous l'encre du professeur va de d = −5 à +2 selon la tuile, filtre ou
   pas ; le CT ne donne pas de profondeur stable pour cette carte. (v1, avec la carte des Chen, n'était pas plus
   stable par tuile : pic de −3,0 à +1,8 sur les 12 tuiles mesurées, 6 autres à 0,6 par défaut,

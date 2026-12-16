@@ -1,5 +1,5 @@
 """Second, independent check of the point -> render pixel mapping (0841-rc, 1447-rc): CT read directly at the
-point (trilinear, level 0) against the render's two middle layers (d = +-0.5) at the point's pixel. A wrong pixel
+point (trilinear, level 0) against the render's middle layer (d = 0, odd layer count) or two middle layers (d = +-0.5) at the point's pixel. A wrong pixel
 would give a correlation near 0; the right one, high. Also against a pixel shifted by 8 px (control)."""
 import sys, json, numpy as np
 sys.path.insert(0, "/home/user/vesuvius-3d-ink-labels/tools")
@@ -18,7 +18,7 @@ for g, (r0, r1, c0, c1) in enumerate(d["win"]):
         for i, (r, c) in enumerate(zip(rr - r0, cc - c0)):
             if 0 <= r < r1 - r0 and 0 <= c < c1 - c0:
                 b = np.fromfile(f"{zarr_dir}/0/0/{r // T}/{c // T}", np.uint8).reshape(S, T, T)
-                out[i] = b[S // 2 - 1:S // 2 + 1, r % T, c % T].mean()
+                out[i] = (b[S // 2, r % T, c % T] if S % 2 else b[S // 2 - 1:S // 2 + 1, r % T, c % T].mean())  # d = 0 (odd S) or +-0.5
         return out
     ct = ch.sample(d["zyx"][m].astype(np.float64))
     rc = d["rc"][m]

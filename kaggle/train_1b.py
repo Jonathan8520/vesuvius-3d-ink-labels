@@ -48,7 +48,8 @@ GATE_SETS = ("0841", "1447")  # human labels on other scrolls, already looked at
 STEP = 1500       # the student is the last EMA checkpoint, fixed before training (no step selection)
 GO_MEAN = 0.005   # stop (c): go only if the student beats v8b by >= 0.5 point on the mean of 0841 and 1447 ...
 GO_FLOOR = -0.01  # ... and is not more than 1 point below v8b on either of them
-V8B_REF = {"0841": 0.5830334567261458, "1447": 0.5371857761162886}  # results/eval_baseline (d-point 3: within 0.2 pt)
+V8B_REF = {"0841": 0.5830334567261458, "1447": 0.5371857761162886}
+PTS_SHA = {"0841": "ab065ff1", "1447": "7081a02a", "0306B_w074": "40793e5d"}  # sha256 prefixes of the point sets  # results/eval_baseline (d-point 3: within 0.2 pt)
 
 E = os.environ.get
 PROBE = E("PROBE", "0") == "1"
@@ -188,8 +189,20 @@ def stage_and_train(tools, env, ck, out):
         raise SystemExit(rc)
 
 
+def find_points():
+    """The registered point sets, checked before any GPU work (CHECK_PTS=0 only for the CPU dry run on subsets)."""
+    pts = {os.path.basename(p)[4:-4]: p for p in glob.glob(f"{INPUT}/**/pts_*.npz", recursive=True)}
+    need = list(GATE_SETS) + (["0306B_w074"] if FINAL and not PROBE else [])
+    assert all(k in pts for k in need), f"missing point sets: {[k for k in need if k not in pts]}"
+    if E("CHECK_PTS", "1") == "1":
+        for k in need:
+            assert sha256(pts[k]).startswith(PTS_SHA[k]), f"point set {k} is not the registered one"
+    return pts
+
+
 def main():
     t0 = time.time()
+    find_points()
     out = os.path.join(W, "train_1b")
     os.makedirs(out, exist_ok=True)
     json.dump({"cfg": CFG, "repo_commit": REPO, "probe": PROBE}, open(os.path.join(out, "config.json"), "w"), indent=1)
@@ -222,7 +235,7 @@ def main():
         export_teacher(os.path.join(run, f"checkpoint-{s}.pt"), dst)
         os.remove(os.path.join(run, f"checkpoint-{s}.pt"))
         names.append((f"u{s}", dst))
-    pts = {os.path.basename(p)[4:-4]: p for p in glob.glob(f"{INPUT}/**/pts_*.npz", recursive=True)}
+    pts = find_points()
     ev = os.path.join(tools, "eval_points.py")
 
     def evaluate(sets, models, dst):

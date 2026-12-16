@@ -59,10 +59,10 @@ def main():
            "auc": {"start": full["V"], "student": full["S"], "teacher": full["T"]},
            "student_minus_start": {"value": full["S"] - full["V"], "ci95": ci(ds)},
            "teacher_minus_start": {"value": full["T"] - full["V"], "ci95": ci(dt)}}
-    if ci(dt)[0] > 0 or ci(dt)[1] < 0:
+    if ci(dt)[0] > 0:  # only when the teacher is reliably above the start (decision rule 8)
         rep["share"] = {"value": (full["S"] - full["V"]) / (full["T"] - full["V"]), "ci95": ci(ds / dt)}
     else:
-        rep["share"] = {"value": None, "note": "teacher - start interval contains 0: share not reported"}
+        rep["share"] = {"value": None, "note": "teacher - start interval not entirely above 0: share not reported"}
     print(json.dumps(rep, indent=1))
     if a.json:
         json.dump(rep, open(a.json, "w"), indent=1)
