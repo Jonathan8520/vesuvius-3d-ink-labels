@@ -43,15 +43,20 @@ bootstrap 95 % interval. Full report: [`docs/report.md`](docs/report.md).
 | test set | v8b | fine-tune | difference |
 |---|---:|---:|---|
 | PHerc0846B (same scroll, other piece, labelled by vincentl065) | 57.57 | 65.48 | **+7.91 [+5.44, +10.40]** |
-| PHerc0841 (unseen scroll, villa PR #2877 benchmark) | 58.30 | 57.17 | −1.13 [−3.64, +1.45] |
-| PHerc1447 (unseen scroll, YoussefMoNader's labels) | 53.72 | 54.96 | +1.24 [−0.30, +2.75] |
+| PHerc0841 (other scroll, villa PR #2877 benchmark) | 58.30 | 57.17 | −1.13 [−3.64, +1.45] |
+| PHerc1447 (other scroll, YoussefMoNader's labels) | 53.72 | 54.96 | +1.24 [−0.30, +2.75] |
 
-The gain holds on PHerc. 846; on the two unseen scrolls there is no clear change, and the pre-registered limit of
+The gain holds on PHerc. 846; on the two other scrolls there is no clear change, and the pre-registered limit of
 a 1-point drop is missed on PHerc0841 by 0.13 point. A weight average of v8b and the fine-tune (WiSE-FT, α = 0.5,
 registered before it was computed) keeps +6.08 [+4.36, +7.77] on PHerc0846B and stays within the limit on both
-unseen scrolls (PHerc0841 −0.50, PHerc1447 +1.02). Weights: Kaggle dataset
+other scrolls (PHerc0841 −0.50, PHerc1447 +1.02). Weights: Kaggle dataset
 [`jonathan8520/encre3d-ft846a-checkpoints`](https://www.kaggle.com/datasets/jonathan8520/encre3d-ft846a-checkpoints)
 (`ft846a_u750.pt`, `ft846a_wise05.pt`; CC BY-NC 4.0).
+
+**Lineage (added 2026-12-16).** The Chens' models that made the 2D map behind our labels were trained on two of the
+three PHerc0841 test segments (w00 and `20260221022814`) and on PHerc1447 w060, so the PHerc0841 and PHerc1447
+results are not independent of the labels. No PHerc0846B segment is in their training corpus for that map. Details
+and sources: [report, section 7](docs/report.md#7-limits).
 
 ![PHerc0846A prize sheet: reference map, base, v8b, fine-tune](docs/figures/PHerc0846A_prizesheet.jpg)
 
@@ -73,7 +78,7 @@ All pictures and what they show: [report, section 6](docs/report.md#6-pictures).
 
 ## Use the weights
 
-`ft846a_wise05.pt` stayed within 1 point of v8b on both unseen test scrolls; `ft846a_u750.pt` is the best on
+`ft846a_wise05.pt` stayed within 1 point of v8b on both other test scrolls; `ft846a_u750.pt` is the best on
 PHerc. 846. Both load in the unmodified `stos.infer`. Tested on CPU (8 s for a 128³ box) with the minimal `stos`
 package this repository builds:
 
