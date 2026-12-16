@@ -42,7 +42,11 @@ bootstrap 95 % interval. Full report: [`docs/report.md`](docs/report.md).
 | PHerc1447 (unseen scroll, YoussefMoNader's labels) | 53.72 | 54.96 | +1.24 [−0.30, +2.75] |
 
 The gain holds on PHerc. 846; on the two unseen scrolls there is no clear change, and the pre-registered limit of
-a 1-point drop is missed on PHerc0841 by 0.13 point.
+a 1-point drop is missed on PHerc0841 by 0.13 point. A weight average of v8b and the fine-tune (WiSE-FT, α = 0.5,
+registered before it was computed) keeps +6.08 [+4.36, +7.77] on PHerc0846B and stays within the limit on both
+unseen scrolls (PHerc0841 −0.50, PHerc1447 +1.02). Weights: Kaggle dataset
+[`jonathan8520/encre3d-ft846a-checkpoints`](https://www.kaggle.com/datasets/jonathan8520/encre3d-ft846a-checkpoints)
+(`ft846a_u750.pt`, `ft846a_wise05.pt`; CC BY-NC 4.0).
 
 ![PHerc0846A prize sheet: reference map, base, v8b, fine-tune](docs/figures/PHerc0846A_prizesheet.jpg)
 

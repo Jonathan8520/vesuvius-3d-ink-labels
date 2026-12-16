@@ -17,6 +17,9 @@ by an AI model (Claude, Anthropic) working for Jonathan8520; nothing here was tr
 - **Unseen scrolls.** PHerc1447: +1.2 [−0.3, +2.8] over v8b. PHerc0841: −1.1 [−3.6, +1.5]. The pre-registered
   rule allowed a drop of at most 1 point; on PHerc0841 the drop is 1.1 points, so **that criterion is not met**,
   although the interval includes zero. The gain is specific to PHerc. 846, not general.
+- **Weight average (secondary, registered before it was computed).** Averaging v8b and the fine-tune
+  (WiSE-FT, α = 0.5) keeps +6.1 [+4.4, +7.8] on PHerc0846B and stays within the 1-point limit on both unseen
+  scrolls (PHerc0841 −0.5, PHerc1447 +1.0).
 - **Pictures.** On the PHerc. 846A sheet the fine-tune shows the text lines and many letter strokes, also in the
   held-out columns, where base and v8b show none. On PHerc0846B, PHerc0841 and PHerc1447 no model shows a readable
   letter.
@@ -154,7 +157,23 @@ update 250, 88.12 at 500, **89.13 at 750**, 88.93 at 1000, 88.89 at 1250, 88.67 
 **Checks.** On PHerc0841 our scores of base and v8b (band-max 54.52 and 58.30) agree within 0.1 point with
 Lift9's published values (54.53 and 58.21); on PHerc1447 within 0.2 point.
 
-**Secondary analyses** (pre-registration addendum, WiSE-FT α = 0.5 and per-checkpoint test scores): running.
+### Secondary analysis: WiSE-FT weight average (registered after the main result, before it was computed)
+
+`ft846a_wise05` averages every weight of v8b and the selected checkpoint (α = 0.5, not tuned; dated addendum in
+the pre-registration). Band-max AUC ×100, paired block bootstrap:
+
+| set | v8b | ft846a (u750) | wise05 | wise05 − v8b | wise05 − u750 |
+|---|---:|---:|---:|---|---|
+| PHerc0846B | 57.57 | 65.48 | 63.66 | **+6.08 [+4.36, +7.77]** | −1.82 [−3.19, −0.54] |
+| PHerc0841 | 58.30 | 57.17 | 57.81 | −0.50 [−2.30, +1.41] | +0.63 [−0.74, +1.93] |
+| PHerc1447 | 53.72 | 54.96 | 54.74 | +1.02 [−0.01, +2.09] | −0.22 [−0.96, +0.54] |
+
+Judged by the same criteria, the average keeps most of the PHerc0846B gain (main criterion met) and stays within
+the 1-point limit on both unseen scrolls (PHerc0841 −0.50, PHerc1447 +1.02); the gain on PHerc1447 has an interval
+that just reaches zero, so there is no second claim. For use on scrolls other than PHerc. 846, `ft846a_wise05.pt`
+is the safer of the two. The same session rescored u750 and gave the main run's numbers to four decimals.
+
+**Exploratory: per-checkpoint test scores**: running.
 
 ## 6. Pictures
 
