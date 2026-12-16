@@ -1,7 +1,9 @@
 # 3D ink labels for PHerc. 846A and a pre-registered fine-tune of Lift9 v8b
 
-December 2026 Progress Prize submission by Jonathan8520. The labels, the training runs and this report were made
-by an AI model (Claude, Anthropic) working for Jonathan8520; nothing here was traced by hand.
+December 2026 Progress Prize submission by Jonathan8520, who directed the work: goal, working rules (measured
+claims only, tests fixed before training, every result published), choice of the test scrolls and releases. The
+code, the labels, the training runs and this report were made by an AI model (Claude, Anthropic) under his
+direction; nothing here was traced by hand.
 
 ## Summary
 
@@ -256,13 +258,16 @@ Everything runs from this repository at a pinned commit; the Kaggle scripts fetc
    docs/training_regions.json`.
 
 Weights: `ft846a_u750.pt` (sha256 `5d3b3d9b…c55c688`), EMA teacher only, loadable by the unmodified
-`stos.infer`:
+`stos.infer`. With a full villa install (its remote reader and OME-Zarr writer):
 
 ```bash
 python -m vesuvius.ink_detection.stos.infer --checkpoint ft846a_u750.pt --resolution 0 \
   --volume https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0846B/volumes/20250804142305-9.362um-1.2m-113keV-masked.zarr \
   --bbox Z0 Y0 X0 Z1 Y1 X1 --out pred.ome.zarr
 ```
+
+With only the minimal package of `tools/stos_minipkg.py`, copy the box first (`tools/stage_zarr.py URL 0 DIR
+--bbox ...`) and write `.npz`; the tested commands are in the [README](../README.md#use-the-weights).
 
 ## 9. Credits and licences
 
