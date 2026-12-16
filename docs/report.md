@@ -16,7 +16,7 @@ direction; nothing here was traced by hand.
 - **Main result (pre-registered).** On PHerc0846B, the other piece of the same scroll, labelled by hand by
   another person (vincentl065) and never used here for training or selection, the band-max AUC rises from
   0.576 (v8b) to **0.655**: **+7.9 points, 95 % interval [+5.4, +10.4]**. Base `stos`: 0.539.
-- **Other scrolls.** PHerc1447: +1.2 [−0.3, +2.8] over v8b. PHerc0841: −1.1 [−3.6, +1.5]. The pre-registered
+- **Other scrolls.** PHerc1447: +1.2 [−0.3, +2.8] over v8b. PHerc0841: −1.1 [−3.6, +1.4]. The pre-registered
   rule allowed a drop of at most 1 point; on PHerc0841 the drop is 1.1 points, so **that criterion is not met**,
   although the interval includes zero. The gain is specific to PHerc. 846, not general. The models that made our
   846A labels had been trained on parts of both of these test sets, so these two tests are not independent of the
