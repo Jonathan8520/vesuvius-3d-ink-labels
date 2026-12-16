@@ -92,7 +92,10 @@ rapporté par vincentl065 sur w074 (0,329 contre 0,000). S3 contient déjà des 
 autres) pour le segment w074 : noms de fichiers vus, aucune ouverte.
 
 Recouvrement avec l'entraînement de Prodigle : distance 3D minimale entre les pixels étiquetés de w074_retraced et
-l'emprise de leurs 23 331 tuiles (5 surfaces, emprise élargie à [−64, +128) px) = 2,594 mm ; leur audit : 2,925 mm.
+l'emprise de leurs 23 331 tuiles (5 surfaces) = 2,586 mm sur les 818 462 pixels étiquetés avec une emprise élargie
+à [−64, +128) px (2,594 mm sur un sous-échantillon ; 2,69 mm à [−32, +96) ; 2,93 mm sans marge, comme leur audit :
+2,925 mm). Recalculé deux fois de façon indépendante le 16/12 ; lignes inversées confirmées (corrélation 1,000
+contre 0,27).
 
 ## Vérifications faites le 16/12 (CT seul pour 0306B, aucune sortie de modèle ouverte sur 0306B)
 

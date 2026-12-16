@@ -11,6 +11,12 @@
   w074 choisi avant tout entraînement ; essai 1 arrêté sans GPU ; variante 1b acceptée par Jonathan, liste à lui
   montrer avant le premier entraînement).
 - Jonathan a activé « ultracode » le 16/12 : sous-agents permis pour vérifier (au moins 2 fois).
+- 1b, 16/12 après-midi : cartes reader-v3 faites (CPU) sur 846A et 846B ; règle amendée avant tout entraînement
+  (étiquettes sur le maillage, pas de mise de côté, élève = étape 1500, 0306B seulement si l'élève gagne ≥ 0,5 point
+  en moyenne sur 0841 et 1447 sans perdre > 1 point sur l'un). Étiquettes `labels/PHerc0846_r3/`, script
+  `kaggle/train_1b.py` (essai à blanc sur CPU passé, 0306B désactivé), points 0306B prêts en local
+  (`make_eval_points.py 0306b-w074`, pas encore sur Kaggle). **Aucun entraînement lancé : attend le feu vert de
+  Jonathan sur la liste remplie.** Cartes et images de 846B gardées hors dépôt (lettres déjà tracées par vincentl065).
 
 
 ## Ce qui est fait et publié
