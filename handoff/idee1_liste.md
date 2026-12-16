@@ -113,8 +113,15 @@ Recouvrement avec l'entraînement de Prodigle : distance 3D minimale, de surface
 entraînement : 2,69 mm. Sans marge : 2,93 mm, comme leur audit (2,925 mm, de toute la zone aux tuiles). L'épaisseur
 que lit leur modèle de part et d'autre de la surface (environ ±0,1 mm) laisse plus de 2,3 mm. Cela ne touche que
 l'origine des étiquettes : A-hn n'est pas dans la chaîne 1b. Recalculé
-deux fois de façon indépendante le 16/12. La distance ne dépend presque pas du sens des lignes (2,571 mm sans
-inversion) : le sens est établi par les contrôles d'alignement (Vérifications, premier point).
+deux fois de façon indépendante le 16/12 (les deux donnent 2,586 mm ; l'ancien 2,594 venait d'une grille de 16 px).
+La distance ne dépend presque pas du sens des lignes (2,57 à 2,58 mm sans inversion) : le sens est établi par les
+contrôles d'alignement (Vérifications, premier point). Couverture : les modèles de leur image (hn4 s0 à s2) et
+leurs comparaisons (self_main, hn4B) utilisent exactement ces 23 331 tuiles ; leur contrôle « decoy » (hn4_decoy,
+hors de l'image) a une autre liste de 13 536 tuiles sur les mêmes 5 surfaces, non mesurée ici ; leur code met à
+zéro tout CT d'entraînement à moins de 2,2 mm de la zone (non revérifié). Usage de `w074_retraced` par d'autres
+pour entraîner : rôle « reference » (évaluation) dans le jeu de vincentl065, aucun modèle HF ne déclare ce jeu ;
+un usage non publié ne peut pas être exclu. Pixel de w074 : 8,64 µm (rendu de Prodigle ; le « 9.362 » de
+`provenance.json` est la valeur nominale du jeu, non utilisée).
 
 ## Vérifications faites le 16/12 (CT seul pour 0306B, aucune sortie de modèle ouverte sur 0306B)
 
