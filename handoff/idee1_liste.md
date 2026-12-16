@@ -19,7 +19,8 @@ résultats secondaires déclarés comme déjà regardés. Le reste est inchangé
    (`vesuvius.ink_detection.inference.infer`, villa `8ff06f76`), `--overlap 0.5 --blend-mode hann --direction forward`,
    sur nos rendus de surface (`tools/render_surface_volume.py`) : 28 couches pour un scan de 9,36 µm, 31 pour
    8,64 µm, couche k à ((n − 1)/2 − k) voxels le long de la normale **sortante** (convention de l'équipe, vérifiée
-   sur 8 segments de 6 rouleaux ; sens de la normale par `tools/mesh_orientation.py`). Commandes :
+   sur 8 segments de 6 rouleaux ; normale = produit vectoriel des vecteurs zyx d/dligne × d/dcolonne, sens par
+   `tools/mesh_orientation.py`). Commandes exactes gardées dans `handoff/checks/2026-12-16/run_*.sh`. Commandes :
    846A `--slices 28 --first -13.5 --sign -1` ; 846B `--slices 28 --first -13.5 --sign 1` ; 0306B (passage final)
    `--slices 31 --first -15 --sign 1`. Secondaires (précisé le 16/12, avant tout entraînement) : 0841, maillages
    9,366 µm des 3 segments du banc, `--slices 28 --sign -1`, fenêtres `--window` 1400 3380 2468 3915 (w00),

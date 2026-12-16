@@ -17,6 +17,10 @@
   `kaggle/train_1b.py` (essai à blanc sur CPU passé, 0306B désactivé), points 0306B prêts en local
   (`make_eval_points.py 0306b-w074`, pas encore sur Kaggle). **Aucun entraînement lancé : attend le feu vert de
   Jonathan sur la liste remplie.** Cartes et images de 846B gardées hors dépôt (lettres déjà tracées par vincentl065).
+- 1b, suite : reader-v3 sera aussi noté sur 0841 et 1447 (règle 8 précisée) ; points avec pixel de rendu
+  (`make_eval_points.py 0841-rc` / `1447-rc`, à refaire depuis les données publiques si le conteneur est perdu),
+  rendus CT faits en local (`handoff/checks/2026-12-16/run_render_secondaries.sh`). Noyau Kaggle prêt en local, non
+  envoyé ; jeu privé `encre3d-0306b-points` prêt, non envoyé.
 
 
 ## Ce qui est fait et publié
