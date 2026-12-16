@@ -41,7 +41,14 @@ Thanks to Jeff & David Chen, andreBurnt, vincentl065, YoussefMoNader and the vil
 **6. T&C:** à cocher par toi.
 
 
-## Correction du 16/12 (lignée des étiquettes 846A), à publier par Jonathan
+## Correction du 16/12 (lignée des étiquettes 846A), publiée par Jonathan le 16/12
+
+État publié (fait par Jonathan le 16/12, d'après son message) :
+- Discord #robots : le post d'origine a été **modifié** (pas de réponse dans le fil) : « Other scrolls » à la
+  place de « unseen », plus une ligne « Correction (Dec 16) ». La réponse de fil ci-dessous n'a donc pas été postée
+  telle quelle ; elle reste ici comme source du contenu.
+- Formulaire : une réponse ne peut pas être modifiée. Jonathan a envoyé une **2e réponse**, marquée
+  « CORRECTION … please use this one instead », avec le champ 5 corrigé ci-dessous.
 
 Commit sur `main` : `7cbc711` (rapport section 7, README, README des étiquettes, note datée dans la pré-inscription).
 Vérifié le 16/12 : HercUeNet commit `d671acd` (`utils/mix6.py`, corpus par défaut `mix28`, `PRIZE_SHEET =

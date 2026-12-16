@@ -1,4 +1,17 @@
-# État au 16/12/2026, 1 h 30 (fin de la session précédente)
+# État au 16/12/2026 (mis à jour en soirée)
+
+## Mis à jour le 16/12 au soir
+
+- Correction de lignée sur `main` (`7cbc711`) : les modèles des Chen derrière nos étiquettes 846A (corpus `mix28`,
+  HercUeNet `d671acd`) ont vu 2 des 3 segments de test de 0841 et 1447 w060 ; pas 846B.
+- Publiée par Jonathan le 16/12 : post #robots d'origine **modifié** (« Other scrolls », ligne « Correction
+  (Dec 16) »), pas de réponse dans le fil ; formulaire : **2e réponse** marquée « CORRECTION … please use this one
+  instead » (une réponse ne se modifie pas). Détail : `handoff/submission_drafts.md`.
+- Liste de contrôle obligatoire (a–d) dans `handoff/RULES.md`. Idée 1 : `handoff/idee1_liste.md` (test PHerc0306B
+  w074 choisi avant tout entraînement ; essai 1 arrêté sans GPU ; variante 1b acceptée par Jonathan, liste à lui
+  montrer avant le premier entraînement).
+- Jonathan a activé « ultracode » le 16/12 : sous-agents permis pour vérifier (au moins 2 fois).
+
 
 ## Ce qui est fait et publié
 
@@ -70,6 +83,9 @@ de variables d'environnement : changer les valeurs par défaut dans la copie (se
   à discuter (notre gain sur 846B, étiquettes à la main d'une autre personne, y répond en partie).
 
 ## Soumission de décembre
+
+Publié : post #robots et formulaire envoyés par Jonathan ; correction de lignée publiée le 16/12 (post modifié,
+2e réponse au formulaire marquée CORRECTION).
 
 Textes Discord et formulaire : `handoff/submission_drafts.md` (version à jour ; la copie de
 `encre3d-eval-outputs/drafts` est plus ancienne). Le message Discord commence par une ligne « AI disclosure: » et
