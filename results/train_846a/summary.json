@@ -1,0 +1,337 @@
+{
+ "selected": "u750",
+ "selection": {
+  "side": 256,
+  "step": 128,
+  "amp": "fp16",
+  "device": "cuda",
+  "sets": {
+   "846A_dense": {
+    "n_points": 81608,
+    "n_ink": 6399,
+    "models": {
+     "u250": {
+      "macro_point_auc": 0.8560442527299782,
+      "macro_band_max_auc": 0.8718177679083047,
+      "groups": {
+       "0": {
+        "point_auc": 0.8560442527299782,
+        "band_max_auc": 0.8718177679083047,
+        "n": 81587
+       }
+      },
+      "scored": 81587,
+      "windows": 381,
+      "seconds": 159.2,
+      "nan_fallbacks": 0,
+      "chunks_fetched": 646
+     },
+     "u500": {
+      "macro_point_auc": 0.8813426072144808,
+      "macro_band_max_auc": 0.8811725557978944,
+      "groups": {
+       "0": {
+        "point_auc": 0.8813426072144808,
+        "band_max_auc": 0.8811725557978944,
+        "n": 81587
+       }
+      },
+      "scored": 81587,
+      "windows": 381,
+      "seconds": 71.7,
+      "nan_fallbacks": 0,
+      "chunks_fetched": 646
+     },
+     "u750": {
+      "macro_point_auc": 0.8945490602613261,
+      "macro_band_max_auc": 0.8913417735070475,
+      "groups": {
+       "0": {
+        "point_auc": 0.8945490602613261,
+        "band_max_auc": 0.8913417735070475,
+        "n": 81587
+       }
+      },
+      "scored": 81587,
+      "windows": 381,
+      "seconds": 71.6,
+      "nan_fallbacks": 0,
+      "chunks_fetched": 646
+     },
+     "u1000": {
+      "macro_point_auc": 0.8939740230714316,
+      "macro_band_max_auc": 0.8892784577672854,
+      "groups": {
+       "0": {
+        "point_auc": 0.8939740230714316,
+        "band_max_auc": 0.8892784577672854,
+        "n": 81587
+       }
+      },
+      "scored": 81587,
+      "windows": 381,
+      "seconds": 71.6,
+      "nan_fallbacks": 0,
+      "chunks_fetched": 646
+     },
+     "u1250": {
+      "macro_point_auc": 0.8938888627835704,
+      "macro_band_max_auc": 0.8889143031231364,
+      "groups": {
+       "0": {
+        "point_auc": 0.8938888627835704,
+        "band_max_auc": 0.8889143031231364,
+        "n": 81587
+       }
+      },
+      "scored": 81587,
+      "windows": 381,
+      "seconds": 71.7,
+      "nan_fallbacks": 0,
+      "chunks_fetched": 646
+     },
+     "u1500": {
+      "macro_point_auc": 0.8920147201905176,
+      "macro_band_max_auc": 0.8866754187241128,
+      "groups": {
+       "0": {
+        "point_auc": 0.8920147201905176,
+        "band_max_auc": 0.8866754187241128,
+        "n": 81587
+       }
+      },
+      "scored": 81587,
+      "windows": 381,
+      "seconds": 71.6,
+      "nan_fallbacks": 0,
+      "chunks_fetched": 646
+     },
+     "v8b": {
+      "macro_point_auc": 0.7169470492189924,
+      "macro_band_max_auc": 0.7500024442559374,
+      "groups": {
+       "0": {
+        "point_auc": 0.7169470492189924,
+        "band_max_auc": 0.7500024442559374,
+        "n": 81587
+       }
+      },
+      "scored": 81587,
+      "windows": 381,
+      "seconds": 71.7,
+      "nan_fallbacks": 0,
+      "chunks_fetched": 646
+     }
+    }
+   },
+   "846A_scribbles": {
+    "n_points": 8093,
+    "n_ink": 915,
+    "models": {
+     "u250": {
+      "macro_point_auc": 0.9161688644872691,
+      "macro_band_max_auc": 0.9193875640047686,
+      "groups": {
+       "0": {
+        "point_auc": 0.9161688644872691,
+        "band_max_auc": 0.9193875640047686,
+        "n": 8093
+       }
+      },
+      "scored": 8093,
+      "windows": 207,
+      "seconds": 92.8,
+      "nan_fallbacks": 0,
+      "chunks_fetched": 400
+     },
+     "u500": {
+      "macro_point_auc": 0.9358102398494489,
+      "macro_band_max_auc": 0.9303611368678125,
+      "groups": {
+       "0": {
+        "point_auc": 0.9358102398494489,
+        "band_max_auc": 0.9303611368678125,
+        "n": 8093
+       }
+      },
+      "scored": 8093,
+      "windows": 207,
+      "seconds": 38.6,
+      "nan_fallbacks": 0,
+      "chunks_fetched": 400
+     },
+     "u750": {
+      "macro_point_auc": 0.9473509676653161,
+      "macro_band_max_auc": 0.9409294032920871,
+      "groups": {
+       "0": {
+        "point_auc": 0.9473509676653161,
+        "band_max_auc": 0.9409294032920871,
+        "n": 8093
+       }
+      },
+      "scored": 8093,
+      "windows": 207,
+      "seconds": 38.5,
+      "nan_fallbacks": 0,
+      "chunks_fetched": 400
+     },
+     "u1000": {
+      "macro_point_auc": 0.9470038231572793,
+      "macro_band_max_auc": 0.9405505894605101,
+      "groups": {
+       "0": {
+        "point_auc": 0.9470038231572793,
+        "band_max_auc": 0.9405505894605101,
+        "n": 8093
+       }
+      },
+      "scored": 8093,
+      "windows": 207,
+      "seconds": 38.5,
+      "nan_fallbacks": 0,
+      "chunks_fetched": 400
+     },
+     "u1250": {
+      "macro_point_auc": 0.9465191911532963,
+      "macro_band_max_auc": 0.9409138731430433,
+      "groups": {
+       "0": {
+        "point_auc": 0.9465191911532963,
+        "band_max_auc": 0.9409138731430433,
+        "n": 8093
+       }
+      },
+      "scored": 8093,
+      "windows": 207,
+      "seconds": 38.5,
+      "nan_fallbacks": 0,
+      "chunks_fetched": 400
+     },
+     "u1500": {
+      "macro_point_auc": 0.9459572129168208,
+      "macro_band_max_auc": 0.9409181363212122,
+      "groups": {
+       "0": {
+        "point_auc": 0.9459572129168208,
+        "band_max_auc": 0.9409181363212122,
+        "n": 8093
+       }
+      },
+      "scored": 8093,
+      "windows": 207,
+      "seconds": 38.6,
+      "nan_fallbacks": 0,
+      "chunks_fetched": 400
+     },
+     "v8b": {
+      "macro_point_auc": 0.8113124193992878,
+      "macro_band_max_auc": 0.844371462894363,
+      "groups": {
+       "0": {
+        "point_auc": 0.8113124193992878,
+        "band_max_auc": 0.844371462894363,
+        "n": 8093
+       }
+      },
+      "scored": 8093,
+      "windows": 207,
+      "seconds": 38.6,
+      "nan_fallbacks": 0,
+      "chunks_fetched": 400
+     }
+    }
+   }
+  }
+ },
+ "final": {
+  "side": 256,
+  "step": 128,
+  "amp": "fp16",
+  "device": "cuda",
+  "sets": {
+   "846B": {
+    "n_points": 237425,
+    "n_ink": 43960,
+    "models": {
+     "ft846a": {
+      "macro_point_auc": 0.6639454940625298,
+      "macro_band_max_auc": 0.6547980770019916,
+      "groups": {
+       "0": {
+        "point_auc": 0.6639454940625298,
+        "band_max_auc": 0.6547980770019916,
+        "n": 237316
+       }
+      },
+      "scored": 237316,
+      "windows": 972,
+      "seconds": 408.8,
+      "nan_fallbacks": 0,
+      "chunks_fetched": 1638
+     }
+    }
+   },
+   "1447": {
+    "n_points": 443292,
+    "n_ink": 111061,
+    "models": {
+     "ft846a": {
+      "macro_point_auc": 0.5533638814113826,
+      "macro_band_max_auc": 0.5496088052502304,
+      "groups": {
+       "0": {
+        "point_auc": 0.5249245494319708,
+        "band_max_auc": 0.5310872840304631,
+        "n": 241367
+       },
+       "1": {
+        "point_auc": 0.5818032133907943,
+        "band_max_auc": 0.5681303264699975,
+        "n": 201925
+       }
+      },
+      "scored": 443292,
+      "windows": 1427,
+      "seconds": 629.5,
+      "nan_fallbacks": 0,
+      "chunks_fetched": 2433
+     }
+    }
+   },
+   "0841": {
+    "n_points": 60213,
+    "n_ink": 16041,
+    "models": {
+     "ft846a": {
+      "macro_point_auc": 0.5699889488527404,
+      "macro_band_max_auc": 0.5717344910007598,
+      "groups": {
+       "0": {
+        "point_auc": 0.5541609953620533,
+        "band_max_auc": 0.5466355213238379,
+        "n": 30905
+       },
+       "1": {
+        "point_auc": 0.5688422427191373,
+        "band_max_auc": 0.5654647342054204,
+        "n": 18750
+       },
+       "2": {
+        "point_auc": 0.586963608477031,
+        "band_max_auc": 0.6031032174730212,
+        "n": 10558
+       }
+      },
+      "scored": 60213,
+      "windows": 573,
+      "seconds": 235.1,
+      "nan_fallbacks": 0,
+      "chunks_fetched": 1080
+     }
+    }
+   }
+  }
+ },
+ "minutes": 360.0
+}

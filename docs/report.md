@@ -251,7 +251,8 @@ Everything runs from this repository at a pinned commit; the Kaggle scripts fetc
 5. Comparisons: `python tools/compare_models.py SET__v8b.npz SET__ft846a.npz`; pictures:
    `python tools/render_maps.py rpts_SET.npz OUT base=... v8b=... ft846a=... --ref 0=REF.png:1 --metric band_max
    --stretch 50 99.7 --smooth 1`.
-6. Training regions with coordinates: `python tools/list_training_regions.py MANIFEST.json --out
+6. Raw results (scores, trainer logs, bootstrap outputs): [`results/`](../results/README.md).
+7. Training regions with coordinates: `python tools/list_training_regions.py MANIFEST.json --out
    docs/training_regions.json`.
 
 Weights: `ft846a_u750.pt` (sha256 `5d3b3d9b…c55c688`), EMA teacher only, loadable by the unmodified

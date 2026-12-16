@@ -1,0 +1,20 @@
+{
+ "cfg": {
+  "updates": 1500,
+  "batch_size": 16,
+  "parts": 4,
+  "workers": 4,
+  "learning_rate": 5e-05,
+  "final_learning_rate": 5e-06,
+  "warmup": 100,
+  "checkpoint_every": 250,
+  "precision": "float32",
+  "replay_share": 0.5,
+  "seed": 0,
+  "cooldown_from": 100,
+  "cooldown_updates": 1400,
+  "parts_used": 4
+ },
+ "repo_commit": "b0bec8910eb8facdad411a3dda8bdfa3830d97da",
+ "probe": false
+}

@@ -1,0 +1,66 @@
+{
+ "side": 256,
+ "step": 128,
+ "amp": "fp16",
+ "device": "cuda",
+ "sets": {
+  "0841": {
+   "n_points": 60213,
+   "n_ink": 16041,
+   "models": {
+    "base": {
+     "macro_point_auc": 0.5449852828225982,
+     "macro_band_max_auc": 0.54523760868861,
+     "groups": {
+      "0": {
+       "point_auc": 0.5552973294512344,
+       "band_max_auc": 0.5539607991308246,
+       "n": 30905
+      },
+      "1": {
+       "point_auc": 0.474344554861038,
+       "band_max_auc": 0.4590800924670368,
+       "n": 18750
+      },
+      "2": {
+       "point_auc": 0.6053139641555217,
+       "band_max_auc": 0.6226719344679685,
+       "n": 10558
+      }
+     },
+     "scored": 60213,
+     "windows": 573,
+     "seconds": 252.7,
+     "nan_fallbacks": 0,
+     "chunks_fetched": 1080
+    },
+    "v8b": {
+     "macro_point_auc": 0.5714749577912267,
+     "macro_band_max_auc": 0.5830334567261458,
+     "groups": {
+      "0": {
+       "point_auc": 0.5925322836163318,
+       "band_max_auc": 0.5916127578409603,
+       "n": 30905
+      },
+      "1": {
+       "point_auc": 0.6096646115387256,
+       "band_max_auc": 0.6003652067921685,
+       "n": 18750
+      },
+      "2": {
+       "point_auc": 0.5122279782186225,
+       "band_max_auc": 0.5571224055453087,
+       "n": 10558
+      }
+     },
+     "scored": 60213,
+     "windows": 573,
+     "seconds": 112.0,
+     "nan_fallbacks": 0,
+     "chunks_fetched": 1080
+    }
+   }
+  }
+ }
+}

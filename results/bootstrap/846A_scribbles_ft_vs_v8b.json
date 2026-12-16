@@ -1,0 +1,31 @@
+{
+ "a": "/tmp/claude-0/s/771651467304/scratchpad/k4/out/train_846a/eval_select/846A_scribbles__v8b.npz",
+ "b": "/tmp/claude-0/s/771651467304/scratchpad/k4/out/train_846a/eval_select/846A_scribbles__u750.npz",
+ "points": 8093,
+ "ink": 915,
+ "groups": 1,
+ "blocks": 168,
+ "block": 64,
+ "boot": 2000,
+ "seed": 0,
+ "point": {
+  "A": 0.8113277972919684,
+  "B": 0.947352642485311,
+  "B_minus_A": 0.13602484519334268,
+  "ci95": [
+   0.08295911088989345,
+   0.190570551251337
+  ],
+  "p_B_not_better": 0.0
+ },
+ "band_max": {
+  "A": 0.8443637739480228,
+  "B": 0.9409287942666343,
+  "B_minus_A": 0.09656502031861158,
+  "ci95": [
+   0.048810444797641316,
+   0.1437329595693343
+  ],
+  "p_B_not_better": 0.0
+ }
+}

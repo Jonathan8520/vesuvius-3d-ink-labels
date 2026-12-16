@@ -1,0 +1,31 @@
+{
+ "a": "/tmp/claude-0/s/771651467304/scratchpad/k2/out/eval_baseline/846A_dense__base.npz",
+ "b": "/tmp/claude-0/s/771651467304/scratchpad/k4/out/train_846a/eval_select/846A_dense__u750.npz",
+ "points": 81587,
+ "ink": 6399,
+ "groups": 1,
+ "blocks": 609,
+ "block": 64,
+ "boot": 2000,
+ "seed": 0,
+ "point": {
+  "A": 0.7477641012928592,
+  "B": 0.8945490883203866,
+  "B_minus_A": 0.1467849870275274,
+  "ci95": [
+   0.10166020909377874,
+   0.19926546125708006
+  ],
+  "p_B_not_better": 0.0
+ },
+ "band_max": {
+  "A": 0.7473310190469642,
+  "B": 0.891342124764916,
+  "B_minus_A": 0.14401110571795184,
+  "ci95": [
+   0.09845960560983527,
+   0.1988185249785861
+  ],
+  "p_B_not_better": 0.0
+ }
+}
