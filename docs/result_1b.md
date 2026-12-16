@@ -10,8 +10,8 @@ we ran on two surfaces of PHerc. 846. The rule, the gate and the test were commi
 
 The student failed the pre-registered gate on the two control scrolls: −1.8 [−5.8, +2.0] AUC points on PHerc0841
 and −1.3 [−3.2, +0.5] on PHerc1447 against v8b. Both intervals include zero, so the data show no transfer gain,
-not a proven loss. There is no sign that the student moved toward its teacher: on the same points reader-v3 scores
-85.4 and 81.5, against 58.3 and 53.7 for v8b.
+not a proven loss. There is no sign that the student moved toward its teacher: it closes −0.07 and −0.05 of the gap. On the
+same points (PHerc1447: 66 fewer), reader-v3 scores 85.4 and 81.5, against 58.3 and 53.7 for v8b.
 
 Because the gate failed, we ran no model on our reserved test (PHerc0306B w074). It stays our held-out test.
 
@@ -42,13 +42,16 @@ Because the gate failed, we ran no model on our reserved test (PHerc0306B w074).
 
 ## Rule fixed before training
 
-The rule is in `handoff/idee1_liste.md`. It went through three commits, all before training:
+The rule is in `handoff/idee1_liste.md`. It changed in ten commits, all before training (the kernel was pushed at
+14:56 UTC, after `d348dc4`). The three key versions are:
 
 1. **`8ef97ac`, first version.** The original gate was at least +2 points over v8b on held-out 846 scribbles.
 2. **`cefc757`, amendment.** A no-GPU trial of the committed label rule showed that it did not hold on the data:
-   CT depth was unstable from tile to tile and the held-out part was empty. The amendment put labels on the mesh,
+   CT depth was unstable from tile to tile, only 39 ink strokes were left for training, and the held-out
+   part was empty. The amendment put labels on the mesh,
    dropped the held-out part and moved the gate to PHerc0841 and PHerc1447.
-3. **`d348dc4`, final version.** This is the commit the Kaggle kernel ran.
+3. **`d348dc4`, final version.** This is the commit the Kaggle kernel ran. In between, `dd05532` added the
+   success criterion, what is published on a stop and the gap-share condition used below.
 
 The final rule:
 
@@ -98,26 +101,30 @@ main Claude session with separate code. No human has rechecked them. No bug was 
   - A score built only from labels 32 to 96 px away, with no image at all, already reaches 85.5 (PHerc0841) and
     89.9 (PHerc1447). The full-set AUC alone is therefore weak evidence of reading strokes.
   - The reader-v3 map shifted by 32 px (about 0.3 mm) along rows or columns still scores 75–78.
-  - Shifted by 128 px (np.roll, 8 directions), it averages 48.7 and 52.1. The reviewer's label-shift method gives
-    similar but not identical values, all near chance.
-  - About 39 % (PHerc0841) and 57 % (PHerc1447) of reader-v3's lead over v8b comes from no-ink points far from ink.
-- **But a lead remains next to the strokes.** The next table keeps only the no-ink points next to ink: the direct
-  and diagonal grid neighbours on PHerc0841 (grid step 5 px, within 8 px), the direct neighbours on PHerc1447 (grid
-  step 4 px, within 4 px). The label-only score above falls to 56.4 and 57.3 there.
+  - Shifted by 128 px (np.roll, 8 directions), it averages 48.7 and 52.1 (on PHerc1447, 61.5 and 62.1 along the
+    text lines). The reviewer's label-shift method gives similar means (50.3 and 54.2).
+- **But a lead remains next to the strokes.** The next table keeps all ink points and only the no-ink points next
+  to ink: the direct and diagonal grid neighbours on PHerc0841 (grid step 5 px, within 8 px), the direct neighbours
+  on PHerc1447 (grid step 4 px, within 4 px). The label-only score above falls to 56.4 and 57.3 there. Compared
+  with all points, reader-v3's lead over v8b shrinks by about 39 % on PHerc0841 and 57 % on PHerc1447 (52 % with
+  the same 8 px radius, `localneg_1447_r8_out.txt`).
 
 | Scroll | v8b | student | reader-v3 | student − v8b | reader-v3 − v8b |
 |---|---|---|---|---|---|
 | PHerc0841 | 55.0 | 57.2 | 71.6 | +2.1 [−1.2, +5.4] | +16.6 [+12.0, +21.3] |
 | PHerc1447 | 52.6 | 52.2 | 64.6 | −0.4 [−2.0, +1.2] | +12.1 [+10.0, +14.1] |
 
-- **Stroke edges stay blurred:** in a symmetric 8 px band around label edges, reader-v3 scores only 57.7 and 56.0
-  (v8b 51.4 and 50.5). Its information sits at the scale of strokes and letters, not of sharp edges.
+- **At label edges:** in a symmetric 8 px band around label edges, reader-v3 scores only 57.7 and 56.0 (v8b 51.4
+  and 50.5). At this scale neither the map nor the labels separate ink from background; the 1447 labels are brush
+  strokes about 0.6 mm wide.
+- **A likely label offset:** on PHerc0841 segment `20260221022814`, reader-v3 scores better when its map is read 20 rows
+  away (80.1 against 76.9, `offset_0841_g2.txt`; the reviewer found 80.2). This would lower every model's score there, not inflate reader-v3.
 
 All files are in `handoff/checks/2026-12-16/r3_secondary/`:
 
 | File | Content |
 |---|---|
-| `localneg_out.txt` | the local-negative AUCs |
+| `localneg_out.txt`, `localneg_1447_r8_out.txt` | the local-negative AUCs |
 | `local_boot_out.txt` and `local_boot/` | the intervals in the table above |
 | `local_extra_out.txt` | the label-only score and the edge band |
 | `shift32.txt`, `shift128.txt` | the shifted maps |
@@ -140,7 +147,8 @@ All files are in `handoff/checks/2026-12-16/r3_secondary/`:
    3D models read 256-voxel crops, but their score is taken within ±4 voxels of the mesh. Where the mesh sits off
    the ink, this favours reader-v3.
 3. **The PHerc0841 half of the gate was hard for any v8b fine-tune.**
-   - v8b was named as "the best of seven official-protocol looks" (Lift9 README, Selection).
+   - v8b was chosen on PHerc0841: it "was the best of seven official-protocol looks" on that benchmark when it was
+     named (Lift9 README, Selection).
    - Our earlier fine-tune with the same settings was 1.0 to 1.5 points under v8b on PHerc0841 at every checkpoint
      (`docs/report.md`).
    - PHerc1447 is the less biased half: −1.3 [−3.2, +0.5].
@@ -163,8 +171,10 @@ The table with sources is in `handoff/idee1_liste.md`, section a. Two exceptions
 - **The mesh geometry of PHerc0846A (chosen by the Chens) and PHerc0846B (vincentl065).** These sheet choices may
   have been guided by models that saw w074.
 
-On PHerc0306B we opened only the CT, a mesh and the labels, to build the test points. The surface is not untouched
-in the community: for example, the Chens' training corpus contains it.
+On PHerc0306B we opened no model map or prediction. We used only CT, meshes, CT renders and label images, to build
+the test points and check the layer direction, plus one published reader-v3 contrast figure for w074 (vincentl065,
+0.329 against 0.000). The surface is not untouched in the community: for example, the Chens' training corpus
+contains it.
 
 ## Files and reproduction
 

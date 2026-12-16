@@ -1,0 +1,4 @@
+# reader-v3 maps of PHerc0841 rolled along rows (np.roll); "roll rows -20" = map read 20 rows further down; per-segment AUC x100 (2 = 20260221022814)
+roll rows 0 {'0': 91.7, '1': 87.8, '2': 76.9}
+roll rows 20 {'0': 86.7, '1': 84.4, '2': 68.2}
+roll rows -20 {'0': 91.1, '1': 85.9, '2': 80.1}

@@ -332,9 +332,9 @@ un usage non publié ne peut pas être exclu. Pixel de w074 : 8,64 µm (rendu de
     53,5), 1447 moyenne 52,1 (47,0 à 62,1 ; 62,1 seulement le long des lignes) (`shift128.txt`).
   - Fond proche de l'encre seulement (points sans encre à ≤ 8 px d'un point d'encre sur 0841, ≤ 4 px sur 1447 ;
     `localneg_out.txt`) : v8b / élève / reader-v3 = 55,0 / 57,2 / 71,6 (0841) et 52,6 / 52,2 / 64,6 (1447).
-    reader-v3 garde donc +17 et +12 points sur v8b entre les traits ; environ 39 % (0841) et 57 % (1447) de son
+    reader-v3 garde donc +17 et +12 points sur v8b contre le fond voisin de l'encre ; environ 39 % (0841) et 57 % (1447) de son
     avance totale vient du fond loin du texte. Sur une bande de 8 px de part et d'autre des bords : 56 à 58, bords
-    flous (sous-agent seulement).
+    flous (sous-agent, puis `local_extra_out.txt`).
   - Origine des étiquettes (sous-agents, sources dans `audit_workflow_result.json`) : 0841 = étiquettes de l'équipe
     dessinées sur un rendu du scan à 2,4 µm, méthode documentée « un modèle prédit, un humain marque les traits
     visibles, on réentraîne » (modèles de surface 2,4 µm de l'équipe, pas reader-v3) ; 1447 = « refined ink labels »
@@ -347,7 +347,8 @@ un usage non publié ne peut pas être exclu. Pixel de w074 : 8,64 µm (rendu de
     d'environ 20 px sur ce segment ; vu par le sous-agent seulement, cela baisse reader-v3, ne le gonfle pas).
 - Bilan 1b : l'élève 3D ne se rapproche pas de son professeur sur les deux rouleaux de contrôle (part comblée
   −0,07 et −0,05). Sur ces étiquettes humaines, le lecteur 2D reader-v3 dépasse de loin les modèles 3D (+27 points,
-  +12 à +17 entre les traits). 0306B w074 n'a été noté par aucun modèle : il reste un test jamais regardé.
+  +12 à +17 contre le fond voisin de l'encre). Nous n'avons lancé aucun modèle sur 0306B w074 : il reste notre
+  test mis de côté (seuls CT, maillages, rendus CT et images d'étiquettes ouverts ; un contraste publié lu).
 - Précédent à connaître : Lift9 a essayé de porter en 3D des cartes 2,5D (`ink_9um`, noyau gaussien en profondeur ;
   son `v12`, README de Lift9). Sur des rouleaux non vus, c'était un échec : 0841 −2,58 [−4,37 ; −0,72] point contre
   v8b, 1447 −0,38 contre v11a. Notre v1 (carte
