@@ -1,0 +1,114 @@
+{
+ "side": 256,
+ "step": 128,
+ "amp": "fp16",
+ "device": "cuda",
+ "sets": {
+  "0841": {
+   "n_points": 60213,
+   "n_ink": 16041,
+   "models": {
+    "v8b": {
+     "macro_point_auc": 0.5714749577912267,
+     "macro_band_max_auc": 0.5830334567261458,
+     "groups": {
+      "0": {
+       "point_auc": 0.5925322836163318,
+       "band_max_auc": 0.5916127578409603,
+       "n": 30905
+      },
+      "1": {
+       "point_auc": 0.6096646115387256,
+       "band_max_auc": 0.6003652067921685,
+       "n": 18750
+      },
+      "2": {
+       "point_auc": 0.5122279782186225,
+       "band_max_auc": 0.5571224055453087,
+       "n": 10558
+      }
+     },
+     "scored": 60213,
+     "windows": 573,
+     "seconds": 262.2,
+     "nan_fallbacks": 0,
+     "chunks_fetched": 1080
+    },
+    "r3s": {
+     "macro_point_auc": 0.5659409860095144,
+     "macro_band_max_auc": 0.5652846886719668,
+     "groups": {
+      "0": {
+       "point_auc": 0.5603224844319908,
+       "band_max_auc": 0.5545188602052322,
+       "n": 30905
+      },
+      "1": {
+       "point_auc": 0.5570858927294976,
+       "band_max_auc": 0.5542600012032644,
+       "n": 18750
+      },
+      "2": {
+       "point_auc": 0.5804145808670547,
+       "band_max_auc": 0.587075204607404,
+       "n": 10558
+      }
+     },
+     "scored": 60213,
+     "windows": 573,
+     "seconds": 125.2,
+     "nan_fallbacks": 0,
+     "chunks_fetched": 1080
+    }
+   }
+  },
+  "1447": {
+   "n_points": 443292,
+   "n_ink": 111061,
+   "models": {
+    "v8b": {
+     "macro_point_auc": 0.5342675978461324,
+     "macro_band_max_auc": 0.5371857761162886,
+     "groups": {
+      "0": {
+       "point_auc": 0.5197213621780211,
+       "band_max_auc": 0.5300279193903529,
+       "n": 241367
+      },
+      "1": {
+       "point_auc": 0.5488138335142436,
+       "band_max_auc": 0.5443436328422242,
+       "n": 201925
+      }
+     },
+     "scored": 443292,
+     "windows": 1427,
+     "seconds": 654.7,
+     "nan_fallbacks": 0,
+     "chunks_fetched": 2433
+    },
+    "r3s": {
+     "macro_point_auc": 0.5285514905485418,
+     "macro_band_max_auc": 0.5239829853587127,
+     "groups": {
+      "0": {
+       "point_auc": 0.514141147189667,
+       "band_max_auc": 0.5166012664282865,
+       "n": 241367
+      },
+      "1": {
+       "point_auc": 0.5429618339074167,
+       "band_max_auc": 0.5313647042891388,
+       "n": 201925
+      }
+     },
+     "scored": 443292,
+     "windows": 1427,
+     "seconds": 315.2,
+     "nan_fallbacks": 0,
+     "chunks_fetched": 2433
+    }
+   }
+  }
+ }
+}

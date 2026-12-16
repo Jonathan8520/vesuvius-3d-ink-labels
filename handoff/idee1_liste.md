@@ -312,6 +312,17 @@ un usage non publié ne peut pas être exclu. Pixel de w074 : 8,64 µm (rendu de
   `pts_0841.npz` et `pts_1447.npz` du jeu `encre3d-eval-points` relus : identiques aux valeurs fixées) ; noyau
   `jonathan8520/encre3d-train-1b` version 1 poussé à 14:56 UTC, script identique à `kaggle/train_1b.py` de
   `d348dc4` avec `REPO_COMMIT` = `d348dc4638332679510b1490468c763e540bf65c`, réglages par défaut.
+- 16/12, résultat du noyau (fini vers 21:45 UTC ; sorties dans `results/train_1b/`) : entraînement 22 825 s
+  (1500 mises à jour, 4 parts, sans manque de mémoire), 407,8 min en tout. Jeux de points et rappel vérifiés par
+  sha256 (`pts_checked: true`). v8b retrouve 58,30 (0841) et 53,72 (1447). Élève u1500 : 56,53 et 52,40 ; écarts
+  −1,8 [−5,8 ; +2,0] et −1,3 [−3,2 ; +0,5] (`compare_models`, `reader_v3_secondary/*_student_vs_v8b.json`) ;
+  moyenne −1,55 et deux écarts < −1,00 : **arrêt (c), 0306B non utilisé** (aucun modèle lancé dessus pour 1b ;
+  cet élève ne le sera jamais). reader-v3 sur 0841 et 1447 (règle 8, après le noyau, CPU, `run_secondary_r3.sh`) :
+  AUC 85,44 et 81,46 sur les mêmes points (1447 : 443 226 points notés, 66 sans gabarit) ; écart reader-v3 − v8b
+  +27,1 [+22,5 ; +31,6] et +27,7 [+25,7 ; +29,7] ; part comblée par l'élève −0,07 [−0,23 ; +0,07] et
+  −0,05 [−0,12 ; +0,02] (`*_gap_share.json`). Contrôle (hors règle, après coup) : la carte décalée de 32 px garde
+  75 à 78, décalée de 128 px 50,6 (0841) et 62,1 (1447) ; analyse en cours (origine des étiquettes, points sans
+  encre proches de l'encre) avant toute lecture publique de ces chiffres.
 - Précédent à connaître : Lift9 a essayé de porter en 3D des cartes 2,5D (`ink_9um`, noyau gaussien en profondeur ;
   son `v12`, README de Lift9). Sur des rouleaux non vus, c'était un échec : 0841 −2,58 [−4,37 ; −0,72] point contre
   v8b, 1447 −0,38 contre v11a. Notre v1 (carte

@@ -1,0 +1,36 @@
+{
+ "start": "/tmp/claude-0/s/464152736277/scratchpad/k1b/train_1b/eval_secondary/0841__v8b.npz",
+ "student": "/tmp/claude-0/s/464152736277/scratchpad/k1b/train_1b/eval_secondary/0841__r3s.npz",
+ "teacher": "/tmp/claude-0/s/464152736277/scratchpad/k1b/train_1b/reader_v3_secondary/0841__reader-v3.npz",
+ "points": 60213,
+ "ink": 16041,
+ "block": 64,
+ "boot": 2000,
+ "seed": 0,
+ "auc": {
+  "start": 0.5830365424539777,
+  "student": 0.5652846567300825,
+  "teacher": 0.8544041442545239
+ },
+ "student_minus_start": {
+  "value": -0.01775188572389519,
+  "ci95": [
+   -0.05817986984217619,
+   0.02010509907737322
+  ]
+ },
+ "teacher_minus_start": {
+  "value": 0.2713676018005462,
+  "ci95": [
+   0.2246344987054238,
+   0.3155666914595526
+  ]
+ },
+ "share": {
+  "value": -0.06541637839635232,
+  "ci95": [
+   -0.22847167052219106,
+   0.07177291183078632
+  ]
+ }
+}

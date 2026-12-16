@@ -1,0 +1,58 @@
+[
+ {
+  "name": "PHerc0846A_r3",
+  "scroll": "PHerc0846A",
+  "volume": "/tmp/z846A",
+  "labels": "/tmp/data/PHerc0846A_r3_train.parquet",
+  "resolution": 0,
+  "weight": 0.25
+ },
+ {
+  "name": "PHerc0846B_r3",
+  "scroll": "PHerc0846B",
+  "volume": "/tmp/z846B",
+  "labels": "/tmp/data/PHerc0846B_r3_train.parquet",
+  "resolution": 0,
+  "weight": 0.25
+ },
+ {
+  "name": "replay_PHerc1667",
+  "scroll": "PHerc1667",
+  "volume": "/tmp/z_PHerc1667",
+  "labels": "/kaggle/input/datasets/jonathan8520/encre3d-train-replay/replay_PHerc1667_L2.parquet",
+  "resolution": 2,
+  "weight": 0.22915
+ },
+ {
+  "name": "replay_PHerc0139",
+  "scroll": "PHerc0139",
+  "volume": "/tmp/z_PHerc0139",
+  "labels": "/kaggle/input/datasets/jonathan8520/encre3d-train-replay/replay_PHerc0139_L2.parquet",
+  "resolution": 2,
+  "weight": 0.20835
+ },
+ {
+  "name": "replay_PHercParis4",
+  "scroll": "PHercParis4",
+  "volume": "/tmp/z_PHercParis4",
+  "labels": "/kaggle/input/datasets/jonathan8520/encre3d-train-replay/replay_PHercParis4_L2.parquet",
+  "resolution": 2,
+  "weight": 0.04165
+ },
+ {
+  "name": "replay_PHerc0009B",
+  "scroll": "PHerc0009B",
+  "volume": "/tmp/z_PHerc0009B",
+  "labels": "/kaggle/input/datasets/jonathan8520/encre3d-train-replay/replay_PHerc0009B_L2.parquet",
+  "resolution": 2,
+  "weight": 0.0104
+ },
+ {
+  "name": "replay_PHerc0500P2",
+  "scroll": "PHerc0500P2",
+  "volume": "/tmp/z_PHerc0500P2",
+  "labels": "/kaggle/input/datasets/jonathan8520/encre3d-train-replay/replay_PHerc0500P2_L2.parquet",
+  "resolution": 2,
+  "weight": 0.0104
+ }
+]

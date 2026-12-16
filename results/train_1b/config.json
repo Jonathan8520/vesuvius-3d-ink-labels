@@ -1,0 +1,37 @@
+{
+ "cfg": {
+  "updates": 1500,
+  "batch_size": 16,
+  "parts": 4,
+  "workers": 4,
+  "learning_rate": 5e-05,
+  "final_learning_rate": 5e-06,
+  "warmup": 100,
+  "checkpoint_every": 250,
+  "precision": "float32",
+  "replay_share": 0.5,
+  "seed": 0,
+  "cooldown_from": 100,
+  "cooldown_updates": 1400,
+  "parts_used": 4
+ },
+ "repo_commit": "d348dc4638332679510b1490468c763e540bf65c",
+ "probe": false,
+ "inputs": {
+  "pts_sha256": {
+   "0841": "ab065ff139aa4fd9e68190108b9dd163caf37c3ed66cd2eccef49dcd99aec97d",
+   "1447": "7081a02abe2126b9cd55c4d304a5d8bf96512725b33655d69ec995d18453d71a",
+   "0306B_w074": "40793e5db03ff0d00197e0ca39e212793faabd47ce7fb1a44bb4834082cd8135"
+  },
+  "pts_checked": true,
+  "replay_sha256": {
+   "replay_manifest.json": "4039719ce7939fe30879b2afc776fe8b70e62c8f9709151fd12fd52541706cb0",
+   "replay_PHerc1667_L2.parquet": "68fc5ea8904efbe709827826c86f12947bead22634e26f090af3a301d0c2f5de",
+   "replay_PHerc0139_L2.parquet": "e98b07ab0e7448a02bdf325b7e93d86985b0f918cd3b564aac8ed0e117f9a408",
+   "replay_PHercParis4_L2.parquet": "d48ea61958dd0c3ed8b4d19b3edd30303c490442fe02ac5481302cd8fadc3091",
+   "replay_PHerc0009B_L2.parquet": "3734e99eede8ce2b92b4a654dc074518132c08c18dc9338a2e26cbfa1ccfb96e",
+   "replay_PHerc0500P2_L2.parquet": "4858bf716401434fe2bc5ddfe41dd6ff7de93006f6061df86ce7d21ae39b1f35"
+  }
+ },
+ "prior_gpu_h": 0.0
+}

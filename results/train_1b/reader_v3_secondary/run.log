@@ -1,0 +1,6 @@
+pts_0841_rc.npz: OK
+pts_1447_rc.npz: OK
+/tmp/claude-0/s/464152736277/scratchpad/weights/reader-v3.pth: OK
+{"name": "reader-v3", "points": 60213, "scored": 60213, "ink": 16041, "groups": {"0": 0.9165967035070457, "1": 0.8778436570207733, "2": 0.7687720722357526}, "macro_auc": 0.8544041442545239}
+{"name": "reader-v3", "points": 443292, "scored": 443226, "ink": 111061, "groups": {"0": 0.852373850160041, "1": 0.7767967722377251}, "macro_auc": 0.814585311198883}
+done
