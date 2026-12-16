@@ -91,16 +91,20 @@ l'équipe (CT, rendu et maillage seulement) ; le sens de reader-v3 pour le passa
 rapporté par vincentl065 sur w074 (0,329 contre 0,000). S3 contient déjà des cartes de l'équipe (reader-v3 et
 autres) pour le segment w074 : noms de fichiers vus, aucune ouverte.
 
-Recouvrement avec l'entraînement de Prodigle : distance 3D minimale entre les pixels étiquetés de w074_retraced et
-l'emprise de leurs 23 331 tuiles (5 surfaces) = 2,586 mm sur les 818 462 pixels étiquetés avec une emprise élargie
-à [−64, +128) px (2,594 mm sur un sous-échantillon ; 2,69 mm à [−32, +96) ; 2,93 mm sans marge, comme leur audit :
-2,925 mm). Recalculé deux fois de façon indépendante le 16/12 ; lignes inversées confirmées (corrélation 1,000
-contre 0,27).
+Recouvrement avec l'entraînement de Prodigle : distance 3D minimale, de surface à surface, entre les 818 462 pixels
+étiquetés de w074_retraced et l'emprise de leurs 23 331 tuiles (5 surfaces), élargie à [−64, +128) px = 2,586 mm
+(surface w052 ; 2,588 mm sur les 51 158 points de test). À [−32, +96), la fenêtre réellement lue par leur
+entraînement : 2,69 mm. Sans marge : 2,93 mm, comme leur audit (2,925 mm, de toute la zone aux tuiles). L'épaisseur
+que lit leur modèle de part et d'autre de la surface (environ ±0,1 mm) laisse plus de 2,3 mm. Cela ne touche que
+l'origine des étiquettes : A-hn n'est pas dans la chaîne 1b. Recalculé
+deux fois de façon indépendante le 16/12. La distance ne dépend presque pas du sens des lignes (2,571 mm sans
+inversion) : le sens est établi par les contrôles d'alignement (Vérifications, premier point).
 
 ## Vérifications faites le 16/12 (CT seul pour 0306B, aucune sortie de modèle ouverte sur 0306B)
 
 - Placement des étiquettes de test : couche 10 de `layers.zarr` de vincentl065 = couche 20 du rendu de Prodigle,
-  lignes inversées (corrélation 1,000 sur 4 blocs) ; notre rendu du maillage de Prodigle retombe sur leur image de
+  lignes inversées (identique sur les 4 blocs disponibles, corrélation 1,000 ; sans inversion 0,15 ; sur toute
+  l'image, la classe « hors papyrus » tombe sur le CT nul : corrélation 0,935 contre 0,33 sans inversion) ; notre rendu du maillage de Prodigle retombe sur leur image de
   surface (pic 0,43 contre 0,07 ailleurs) et sur leur rendu à 41 couches couche par couche (r = 0,96 à 0,98, sans
   décalage entier ; contre les rendus de l'équipe, un décalage constant d'environ 0,5 px sous le pixel). Le maillage S3 du même segment est paramétré autrement : pas utilisé.
 - Sens des couches : sur 8 segments de l'équipe (0814 ×2, 0009B ×2, 0343P, 0841, 0306B, 0343), la couche 0 de
