@@ -27,3 +27,22 @@ Et aussi :
 - Tout ce qui est produit par l'IA est déclaré comme tel (README, rapport, Discord).
 - VM `amd-vm` / `amd-vm2` (outils MCP) : lire `~/CLAUDE.md` avant d'agir, demander avant toute action destructive,
   aucun secret.
+
+## Liste de contrôle obligatoire (demandée par Jonathan le 16/12)
+
+À appliquer avant chaque entraînement et avant chaque texte public (README, rapport, Discord, formulaire). La liste
+remplie est montrée à Jonathan avant le premier entraînement de chaque nouvelle idée.
+
+a. **Rouleau de test** : un tableau « vu par », avec sources, pour chaque modèle de la chaîne (poids de départ,
+   professeurs, modèles qui ont fait les étiquettes, réplay). Le test doit être absent de toutes les lignes, sinon il
+   n'est pas appelé « jamais vu ».
+b. **Sources** : chaque affirmation publique a sa source (fichier de résultats, fiche de modèle, page du challenge),
+   vérifiée le jour même.
+c. **Chiffres** : les chiffres du texte sont recopiés depuis les fichiers de résultats, pas de mémoire.
+d. **Risques** : avant de lancer, écrire en 3 lignes ce qui pourrait rendre le résultat faux ou trompeur, et vérifier
+   chaque point.
+
+Leçon du 16/12 : un rouleau « jamais regardé » par nous n'est pas forcément « jamais vu » par la chaîne (PHerc0139 a
+été proposé à tort : stos de base, Lift9 v8b et notre réplay l'ont vu). Et une affirmation sur la lignée se vérifie
+dans le code ou les fichiers du commit concerné, pas dans le README actuel d'un autre projet (les modèles des Chen
+qui ont fait notre carte 846A n'ont pas vu 846B ; leurs modèles plus tardifs, oui).

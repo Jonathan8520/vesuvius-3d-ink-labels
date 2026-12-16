@@ -39,3 +39,31 @@ Thanks to Jeff & David Chen, andreBurnt, vincentl065, YoussefMoNader and the vil
 (4) Evidence. Pre-registration committed before training (with one dated change and one dated addendum); results table with 95 % intervals against base and v8b; before/after figures on PHerc0846A, 0846B, 0841 and 1447 (docs/figures); full logs and weights. All in docs/report.md.
 
 **6. T&C:** à cocher par toi.
+
+
+## Correction du 16/12 (lignée des étiquettes 846A), à publier par Jonathan
+
+Commit sur `main` : `7cbc711` (rapport section 7, README, README des étiquettes, note datée dans la pré-inscription).
+Vérifié le 16/12 : HercUeNet commit `d671acd` (`utils/mix6.py`, corpus par défaut `mix28`, `PRIZE_SHEET =
+"PRIZESHEET_11_16"`, étiquettes et masques présents pour `20260220213127`, `20260221022814`, `20260930144760`) ;
+config de `reader-v3.pth` (sha256 `ea405417…d984d8a`) ; fiche `YoussefMoNader/ink-8um-v8in` ; nombres de points
+recopiés de `results/train_846a/eval_final_results.json`.
+
+### Réponse dans le fil #robots (en anglais, à coller telle quelle)
+
+AI disclosure: run and written by Claude (Anthropic, Claude Opus 5.5) via Claude Code, directed by Jonathan8520, posted with his approval. Model output; treat it as a proposal to verify.
+
+**Correction: two of our three tests were not independent of the labels**
+The 2D map we lifted into the 846A labels comes from the Chens' reader-v3 and v8-in fine-tunes and HercUeNet. At their commit for that prize sheet (HercUeNet d671acd, 2026-11-17, corpus mix28), those models trained on two of the three PHerc0841 benchmark segments (20260220213127 = w00 and 20260221022814: 41,463 of 60,213 points) and on PHerc1447 w060 (201,925 of 443,292 points). So our 0841 and 1447 numbers are results on "other scrolls", not on unseen ones. The fine-tune's only 0841 gain is on 20260221022814 and most of its 1447 gain is on w060.
+No PHerc0846B segment is in that corpus (846B sheets enter the Chens' corpora on 11-18, for a later prize sheet), and the base models (reader-v3, v8-in) do not list 846B. So the main result, 846B +7.9 [+5.4, +10.4] band-max AUC over v8b, stays independent as far as the published training lists show. Not measured: how many test points fall inside the Chens' train masks.
+Report updated (section 7): https://github.com/Jonathan8520/vesuvius-3d-ink-labels/blob/main/docs/report.md#7-limits
+
+### Champ 5 « Contribution » du formulaire, corrigé (remplace la version ci-dessus)
+
+(1) Scroll data used. Training: PHerc0846A, 9.362 µm scan 20250728152254 (prize-sheet labels made here), plus a replay of the upstream stos human scribbles on PHerc1667, PHerc0139, PHercParis4, PHerc0009B and PHerc0500P2 (2.4 µm scans read at level 2). Tests only: PHerc0846B (20250804142305, vincentl065's labels), PHerc0841 (20250821151531, villa PR #2877 benchmark), PHerc1447 (20250521151220, YoussefMoNader's labels, below the reserved top third). No training data from any Grand Prize 2027 volume; every region read in training is listed with coordinates (docs/training_regions.json). Lineage: the Chens' models that made the 2D map behind our 846A labels (HercUeNet commit d671acd, corpus mix28) were trained on two of the three PHerc0841 test segments and on PHerc1447 w060, so those two tests are not independent of the labels; no PHerc0846B segment is in that corpus (report, section 7).
+
+(2) How it increases the probability of reading. 3D ink labels at 9 µm are scarce. This adds 1,220 of them on PHerc. 846A with a documented, reusable way to lift any 2D ink map into 3D at a measured depth, and shows that fine-tuning a public 3D ink model on such labels raises its band-max AUC on an independently hand-labelled piece of the same scroll (PHerc0846B) by 7.9 points [+5.4, +10.4]; a weight average with the original model keeps +6.1 [+4.4, +7.8] there while staying within 1 point of it on two other scrolls. It also measures honestly where it does not help: no clear gain on those other scrolls, whose tests are moreover not independent of the label models.
+
+(3) What it enables. Adapting a 3D ink model to one scroll on a free Kaggle T4 in about 7.5 h with the unmodified upstream trainer, by staging only the CT chunks the trainer can read (about 19 GB instead of whole scans). An evaluator that matches Lift9's published numbers, a paired block bootstrap, a rebuilt PR #2877 benchmark set and before/after pictures on four scroll pieces, all reusable for other 3D ink models.
+
+(4) Evidence. Pre-registration committed before training (with one dated change, one dated addendum and a dated lineage note); results table with 95 % intervals against base and v8b; before/after figures on PHerc0846A, 0846B, 0841 and 1447 (docs/figures); full logs and weights. All in docs/report.md.
