@@ -4,7 +4,7 @@ Lien : https://github.com/Jonathan8520/vesuvius-3d-ink-labels (main fusionnée l
 
 ## Message Discord (salon #robots, en anglais, à coller tel quel)
 
-AI disclosure: this work and this post were made by Claude (Anthropic), an AI model, for Jonathan8520.
+AI disclosure: Jonathan8520 directed this project (goal, rules, pre-registered criteria, review, releases); the code, labels, training and this post were produced by Claude (Anthropic), an AI model, under his direction.
 
 **3D ink labels for PHerc. 846A + a pre-registered fine-tune of Lift9 v8b on a free Kaggle T4**
 - Labels: 1,220 automatic 3D ink / no-ink scribbles on the 846A prize sheet (9.362 µm), exact `stos` Parquet schema. Not hand-traced: the Chens' 2D reading is lifted into the scan at the depth where the CT contrast peaks (+7.5 grey levels at d = 0…+1 voxel).
@@ -20,7 +20,7 @@ Thanks to Jeff & David Chen, andreBurnt, vincentl065, YoussefMoNader and the vil
 
 **1. Full name:** (toi)
 
-**2. Team description:** Solo: Jonathan8520. The work (labels, code, training, report) was done by an AI model, Claude (Anthropic), working on Jonathan8520's behalf; this is stated in the repository and the report.
+**2. Team description:** Solo: Jonathan8520. I directed the project: the goal, the working rules (measured claims only, tests fixed before training, every result published), the choice of test scrolls and every release. The code, labels, training runs and report were produced by an AI model, Claude (Anthropic), under my direction; this is stated in the repository and the report.
 
 **3. Discord display name:** (toi)
 

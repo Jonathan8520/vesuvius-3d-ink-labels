@@ -77,4 +77,6 @@ se poste seulement dans #robots (règle du serveur, #rules, 29/07/2026). Jonatha
 
 Vérifié le 16/12 contre la page des prix : 6 champs du formulaire couverts ; avant/après sur plusieurs rouleaux ;
 exemple d'usage des poids testé (CPU, 8 s pour 128³ : `stage_zarr.py --bbox` puis `stos.infer --out pred.npz`).
-Ces ajouts au README sont le commit `3bfcd6e` (parent `72acabe`), à pousser sur `main` avec l'accord de Jonathan.
+Poussés sur `main` le 16/12 avec l'accord de Jonathan (`3bfcd6e`, puis `b122f86` : rôle de Jonathan écrit dans
+README, rapport et README des étiquettes). Jonathan a dirigé le projet et travaillé en parallèle : ne jamais écrire
+que l'IA a tout fait seule ; ne jamais lui attribuer ce qu'il n'a pas fait (code, étiquettes, entraînement).
