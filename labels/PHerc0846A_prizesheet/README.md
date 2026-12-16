@@ -24,6 +24,11 @@ reading (step 3 below). That reading was confirmed by the Vesuvius Challenge pap
   Drive folder linked in the prize announcement and in [HercUeNet](https://github.com/jeff-j-chen/HercUeNet) (MIT).
 - 2D ink map: `PRIZESHEET_11_16/ensemble_z_score.npy` (2161 × 5441, one pixel per voxel on the surface), the
   z-score ensemble of three models (reader-v3 finetune, v8-in finetune, HercUeNet).
+- Training data of those three models (added 2026-12-16): the corpus `mix28` of HercUeNet commit `d671acd`
+  (2026-11-17, the commit whose prize sheet is `PRIZESHEET_11_16`). Besides PHerc0846A sheets it holds donor segments
+  of other scrolls, among them PHerc0841 `20260220213127` (w00) and `20260221022814` and PHerc1447 `20260930144760`
+  (w060), but no PHerc0846B segment. Models trained on these labels should not be called unseen on those PHerc0841
+  and PHerc1447 segments. See the [report, section 7](../../docs/report.md#7-limits).
 - sha256: x.tif `832520a7…beb0`, y.tif `2cc13e16…c4ff`, z.tif `c3c39bc5…a070`, meta.json `6f046442…1e23`,
   ensemble_z_score.npy `41cba60d…0204`.
 

@@ -16,11 +16,13 @@ direction; nothing here was traced by hand.
 - **Main result (pre-registered).** On PHerc0846B, the other piece of the same scroll, labelled by hand by
   another person (vincentl065) and never used here for training or selection, the band-max AUC rises from
   0.576 (v8b) to **0.655**: **+7.9 points, 95 % interval [+5.4, +10.4]**. Base `stos`: 0.539.
-- **Unseen scrolls.** PHerc1447: +1.2 [−0.3, +2.8] over v8b. PHerc0841: −1.1 [−3.6, +1.5]. The pre-registered
+- **Other scrolls.** PHerc1447: +1.2 [−0.3, +2.8] over v8b. PHerc0841: −1.1 [−3.6, +1.5]. The pre-registered
   rule allowed a drop of at most 1 point; on PHerc0841 the drop is 1.1 points, so **that criterion is not met**,
-  although the interval includes zero. The gain is specific to PHerc. 846, not general.
+  although the interval includes zero. The gain is specific to PHerc. 846, not general. The models that made our
+  846A labels had been trained on parts of both of these test sets, so these two tests are not independent of the
+  labels (section 7, *Lineage of the labels*, added 2026-12-16).
 - **Weight average (secondary, registered before it was computed).** Averaging v8b and the fine-tune
-  (WiSE-FT, α = 0.5) keeps +6.1 [+4.4, +7.8] on PHerc0846B and stays within the 1-point limit on both unseen
+  (WiSE-FT, α = 0.5) keeps +6.1 [+4.4, +7.8] on PHerc0846B and stays within the 1-point limit on both other
   scrolls (PHerc0841 −0.5, PHerc1447 +1.0).
 - **Pictures.** On the PHerc. 846A sheet the fine-tune shows the text lines and many letter strokes, also in the
   held-out columns, where base and v8b show none. On PHerc0846B, PHerc0841 and PHerc1447 no model shows a readable
@@ -126,8 +128,8 @@ interval. `ft846a` is the selected checkpoint (update 750).
 | set | base | v8b | ft846a | ft846a − v8b | ft846a − base |
 |---|---:|---:|---:|---|---|
 | **PHerc0846B** (test, main) | 53.85 | 57.57 | **65.48** | **+7.91 [+5.44, +10.40]** | +11.63 [+8.68, +14.33] |
-| PHerc0841 (test, unseen scroll) | 54.52 | 58.30 | 57.17 | −1.13 [−3.64, +1.45] | +2.65 [−0.64, +6.00] |
-| PHerc1447 (test, unseen scroll) | 52.12 | 53.72 | 54.96 | +1.24 [−0.30, +2.75] | +2.84 [+1.04, +4.53] |
+| PHerc0841 (test, other scroll) | 54.52 | 58.30 | 57.17 | −1.13 [−3.64, +1.45] | +2.65 [−0.64, +6.00] |
+| PHerc1447 (test, other scroll) | 52.12 | 53.72 | 54.96 | +1.24 [−0.30, +2.75] | +2.84 [+1.04, +4.53] |
 | 846A held-out columns (selection) | 74.73 | 75.00 | 89.13 | +14.13 [+10.69, +17.73] | +14.40 [+9.85, +19.88] |
 | 846A held-out scribbles | 83.08 | 84.44 | 94.09 | +9.66 [+4.88, +14.37] | +11.01 [+4.38, +18.79] |
 
@@ -171,7 +173,7 @@ the pre-registration). Band-max AUC ×100, paired block bootstrap:
 | PHerc1447 | 53.72 | 54.96 | 54.74 | +1.02 [−0.01, +2.09] | −0.22 [−0.96, +0.54] |
 
 Judged by the same criteria, the average keeps most of the PHerc0846B gain (main criterion met) and stays within
-the 1-point limit on both unseen scrolls (PHerc0841 −0.50, PHerc1447 +1.02); the gain on PHerc1447 has an interval
+the 1-point limit on both other scrolls (PHerc0841 −0.50, PHerc1447 +1.02); the gain on PHerc1447 has an interval
 that just reaches zero, so there is no second claim. For use on scrolls other than PHerc. 846, `ft846a_wise05.pt`
 is the safer of the two. The same session rescored u750 and gave the main run's numbers to four decimals.
 
@@ -226,12 +228,35 @@ consistently, so the references are aligned with the model panels.
 
 - **The labels are automatic.** They come from a 2D model ensemble, not from a person, and carry its errors.
   No-ink labels exist only between text lines.
+- **Lineage of the labels (added 2026-12-16).** The 2D map lifted into our 846A labels
+  (`PRIZESHEET_11_16/ensemble_z_score.npy`) is the ensemble of three models of Jeff Chen and David Chen: a reader-v3
+  fine-tune, a v8-in fine-tune and HercUeNet. In their repository at the commit tied to that prize sheet
+  ([HercUeNet `d671acd`, `utils/mix6.py`](https://github.com/jeff-j-chen/HercUeNet/blob/d671acd057aebccd4c1783fe0fff94fba914a422/utils/mix6.py),
+  2026-11-17: `PRIZE_SHEET = "PRIZESHEET_11_16"`, runs tagged `_ps6`), the three models train on its default corpus, `mix28`.
+  Its donor segments, each with a label and a train mask in that repository, include:
+  - PHerc0841 `20260220213127` (w00) and `20260221022814`: two of the three segments of our PHerc0841 test set
+    (30,905 and 10,558 of its 60,213 points);
+  - PHerc1447 `20260930144760`, their id for winding w060: one of the two windings of our PHerc1447 test set
+    (201,925 of its 443,292 points).
+
+  They train only inside their hand-painted masks of these segments; we have not measured how many of our test
+  points fall inside those masks. So **our PHerc0841 and PHerc1447 results are not independent of the models that
+  made the labels**, and they are not results on scrolls unseen by the whole chain. The fine-tune's only gain on
+  PHerc0841 is on `20260221022814` (band-max 55.71 → 60.31) and most of its gain on PHerc1447 is on w060
+  (54.43 → 56.81): both are segments the label models trained on.
+
+  PHerc0846B: no PHerc0846B segment is in that corpus. The Chens' later corpora (`mix28x`, from 2026-11-18, made
+  for their later prize sheet `PRIZESHEET_11_19`) add PHerc0846B sheets, but those later models did not make the
+  map used here. The base models of the ensemble do not list PHerc0846B, PHerc0841 or PHerc1447 either: reader-v3
+  (scrolls in the training config stored in its checkpoint: 0139, 1667, Paris 4, 0814, 0009B, 0343P, 0500P2, 0172)
+  and v8-in (model card: Scroll 1, Scroll 5, PHerc. 1667, 0139, 0814, 0500P2 and a fragment). As far as these
+  published lists show, the PHerc0846B test is independent of the label models.
 - **One sheet of one scroll** for training. The main gain is measured on another piece of the same scroll
   (PHerc0846B, same scan protocol: 9.362 µm, 113 keV), labelled independently. On two other scrolls there is no
   clear gain, and a 1.1-point drop on PHerc0841. The fine-tune is a PHerc. 846 model, not a better general model.
 - **One run, one seed.** Seed-to-seed variation was not measured. Lift9 reports that four runs of one recipe land
   within about 1 point of band-max AUC on PHerc0841.
-- **AUC values on the unseen scrolls are close to 0.5** for every model: none of them reads text there.
+- **AUC values on the other scrolls are close to 0.5** for every model: none of them reads text there.
 - **Selection on the same sheet** as the training labels (held-out columns), as pre-registered; the selection
   numbers are optimistic for that reason and are not a claim.
 - **Bootstrap.** 64³-voxel blocks; if spatial correlation reaches further, the intervals are too narrow.

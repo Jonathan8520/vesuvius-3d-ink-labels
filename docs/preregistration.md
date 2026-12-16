@@ -99,6 +99,13 @@ All numbers are published, whatever they are.
   PHerc0846A and PHerc0846B are two pieces of one scroll. The question and the result criteria now name it. The
   recipe and the selection rule do not change.
 
+## Note on lineage (2026-12-16, after all results; changes no number or criterion)
+
+"Never used for training here or in Lift9" above stays true, but the models that made the 846A labels (the Chens'
+reader-v3 and v8-in fine-tunes and HercUeNet, corpus `mix28` of HercUeNet commit `d671acd`) were trained on two of
+the three PHerc0841 test segments (`20260220213127`, `20260221022814`) and on PHerc1447 w060. Those two tests are
+therefore not independent of the labels. No PHerc0846B segment is in that corpus. Details: report, section 7.
+
 ## Addendum: secondary analyses, registered after the main result
 
 - **2026-12-16, after the main test results were known, before any of the following was computed:** two
