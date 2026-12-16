@@ -332,7 +332,7 @@ un usage non publié ne peut pas être exclu. Pixel de w074 : 8,64 µm (rendu de
     53,5), 1447 moyenne 52,1 (47,0 à 62,1 ; 62,1 seulement le long des lignes) (`shift128.txt`).
   - Fond proche de l'encre seulement (points sans encre à ≤ 8 px d'un point d'encre sur 0841, ≤ 4 px sur 1447 ;
     `localneg_out.txt`) : v8b / élève / reader-v3 = 55,0 / 57,2 / 71,6 (0841) et 52,6 / 52,2 / 64,6 (1447).
-    reader-v3 garde donc +17 et +12 points sur v8b entre les traits ; environ 40 % (0841) à 55 % (1447) de son
+    reader-v3 garde donc +17 et +12 points sur v8b entre les traits ; environ 39 % (0841) et 57 % (1447) de son
     avance totale vient du fond loin du texte. Sur une bande de 8 px de part et d'autre des bords : 56 à 58, bords
     flous (sous-agent seulement).
   - Origine des étiquettes (sous-agents, sources dans `audit_workflow_result.json`) : 0841 = étiquettes de l'équipe

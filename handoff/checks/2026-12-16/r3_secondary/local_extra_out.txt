@@ -1,0 +1,4 @@
+0841 region oracle 32-96 px: all 85.5 local negatives 56.4
+0841 edge band 8 px: {'v8b': 51.4, 'r3s': 52.5, 'r3': 57.7}
+1447 region oracle 32-96 px: all 89.9 local negatives 57.3
+1447 edge band 8 px: {'v8b': 50.5, 'r3s': 50.5, 'r3': 56.0}
