@@ -34,6 +34,9 @@
   85,4 et 81,5 (+27 sur v8b ; +17 et +12 entre les traits), vérifié deux fois, sans bug ; étiquettes de style
   « lecteur 2D » (détail et sources dans le journal de `idee1_liste.md`). Sorties : `results/train_1b/`. À faire :
   texte public du résultat négatif (avant le 28/12), prochaine idée.
+- 16/12 nuit : texte du résultat négatif écrit (`docs/result_1b.md`, brouillon #robots dans `submission_drafts.md`),
+  relu deux fois par IA ; Jonathan décide s'il le poste. Trois idées pour la suite proposées à Jonathan (détail gardé
+  hors du dépôt public jusqu'à son choix : scratch `research/idee2_propositions.md`). Rien lancé.
 - Rapport corrigé sur `main` le 16/12 (`a179c55`, `f10a151`) : borne 0841 +1,4 ; base 846B 0,538 ; 4 tuiles sur 18.
 
 
