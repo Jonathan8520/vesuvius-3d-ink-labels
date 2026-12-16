@@ -13,7 +13,8 @@ published here.
 | Part | Where | State |
 |---|---|---|
 | Automatic 3D ink / no-ink scribbles on the 846A prize sheet (936 train, 284 held out) | [`labels/PHerc0846A_prizesheet/`](labels/PHerc0846A_prizesheet/README.md) | published |
-| Fine-tune of Lift9 v8b with these labels, scored on PHerc0846B, PHerc0841 and PHerc1447 | [`docs/preregistration.md`](docs/preregistration.md), [`kaggle/`](kaggle) | plan fixed before training; running |
+| Fine-tune of Lift9 v8b with these labels, scored on PHerc0846B, PHerc0841 and PHerc1447 | [`docs/report.md`](docs/report.md), [`docs/preregistration.md`](docs/preregistration.md), [`kaggle/`](kaggle) | done; plan fixed before training |
+| Every CT region read in training, with coordinates | [`docs/training_regions.json`](docs/training_regions.json) | published |
 | Evaluation tools (point and band-max AUC as in Lift9, paired block bootstrap, flat pictures of model outputs) | [`tools/`](tools) | published |
 | Browser tracing tool (XY/XZ/YZ slices, stylus) and its converter to `stos` | `index.html`, `tools/to_stos.py` | published, not used for the labels above |
 
@@ -28,6 +29,22 @@ published here.
   ([andreBurnt/stos-9um-3d-ink](https://github.com/andreBurnt/stos-9um-3d-ink)) also lifts 2D ink maps into 3D to
   train its model. No 3D ink labels for PHerc. 846A were found. Here, vincentl065's PHerc0846B strokes are used
   only to test the model, never to train it.
+
+## Result in one table
+
+Band-max AUC ×100 (Lift9's metric), fine-tune selected at update 750 on the 846A held-out columns, paired block
+bootstrap 95 % interval. Full report: [`docs/report.md`](docs/report.md).
+
+| test set | v8b | fine-tune | difference |
+|---|---:|---:|---|
+| PHerc0846B (same scroll, other piece, labelled by vincentl065) | 57.57 | 65.48 | **+7.91 [+5.44, +10.40]** |
+| PHerc0841 (unseen scroll, villa PR #2877 benchmark) | 58.30 | 57.17 | −1.13 [−3.64, +1.45] |
+| PHerc1447 (unseen scroll, YoussefMoNader's labels) | 53.72 | 54.96 | +1.24 [−0.30, +2.75] |
+
+The gain holds on PHerc. 846; on the two unseen scrolls there is no clear change, and the pre-registered limit of
+a 1-point drop is missed on PHerc0841 by 0.13 point.
+
+![PHerc0846A prize sheet: reference map, base, v8b, fine-tune](docs/figures/PHerc0846A_prizesheet.jpg)
 
 ## Tracing tool
 
@@ -80,6 +97,8 @@ states no separate licence for its data. Credit them when you use these labels.
 ### En bref (FR)
 
 Les étiquettes publiées ici sont automatiques : faites par une IA (Claude) à partir de la carte d'encre 2D des
-Chen, placées en 3D dans le scan. Elles ne sont pas tracées à la main. La page de tracé reste disponible : ouvrir
+Chen, placées en 3D dans le scan. Elles ne sont pas tracées à la main. Le modèle Lift9 v8b affiné avec elles
+gagne 7,9 points d'AUC sur PHerc0846B (autre morceau du même rouleau), mais rien de net sur deux autres rouleaux
+(rapport : `docs/report.md`). La page de tracé reste disponible : ouvrir
 le lien ci-dessus, « ? » explique les gestes. « Exporter » produit le fichier JSON que `tools/to_stos.py`
 convertit au format `stos`.
