@@ -76,9 +76,10 @@ The recipe is the pre-registered one ([`docs/preregistration.md`](preregistratio
 **Replay** (`tools/make_replay.py`). The upstream scribbles are scattered over whole scrolls. Staging them all
 would not fit in a Kaggle session, so the builder picks compact clusters of scribbles per scroll under a fixed
 budget of 128³ chunks, moves them to level 2 (`p2 = (p0 − 1.5) / 4`), merges duplicate voxels and drops grown
-voxels claimed by both classes:
+voxels claimed by both classes (the chunk column is the builder's budget count; the chunks actually staged with
+the trainer's margin are listed, with coordinates, in [`training_regions.json`](training_regions.json)):
 
-| scroll | sites | chunks | rows | points |
+| scroll | sites | chunks (budget) | rows | points |
 |---|---:|---:|---:|---:|
 | PHerc1667 | 26 | 2310 | 552 | 345,933 |
 | PHerc0139 | 30 | 2338 | 190 | 104,257 |
@@ -235,6 +236,6 @@ python -m vesuvius.ink_detection.stos.infer --checkpoint ft846a_u750.pt --resolu
 - Lift9 v8b: andreBurnt, [stos-9um-3d-ink](https://github.com/andreBurnt/stos-9um-3d-ink) (MIT).
 - PHerc0846B hand strokes: vincentl065, `herculaneum-ink-labels` (CC BY-NC 4.0).
 - PHerc0841 benchmark: villa PR #2877 (`surface_benchmark.py`) and the organisers' ink labels.
-- PHerc1447 windings and labels: YoussefMoNader.
+- PHerc1447 windings and labels: YoussefMoNader, `ink-8um-pherc1447-surfaces` (CC BY-NC 4.0).
 - Scans: Vesuvius Challenge open data (CC BY-NC 4.0).
 - Code here: MIT. Labels and model weights here: CC BY-NC 4.0.
