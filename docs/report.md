@@ -1,7 +1,9 @@
 # 3D ink labels for PHerc. 846A and a pre-registered fine-tune of Lift9 v8b
 
-December 2026 Progress Prize submission by Jonathan8520. The labels, the training runs and this report were made
-by an AI model (Claude, Anthropic) working for Jonathan8520; nothing here was traced by hand.
+December 2026 Progress Prize submission by Jonathan8520, who directed the work: goal, working rules (measured
+claims only, tests fixed before training, every result published), choice of the test scrolls and releases. The
+code, the labels, the training runs and this report were made by an AI model (Claude, Anthropic) under his
+direction; nothing here was traced by hand.
 
 ## Summary
 

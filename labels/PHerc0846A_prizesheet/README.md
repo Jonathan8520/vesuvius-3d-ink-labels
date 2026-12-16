@@ -7,7 +7,7 @@ surface mesh, in the level-0 voxel frame of
 `python -m vesuvius.ink_detection.stos.train` as they are.
 
 **These labels are automatic and AI-made, not hand-traced.** The lift was made by Claude (an AI model,
-Anthropic) for Jonathan8520. It carries the 2D ink reading of the prize-winning ensemble of Jeff Chen and
+Anthropic) under the direction of Jonathan8520. It carries the 2D ink reading of the prize-winning ensemble of Jeff Chen and
 David Chen into 3D, at the depth along the mesh normal where the scan's grey levels are highest under that
 reading (step 3 below). That reading was confirmed by the Vesuvius Challenge papyrology team
 (τούτου ἀνθρώπου, "of this man"). Lift9 lifts 2D maps into 3D in a similar way; other public 3D ink labels at

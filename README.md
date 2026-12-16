@@ -10,6 +10,11 @@ drawn by hand.** They lift the 2D ink reading of Jeff Chen and David Chen's PHer
 into the 3D scan, at the depth where the scan's grey levels peak under that reading. No hand-traced labels are
 published here.
 
+**Who did what.** Jonathan8520 directed the project: the goal, the working rules (measured claims only, plan of
+the tests fixed before training, every result published), the choice of PHerc0841 as a third test scroll after a
+review of the work, GitHub Pages and the Kaggle account, and every release decision. Claude (Anthropic), an AI
+model working under his direction, wrote the code, made the labels, ran the training and wrote the texts.
+
 | Part | Where | State |
 |---|---|---|
 | Automatic 3D ink / no-ink scribbles on the 846A prize sheet (936 train, 284 held out) | [`labels/PHerc0846A_prizesheet/`](labels/PHerc0846A_prizesheet/README.md) | published |
@@ -135,8 +140,10 @@ states no separate licence for its data. Credit them when you use these labels.
 
 ### En bref (FR)
 
-Les étiquettes publiées ici sont automatiques : faites par une IA (Claude) à partir de la carte d'encre 2D des
-Chen, placées en 3D dans le scan. Elles ne sont pas tracées à la main. Le modèle Lift9 v8b affiné avec elles
+Projet dirigé par Jonathan8520 (but, règles de travail, critères de test fixés avant l'entraînement, choix de
+publier) et réalisé avec une IA (Claude, Anthropic), qui a écrit le code, fait les étiquettes, l'entraînement et
+les textes. Les étiquettes publiées ici sont automatiques : tirées de la carte d'encre 2D des Chen, placées en 3D
+dans le scan. Elles ne sont pas tracées à la main. Le modèle Lift9 v8b affiné avec elles
 gagne 7,9 points d'AUC sur PHerc0846B (autre morceau du même rouleau), mais rien de net sur deux autres rouleaux
 (rapport : `docs/report.md`). La page de tracé reste disponible : ouvrir
 le lien ci-dessus, « ? » explique les gestes. « Exporter » produit le fichier JSON que `tools/to_stos.py`
