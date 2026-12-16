@@ -71,5 +71,10 @@ de variables d'environnement : changer les valeurs par défaut dans la copie (se
 
 ## Soumission de décembre
 
-Textes Discord et formulaire rédigés (dans le chat et dans `encre3d-eval-outputs/drafts`). Jonathan poste et
-soumet lui-même.
+Textes Discord et formulaire : `handoff/submission_drafts.md` (version à jour ; la copie de
+`encre3d-eval-outputs/drafts` est plus ancienne). Le message Discord commence par une ligne « AI disclosure: » et
+se poste seulement dans #robots (règle du serveur, #rules, 29/07/2026). Jonathan poste et soumet lui-même.
+
+Vérifié le 16/12 contre la page des prix : 6 champs du formulaire couverts ; avant/après sur plusieurs rouleaux ;
+exemple d'usage des poids testé (CPU, 8 s pour 128³ : `stage_zarr.py --bbox` puis `stos.infer --out pred.npz`).
+Ces ajouts au README sont le commit `3bfcd6e` (parent `72acabe`), à pousser sur `main` avec l'accord de Jonathan.
