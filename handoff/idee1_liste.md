@@ -307,6 +307,11 @@ un usage non publié ne peut pas être exclu. Pixel de w074 : 8,64 µm (rendu de
   outils lus sur GitHub à ce commit identiques aux fichiers locaux (sha256 de 8 fichiers). Essai à blanc sur CPU
   du même code (sous-ensembles de points, contrôle des sha256 coupé, sans 0306B) : export, notation, arrêt (c) et
   résumé passent, sha256 des points écrits dans `summary.json`. Non lancé : attend le feu vert de Jonathan.
+- 16/12, lancement (accord de Jonathan, qui accepte les deux exceptions déclarées) : jeu privé
+  `jonathan8520/encre3d-0306b-points` envoyé à 14:56 UTC (sha256 relu après envoi : `40793e5d…` ; sha256 de
+  `pts_0841.npz` et `pts_1447.npz` du jeu `encre3d-eval-points` relus : identiques aux valeurs fixées) ; noyau
+  `jonathan8520/encre3d-train-1b` version 1 poussé à 14:56 UTC, script identique à `kaggle/train_1b.py` de
+  `d348dc4` avec `REPO_COMMIT` = `d348dc4638332679510b1490468c763e540bf65c`, réglages par défaut.
 - Précédent à connaître : Lift9 a essayé de porter en 3D des cartes 2,5D (`ink_9um`, noyau gaussien en profondeur ;
   son `v12`, README de Lift9). Sur des rouleaux non vus, c'était un échec : 0841 −2,58 [−4,37 ; −0,72] point contre
   v8b, 1447 −0,38 contre v11a. Notre v1 (carte

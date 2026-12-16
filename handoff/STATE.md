@@ -10,7 +10,7 @@
 - Liste de contrôle obligatoire (a–d) dans `handoff/RULES.md`. Idée 1 : `handoff/idee1_liste.md` (test PHerc0306B
   w074 choisi avant tout entraînement ; essai 1 arrêté sans GPU ; variante 1b acceptée par Jonathan, liste à lui
   montrer avant le premier entraînement).
-- Jonathan a activé « ultracode » le 16/12 : sous-agents permis pour vérifier (au moins 2 fois).
+- Jonathan a activé « ultracode » le 16/12 : sous-agents permis (confirmé en fin d'après-midi), tout vérifier au moins 2 fois.
 - 1b, 16/12 après-midi : cartes reader-v3 faites (CPU) sur 846A et 846B ; règle amendée avant tout entraînement
   (étiquettes sur le maillage, pas de mise de côté, élève = étape 1500, 0306B seulement si l'élève gagne ≥ 0,5 point
   en moyenne sur 0841 et 1447 sans perdre > 1 point sur l'un). Étiquettes `labels/PHerc0846_r3/`, script
@@ -24,12 +24,17 @@
 - 1b, fin d'après-midi : seconde relecture appliquée (liste et noyau, commit `d348dc4`). Noyau
   `jonathan8520/encre3d-train-1b` préparé avec `REPO_COMMIT` = `d348dc4` (8 fichiers lus sur GitHub à ce commit
   identiques aux locaux). Scripts reader-v3 après le noyau : `handoff/run/run_secondary_r3.sh` (0841, 1447) et
-  `handoff/run/run_final_r3_0306b.sh` (0306B, seulement si `summary.json` dit go). **Attend le feu vert.**
+  `handoff/run/run_final_r3_0306b.sh` (0306B, seulement si `summary.json` dit go).
+- **1b lancé** avec l'accord de Jonathan (16/12, il accepte les deux exceptions déclarées) : jeu privé Kaggle
+  `jonathan8520/encre3d-0306b-points` envoyé (sha256 relu après envoi : `40793e5d…`), noyau privé
+  `jonathan8520/encre3d-train-1b` version 1 poussé à 14:56 UTC (`REPO_COMMIT` `d348dc4`). Fin prévue vers 21 h UTC.
+  Ensuite : `kaggle kernels output`, `run_secondary_r3.sh`, et `run_final_r3_0306b.sh` seulement si go.
+- Rapport corrigé sur `main` le 16/12 (`a179c55`, `f10a151`) : borne 0841 +1,4 ; base 846B 0,538 ; 4 tuiles sur 18.
 
 
 ## Ce qui est fait et publié
 
-Dépôt public `Jonathan8520/vesuvius-3d-ink-labels`, `main` = commit `7cbc711` (tout le travail de v1). La branche
+Dépôt public `Jonathan8520/vesuvius-3d-ink-labels`, `main` = commit `f10a151` (tout le travail de v1, corrections du 16/12). La branche
 `claude/amazing-goodall-qvlbby` = `main` + ce dossier `handoff/` (jamais à fusionner dans `main`) + le code et les
 étiquettes de 1b (`kaggle/train_1b.py`, `labels/PHerc0846_r3/`, outils `build_r3_labels.py`, `gap_share.py`,
 `mesh_orientation.py`, `render_surface_volume.py`, `score_map_points.py`, `make_eval_points.py` étendu), à porter
@@ -81,7 +86,8 @@ de variables d'environnement : changer les valeurs par défaut dans la copie (se
 - 2 sessions GPU Kaggle en même temps au maximum ; 12 h par session ; quota GPU hebdomadaire d'environ 30 h
   (environ 15 h utilisées les 15 et 16/12).
 - T4 : pas de bfloat16. Entraînement en float32 (12,8 s par mise à jour, lot de 16 en 4 parts, 13,7 Go sur 15,4).
-  Évaluation en fp16. Préparation des données ≈ 4 min (19 Go). Image d'un modèle sur les 4 rouleaux ≈ 65–70 min.
+  Évaluation en fp16. Préparation des données ≈ 3,5 min (19 Go, 207 s). Image d'un modèle sur les 4 rouleaux
+  ≈ 60–85 min (v8b 61, base 70, ft846a 85 ; `results/*/render_results.json`).
 - Tester la fin d'un script long en local sur CPU (`POST_ONLY=1`, petits jeux de points) avant de lancer 7 h.
 - Commande en arrière-plan : 2 h maximum ; Monitor : 30 min, à réarmer.
 - Images : réglages figés (`--metric band_max --smooth 1 --stretch 50 99.7`), références dans

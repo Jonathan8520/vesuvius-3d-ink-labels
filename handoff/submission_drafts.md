@@ -9,7 +9,7 @@ AI disclosure: Jonathan8520 directed this project (goal, rules, pre-registered c
 **3D ink labels for PHerc. 846A + a pre-registered fine-tune of Lift9 v8b on a free Kaggle T4**
 - Labels: 1,220 automatic 3D ink / no-ink scribbles on the 846A prize sheet (9.362 µm), exact `stos` Parquet schema. Not hand-traced: the Chens' 2D reading is lifted into the scan at the depth where the CT contrast peaks (+7.5 grey levels at d = 0…+1 voxel).
 - Fine-tune: unmodified `stos.train` (villa c7de81c8), 1500 updates, 50 % 846A + 50 % replay of the upstream human scribbles of 5 other scrolls. Plan, selection rule and tests committed before the run.
-- Result (band-max AUC ×100, 95 % block bootstrap): PHerc0846B (vincentl065's strokes, never trained on) 57.6 → 65.5, **+7.9 [+5.4, +10.4]**. Unseen scrolls: PHerc1447 +1.2 [−0.3, +2.8]; PHerc0841 −1.1 [−3.6, +1.5], which misses the pre-registered 1-point limit. A WiSE-FT average with v8b (α = 0.5, registered before it was computed) keeps +6.1 [+4.4, +7.8] on 846B and stays within the limit on both unseen scrolls (0841 −0.5, 1447 +1.0).
+- Result (band-max AUC ×100, 95 % block bootstrap): PHerc0846B (vincentl065's strokes, never trained on) 57.6 → 65.5, **+7.9 [+5.4, +10.4]**. Unseen scrolls: PHerc1447 +1.2 [−0.3, +2.8]; PHerc0841 −1.1 [−3.6, +1.4], which misses the pre-registered 1-point limit. A WiSE-FT average with v8b (α = 0.5, registered before it was computed) keeps +6.1 [+4.4, +7.8] on 846B and stays within the limit on both unseen scrolls (0841 −0.5, 1447 +1.0).
 - Pictures: on the 846A sheet the fine-tune shows the lines and letter strokes, also in held-out columns; no model shows readable letters on 846B, 0841 or 1447.
 - Weights (CC BY-NC): kaggle.com/datasets/jonathan8520/encre3d-ft846a-checkpoints (`ft846a_u750.pt`, `ft846a_wise05.pt`), loadable by unmodified `stos.infer`.
 - Also: every CT region read in training, with coordinates; Lift9-compatible evaluator (base/v8b within 0.1–0.2 point of Lift9's numbers); PR #2877 0841 benchmark rebuilt point for point.
@@ -50,8 +50,11 @@ une réponse, donc j'ai envoyé une 2e réponse marquée « CORRECTION … pleas
   source du contenu. Le texte exact du post modifié n'est pas recopié ici (non fourni).
 - Formulaire : le contenu exact de la 2e réponse n'est pas recopié ici (non fourni) ; le brouillon de champ 5
   ci-dessous en est la source probable, sans certitude.
-- Arrondi à corriger dans tout texte futur : borne haute 0841 ft846a = +1,449 (`results/bootstrap/
-  0841_ft_vs_v8b.json`), soit **+1,4** et non +1,5 (le post publié dit +1.5).
+- Arrondi : borne haute 0841 ft846a = +1,449 (`results/bootstrap/0841_ft_vs_v8b.json`), soit **+1,4** et non
+  +1,5. Corrigé le 16/12 dans le rapport (`main`, `a179c55`) et dans le brouillon ci-dessus ; le post publié dit
+  encore +1.5, Jonathan le corrigera à la prochaine modification. Même jour, audit de tous les chiffres du rapport
+  (deux relecteurs) : deux autres erreurs corrigées sur `main` (`f10a151`), absentes du post et du formulaire :
+  base `stos` sur 846B 0,538 et non 0,539 ; 4 tuiles sur 18 sans encre faute de contraste, et non 3.
 
 Commit sur `main` : `7cbc711` (rapport section 7, README, README des étiquettes, note datée dans la pré-inscription).
 Vérifié le 16/12 : HercUeNet commit `d671acd` (`utils/mix6.py`, corpus par défaut `mix28`, `PRIZE_SHEET =

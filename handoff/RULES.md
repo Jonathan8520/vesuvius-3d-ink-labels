@@ -11,7 +11,8 @@ Citées telles quelles :
 - « N'écris nulle part que l'encre de 846A est invisible à l'œil. […] Écris seulement ce que tu as mesuré. »
 - Exception à « Pas de sous-agents », donnée par Jonathan le 16/12 : « je te met en ultracode si besoin » puis
   « Ok continue défoule toi vérifie tout au moins 2 fois » : sous-agents et workflows permis pour vérifier, chaque
-  point au moins deux fois. Les autres règles ne changent pas.
+  point au moins deux fois. Les autres règles ne changent pas. Confirmé le 16/12 (fin d'après-midi), après la
+  question de Jonathan sur les relectures : « Heu non si tu veux sous agents tu peux pardon vas-y ».
 
 Et aussi :
 
