@@ -15,8 +15,8 @@ direction; nothing here was traced by hand.
   rule and tests were committed before the run.
 - **Main result (pre-registered).** On PHerc0846B, the other piece of the same scroll, labelled by hand by
   another person (vincentl065) and never used here for training or selection, the band-max AUC rises from
-  0.576 (v8b) to **0.655**: **+7.9 points, 95 % interval [+5.4, +10.4]**. Base `stos`: 0.539.
-- **Other scrolls.** PHerc1447: +1.2 [−0.3, +2.8] over v8b. PHerc0841: −1.1 [−3.6, +1.5]. The pre-registered
+  0.576 (v8b) to **0.655**: **+7.9 points, 95 % interval [+5.4, +10.4]**. Base `stos`: 0.538.
+- **Other scrolls.** PHerc1447: +1.2 [−0.3, +2.8] over v8b. PHerc0841: −1.1 [−3.6, +1.4]. The pre-registered
   rule allowed a drop of at most 1 point; on PHerc0841 the drop is 1.1 points, so **that criterion is not met**,
   although the interval includes zero. The gain is specific to PHerc. 846, not general. The models that made our
   846A labels had been trained on parts of both of these test sets, so these two tests are not independent of the
@@ -61,7 +61,7 @@ How they are made (`tools/lift_surface_labels.py`, all parameters in the labels 
    the grey-level difference between ink and background pixels, as a function of d, peaks at d = 0…+1 voxel with
    +7.5 grey levels, and falls to about 0 at ±8 voxels. It is measured again on 3 × 6 tiles, each tile using its
    own peak.
-4. **CT support**: the 3 tiles of 18 where that difference is under 3 grey levels get no ink scribble.
+4. **CT support**: the 4 tiles of 18 where that difference is under 3 grey levels get no ink scribble.
 5. **Split**: mean mesh column < 4100 for training, ≥ 4250 for the held-out set, nothing in between.
 
 The training labels pass the upstream `stos` loader (`load_labels`, tube radius 1) unchanged.

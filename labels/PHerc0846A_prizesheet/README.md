@@ -47,7 +47,7 @@ reading (step 3 below). That reading was confirmed by the Vesuvius Challenge pap
    d = 0…+1 voxel: +7.5 grey levels at full resolution, back to ≈ 0 at ±8. `depth_tiles.json` repeats the
    measurement on 3 × 6 tiles. Each tile uses its own peak (within ±4 voxels) when the contrast is ≥ 6, else
    d = 0.6.
-4. **CT support**: tiles where that contrast is below 3 grey levels (3 of 18: the CT does not confirm the map there)
+4. **CT support**: tiles where that contrast is below 3 grey levels (4 of 18: the CT does not confirm the map there)
    get no `ink` scribble.
 5. **Split**: scribbles whose mean column is < 4100 go to `train`. Those at ≥ 4250 go to `eval`. Nothing is kept
    in between (a 150 px gap, ≈ 1.4 mm). Train scribbles may not cross column 4100.
