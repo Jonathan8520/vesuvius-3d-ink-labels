@@ -173,7 +173,23 @@ the 1-point limit on both unseen scrolls (PHerc0841 −0.50, PHerc1447 +1.02); t
 that just reaches zero, so there is no second claim. For use on scrolls other than PHerc. 846, `ft846a_wise05.pt`
 is the safer of the two. The same session rescored u750 and gave the main run's numbers to four decimals.
 
-**Exploratory: per-checkpoint test scores**: running.
+### Exploratory: every saved checkpoint on the tests
+
+Not used to choose anything (dated addendum). Band-max AUC ×100:
+
+| checkpoint | 846A held-out columns (selection) | PHerc0846B | PHerc0841 | PHerc1447 |
+|---|---:|---:|---:|---:|
+| v8b (start) | 75.00 | 57.57 | 58.30 | 53.72 |
+| u250 | 87.18 | 64.24 | 57.10 | 54.62 |
+| u500 | 88.12 | 65.92 | 57.26 | 54.60 |
+| **u750 (selected)** | **89.13** | 65.48 | 57.17 | 54.96 |
+| u1000 | 88.93 | 64.66 | 56.97 | 55.16 |
+| u1250 | 88.89 | 64.84 | 57.13 | 55.21 |
+| u1500 | 88.67 | 64.67 | 56.77 | 55.18 |
+
+The PHerc0846B gain is there from update 250 and stays between 64.2 and 65.9. On PHerc0841 every checkpoint lies
+1.0 to 1.5 points under v8b, so the drop comes with the fine-tuning itself, not with the choice of checkpoint;
+another pre-registered choice would not have met the 1-point limit either. PHerc1447 moves little (54.6 to 55.2).
 
 ## 6. Pictures
 
