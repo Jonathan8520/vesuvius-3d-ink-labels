@@ -1,0 +1,47 @@
+# Plan de la suite (choisi par Jonathan le 16/12 : options 1 et 3)
+
+Jonathan veut viser haut. Rester honnête : ne rien promettre, tout mesurer, tout publier.
+
+## Option 1 : un modèle meilleur sur les rouleaux inconnus (avant le 31/12, 2e soumission de décembre)
+
+But : un gain sur PHerc0841 et PHerc1447 avec un intervalle au-dessus de zéro, pas seulement sur le 846. C'est ce
+que le jury demande (« diverse real data, not one cherry-picked region »).
+
+1. **Chercher des données** (sur Hugging Face, le bucket S3 public, GitHub, le Substack) : étiquettes 3D ou 2D
+   humaines à 8–9 µm sur d'autres rouleaux, hors 0841, 1447 (tests) et hors tiers supérieur des volumes GP 2027.
+   Candidats sûrs : traits à la main de vincentl065 sur PHerc0846B (`labels_3d`, à convertir en Parquet stos avec
+   `tools/to_stos.py` ou un petit convertisseur), étiquettes 846A d'ici, rappel stos (5 rouleaux). 846B devient
+   alors donnée d'entraînement : il ne sert plus de test.
+2. **Écrire `docs/preregistration_v2.md`, daté, et le commiter AVANT tout entraînement** : données, recette,
+   règle de choix (sur un jeu de validation qui n'est pas un test), tests (0841, 1447, et un 3e rouleau inconnu si
+   on en trouve un avec des étiquettes), critères. Comparer à v8b et à `wise05`.
+3. Idées à pré-enregistrer (une ou deux, pas plus, le quota GPU est limité) : plus de rappel (0,7), moins de mises
+   à jour (le gain 846B est là dès u250), taux d'apprentissage plus bas, moyenne de poids WiSE.
+4. Construire les données (`make_replay.py`, conversion 846B), lister les zones (`list_training_regions.py`),
+   tester la fin du script sur CPU (`POST_ONLY=1`), puis lancer sur Kaggle (≤ 2 sessions longues).
+5. Bootstrap contre v8b et wise05 (`compare_models.py`), images avant/après aux réglages figés, nouvelle section du
+   rapport, nouveaux textes Discord et formulaire pour Jonathan.
+
+## Option 3 : dossier pour le 3D Ink Detection Prize (date limite : 10/01/2027, 23 h 59 heure du Pacifique)
+
+Règles (page des prix) : prédiction sur un cube d'au plus 2,5 mm (256³ à 9 µm), sans segmentation ni maillage,
+mêmes poids pour tous les rouleaux, aucune donnée du tiers supérieur des volumes GP 2027 à l'entraînement (ni le
+modèle de départ), liste de chaque volume et région d'entraînement avec coordonnées, code + poids + données
+d'entraînement publics sous licence ouverte (NC accepté) avant la date limite, script d'inférence sur un volume
+entier ou une plage de z, instructions, court texte de méthode. Le jury peut donner une partie du prix aux
+meilleurs même si personne n'atteint le seuil (10 lettres lisibles dans 5 rouleaux réservés).
+
+1. Choisir le modèle : `wise05`, ou celui de l'option 1 s'il est meilleur sur les rouleaux inconnus.
+2. Inférence : `python -m vesuvius.ink_detection.stos.infer --checkpoint M.pt --volume URL --resolution 0 --bbox
+   z0 y0 x0 z1 y1 x1 --out pred.ome.zarr`. Le modèle lit des cubes de 128³ (view_side 128 : 1,2 mm à 9,36 µm) et
+   mélange les cubes voisins par une fenêtre gaussienne (permis). Vérifier que la normalisation n'utilise que le
+   cube. Écrire `tools/infer_zroi.py` (plage de z sur tout le volume), le tester sur CPU sur un petit cube.
+3. Lignée : stos de base entraîné sur 6 rouleaux (1667, 0139, Paris4, 0814, 0009B, 0500P2), aucun du GP 2027 ;
+   Lift9 v8b avec son garde-fou (rouleaux autorisés seulement) ; nos données : 846A + rappel. Vérifier la source
+   amont pour stos de base.
+4. Livrables : `docs/3d_ink_prize.md` (méthode, lignée, zones d'entraînement, commande), script, brouillon des
+   réponses au formulaire pour Jonathan.
+
+## À faire par Jonathan (rappel)
+
+Poster le texte Discord dans #robots et envoyer le formulaire du Progress Prize de décembre, dès que possible.

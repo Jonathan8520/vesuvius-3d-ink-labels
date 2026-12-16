@@ -1,0 +1,75 @@
+# État au 16/12/2026, 1 h 30 (fin de la session précédente)
+
+## Ce qui est fait et publié
+
+Dépôt public `Jonathan8520/vesuvius-3d-ink-labels`, `main` = commit `72acabe` (tout le travail). La branche
+`claude/amazing-goodall-qvlbby` = `main` + ce dossier `handoff/`.
+
+- `labels/PHerc0846A_prizesheet/` : 936 + 284 gribouillis 3D encre / pas encre (format stos), automatiques, tirés
+  de la carte 2D des Chen, profondeur mesurée dans le CT (+7,5 niveaux de gris à d = 0…+1 voxel).
+- `docs/preregistration.md` : plan daté (+ ajout de PHerc0841 daté, + addendum daté WiSE / courbe).
+- `docs/report.md` : rapport complet. `docs/figures/` : images avant/après. `results/` : JSON bruts (scores,
+  journaux, bootstrap). `docs/training_regions.json` : chaque zone du CT lue à l'entraînement, avec coordonnées.
+- `kaggle/` : `train_846a.py` (préparation des données, entraînement, sélection, tests, images ; `POST_ONLY=1`
+  pour tester la fin sur CPU), `eval_baseline.py` (base et v8b ; `RENDER=1` pour les images), `eval_checkpoints.py`.
+- `tools/` : `stage_zarr.py` (copie seulement les blocs 128³ lisibles par l'entraîneur), `stos_minipkg.py`
+  (paquet stos de villa `c7de81c8`), `make_replay.py`, `make_eval_points.py`, `make_render_points.py`,
+  `eval_points.py` (AUC point et band-max comme Lift9), `compare_models.py` (bootstrap par blocs 64³),
+  `render_maps.py`, `list_training_regions.py`, `lift_surface_labels.py`, `to_stos.py`.
+
+## Résultats (AUC band-max ×100, intervalle 95 %)
+
+| test | v8b | ft846a (u750) | wise05 (moyenne 0,5) |
+|---|---:|---:|---:|
+| PHerc0846B | 57,57 | 65,48 (+7,91 [+5,44 ; +10,40]) | 63,66 (+6,08 [+4,36 ; +7,77]) |
+| PHerc0841 | 58,30 | 57,17 (−1,13 [−3,64 ; +1,45]) | 57,81 (−0,50 [−2,30 ; +1,41]) |
+| PHerc1447 | 53,72 | 54,96 (+1,24 [−0,30 ; +2,75]) | 54,74 (+1,02 [−0,01 ; +2,09]) |
+
+Conclusion : gain net sur le rouleau 846 seulement. Toutes les étapes (u250…u1500) sont 1,0 à 1,5 point sous v8b
+sur 0841. Aucune lettre lisible hors de 846A sur les images. L'évaluateur retrouve les chiffres publiés par Lift9
+à 0,1–0,2 point près.
+
+## Kaggle (compte jonathan8520)
+
+Jeux de données publics : `encre3d-eval-points` (pts_*.npz + SHA256SUMS), `encre3d-render-points` (rpts_*),
+`encre3d-train-replay` (rappel stos niveau 2 + manifest), `encre3d-ft846a-checkpoints` (u250…u1500, `wise05`).
+Privé : `encre3d-eval-outputs` (sorties point par point de tous les modèles, images de référence `refs/`, brouillons
+Discord/formulaire `drafts/`). Les dossiers y sont en `.tar` : `kaggle datasets download
+jonathan8520/encre3d-eval-outputs -p d --unzip` puis `tar xf` chacun.
+
+Noyaux : `encre3d-train-846a` (v2 = la vraie session), `encre3d-eval-baseline` (v3 = images base/v8b ; les sorties
+de v1/v2 ne sont plus téléchargeables, elles sont dans `encre3d-eval-outputs`), `encre3d-eval-ckpt-a`, `-b`.
+`kaggle kernels output ID -p dir` ne rend que la dernière version.
+
+Pour pousser un noyau : copier le script dans un dossier avec `kernel-metadata.json` (modèle :
+`kaggle/kernel-metadata.example.json`, `enable_internet: true`, `machine_shape: NvidiaTeslaT4`). Kaggle ne passe pas
+de variables d'environnement : changer les valeurs par défaut dans la copie (sed). `train_846a.py` contient
+`@@REPO_COMMIT@@` à remplacer par le commit poussé ; les outils sont lus sur raw.githubusercontent à ce commit.
+
+## Pièges connus
+
+- 2 sessions GPU Kaggle en même temps au maximum ; 12 h par session ; quota GPU hebdomadaire d'environ 30 h
+  (environ 15 h utilisées les 15 et 16/12).
+- T4 : pas de bfloat16. Entraînement en float32 (12,8 s par mise à jour, lot de 16 en 4 parts, 13,7 Go sur 15,4).
+  Évaluation en fp16. Préparation des données ≈ 4 min (19 Go). Image d'un modèle sur les 4 rouleaux ≈ 65–70 min.
+- Tester la fin d'un script long en local sur CPU (`POST_ONLY=1`, petits jeux de points) avant de lancer 7 h.
+- Commande en arrière-plan : 2 h maximum ; Monitor : 30 min, à réarmer.
+- Images : réglages figés (`--metric band_max --smooth 1 --stretch 50 99.7`), références dans
+  `encre3d-eval-outputs/refs`, `--mark-col 1025 --mark-col 1062` pour 846A.
+- La forme des points 846B et 0841 vient de `tools/make_eval_points.py` ; les sources (maillages, étiquettes) se
+  retéléchargent (S3 public, Hugging Face `vincentl065/herculaneum-ink-labels`, `YoussefMoNader/ink-8um-pherc1447-surfaces`).
+
+## Antériorité connue
+
+- Lift9 (andreBurnt/stos-9um-3d-ink) : affine stos à 9 µm avec des cartes 2D passées en 3D ; sa v12 a trouvé que
+  ces cartes nuisent aux rouleaux inconnus. Banc PHerc0841 (PR villa #2877) et PHerc1447.
+- vincentl065 : traits 3D à la main sur PHerc0846B depuis le 12/12/2026.
+- Billet Substack « Both halves of PHerc. 846 give up their first letters » : les modèles d'encre saturent en
+  moins d'une époque sur ce rouleau.
+- Une analyse publique dit que le signal de 846A s'explique surtout par des espaces entre couches : à retrouver et
+  à discuter (notre gain sur 846B, étiquettes à la main d'une autre personne, y répond en partie).
+
+## Soumission de décembre
+
+Textes Discord et formulaire rédigés (dans le chat et dans `encre3d-eval-outputs/drafts`). Jonathan poste et
+soumet lui-même.
