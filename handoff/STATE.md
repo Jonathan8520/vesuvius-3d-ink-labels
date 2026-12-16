@@ -34,8 +34,8 @@ sur 0841. Aucune lettre lisible hors de 846A sur les images. L'évaluateur retro
 Jeux de données publics : `encre3d-eval-points` (pts_*.npz + SHA256SUMS), `encre3d-render-points` (rpts_*),
 `encre3d-train-replay` (rappel stos niveau 2 + manifest), `encre3d-ft846a-checkpoints` (u250…u1500, `wise05`).
 Privé : `encre3d-eval-outputs` (sorties point par point de tous les modèles, images de référence `refs/`, brouillons
-Discord/formulaire `drafts/`). Les dossiers y sont en `.tar` : `kaggle datasets download
-jonathan8520/encre3d-eval-outputs -p d --unzip` puis `tar xf` chacun.
+Discord/formulaire `drafts/`). Téléchargement : `kaggle datasets download jonathan8520/encre3d-eval-outputs -p d
+--unzip` (fichiers déjà dépliés par dossier ; si un `.tar` apparaît, `tar xf`).
 
 Noyaux : `encre3d-train-846a` (v2 = la vraie session), `encre3d-eval-baseline` (v3 = images base/v8b ; les sorties
 de v1/v2 ne sont plus téléchargeables, elles sont dans `encre3d-eval-outputs`), `encre3d-eval-ckpt-a`, `-b`.
