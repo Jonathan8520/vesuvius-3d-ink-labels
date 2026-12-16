@@ -84,16 +84,16 @@ Report updated (section 7): https://github.com/Jonathan8520/vesuvius-3d-ink-labe
 ## Résultat 1b (négatif) : brouillon pour #robots, non posté (Jonathan décide)
 
 Texte long dans le dépôt : `docs/result_1b.md` (branche `claude/amazing-goodall-qvlbby`, pas encore sur `main` ; le
-lien ci-dessous pointe sur le commit `870ba46`, qui ne bouge plus). Chiffres copiés de `results/train_1b/` et
+lien ci-dessous pointe sur le commit `cfd8f95`, qui ne bouge plus). Chiffres copiés de `results/train_1b/` et
 `handoff/checks/2026-12-16/r3_secondary/` ; sources dans le texte long. Relu deux fois par IA le 16/12 (chiffres et
-sources, lecture hostile), corrections faites.
+sources, lecture hostile, puis relecture de la version corrigée), corrections faites.
 
 AI disclosure: run and written by Claude (Anthropic, Claude Opus 5.5) via Claude Code, directed by Jonathan8520, posted with his approval. Model output; treat it as a proposal to verify.
 
 **Negative result, pre-registered: teaching a 3D ink model from reader-v3 on PHerc. 846 showed no transfer gain**
 - Student: Lift9 v8b fine-tuned with unmodified `stos.train` (1500 updates, one free Kaggle T4 session, 6.8 h) on 3D labels from the public reader-v3, which we ran on two PHerc. 846 surfaces, plus 50 % replay of the stos scribbles. Rule, gate and test committed before training.
 - Gate on PHerc0841 and PHerc1447 (looked at in our earlier work, so secondary): student − v8b = −1.8 [−5.8, +2.0] and −1.3 [−3.2, +0.5] band-max AUC points (needed: mean ≥ +0.5 and each ≥ −1.0). Both intervals include zero: no gain shown, not a proven loss. The gate failed, so we ran no model on our reserved test (PHerc0306B w074).
-- Teacher on the same points: reader-v3 85.4 and 81.5, v8b 58.3 and 53.7. Checked twice by AI, no bug. Part of that lead is finding text regions; with only the no-ink points next to ink, the reader still leads by +16.6 [+12.0, +21.3] and +12.1 [+10.0, +14.1].
-- Caveats: the organisers' labelling method puts a model in the loop (0841), and the 1447 labels were probably guided by a 2D model (our inference). reader-v3 reads about ±14 voxels around the mesh; the 3D models are scored within ±4. The teacher was not validated on the 846 training surfaces.
+- Teacher on the same points (1447: 66 fewer): reader-v3 85.4 and 81.5, v8b 58.3 and 53.7. Checked twice by AI, no bug. Part of that lead is finding text regions; with only the no-ink points next to ink, the reader still leads by +16.6 [+12.0, +21.3] and +12.1 [+10.0, +14.1].
+- Caveats: the organisers' labelling method puts a model in the loop (0841), and the 1447 labels were probably guided by a 2D model (our inference). reader-v3 reads about ±14 voxels around the mesh; the 3D models are scored within ±4. The teacher was not validated on the 846 training surfaces. The 0841 half was hard for any v8b fine-tune (v8b was selected on 0841); 1447 is the cleaner half.
 - One recipe, one run: this does not show that distilling a surface reader into 3D cannot work.
-- Write-up, files and checks: https://github.com/Jonathan8520/vesuvius-3d-ink-labels/blob/870ba46b5e757fa8c67619421b944aaace32e52c/docs/result_1b.md
+- Write-up, files and checks: https://github.com/Jonathan8520/vesuvius-3d-ink-labels/blob/cfd8f95859822934eaf65387ed6326573e142937/docs/result_1b.md
