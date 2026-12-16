@@ -183,7 +183,10 @@ un usage non publié ne peut pas être exclu. Pixel de w074 : 8,64 µm (rendu de
   d'échec et de reprise, `p306b_letters` = la surface de test elle-même (recompté : 92,4 % de l'encre de w074 dans
   l'étiquette des Chen à `d671acd`), carte de référence des Chen déclarée pour l'arrêt (a).
 - Points 0841 et 1447 avec pixel de rendu : contrôle indépendant du CT lu au point contre le rendu au pixel trouvé
-  (deux couches du milieu) : 0841 r = 0,991 / 0,988 / 0,991 contre 0,23 à 0,43 avec un décalage de 8 px.
+  (couche d = 0, ou les deux couches à ±0,5) : 0841 r = 0,991 / 0,988 / 0,991, 1447 r = 1,000 / 1,000 (nœuds
+  exacts), contre 0,23 à 0,43 avec un décalage de 8 px (`handoff/checks/2026-12-16/check_rc_ct.py`, 3000 points par
+  segment). Rendus CT des 5 fenêtres faits (CT seulement). Essai à blanc du noyau modifié sur CPU repassé (export,
+  notation, arrêt (c), résumé ; contrôles des jeux de points testés en échec volontaire).
 
 ## b. Affirmations publiques prévues et leur source (chacune relue le jour du texte)
 
