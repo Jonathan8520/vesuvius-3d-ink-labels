@@ -303,6 +303,10 @@ un usage non publié ne peut pas être exclu. Pixel de w074 : 8,64 µm (rendu de
 - 16/12, étiquettes amendées (d = 0, segments d'encre) : 846A 14 tuiles sur 16, 442 traits d'encre (10 013 points),
   396 sans encre (10 566) ; 846B 8 tuiles sur 9, 209 traits d'encre (4 682 points), 335 sans encre (9 411). Pour
   comparaison, v1 : 936 traits, 25 568 points.
+- 16/12, noyau préparé (sans GPU) : `jonathan8520/encre3d-train-1b`, `REPO_COMMIT` = `d348dc4` ; étiquettes 1b et
+  outils lus sur GitHub à ce commit identiques aux fichiers locaux (sha256 de 8 fichiers). Essai à blanc sur CPU
+  du même code (sous-ensembles de points, contrôle des sha256 coupé, sans 0306B) : export, notation, arrêt (c) et
+  résumé passent, sha256 des points écrits dans `summary.json`. Non lancé : attend le feu vert de Jonathan.
 - Précédent à connaître : Lift9 a essayé de porter en 3D des cartes 2,5D (`ink_9um`, noyau gaussien en profondeur ;
   son `v12`, README de Lift9). Sur des rouleaux non vus, c'était un échec : 0841 −2,58 [−4,37 ; −0,72] point contre
   v8b, 1447 −0,38 contre v11a. Notre v1 (carte

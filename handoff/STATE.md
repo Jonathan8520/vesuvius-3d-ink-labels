@@ -21,6 +21,10 @@
   (`make_eval_points.py 0841-rc` / `1447-rc`, à refaire depuis les données publiques si le conteneur est perdu),
   rendus CT faits en local (`handoff/checks/2026-12-16/run_render_secondaries.sh`). Noyau Kaggle prêt en local, non
   envoyé ; jeu privé `encre3d-0306b-points` prêt, non envoyé.
+- 1b, fin d'après-midi : seconde relecture appliquée (liste et noyau, commit `d348dc4`). Noyau
+  `jonathan8520/encre3d-train-1b` préparé avec `REPO_COMMIT` = `d348dc4` (8 fichiers lus sur GitHub à ce commit
+  identiques aux locaux). Scripts reader-v3 après le noyau : `handoff/run/run_secondary_r3.sh` (0841, 1447) et
+  `handoff/run/run_final_r3_0306b.sh` (0306B, seulement si `summary.json` dit go). **Attend le feu vert.**
 
 
 ## Ce qui est fait et publié
