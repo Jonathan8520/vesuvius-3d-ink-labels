@@ -2,12 +2,16 @@
 
 usage: python stage_zarr.py VOLUME_URL LEVEL OUT_DIR labels1.parquet [labels2.parquet ...]
            [--scroll NAME] [--view-side 128] [--margin VOXELS] [--threads 32] [--dry-run]
+       python stage_zarr.py VOLUME_URL LEVEL OUT_DIR --bbox Z0 Y0 X0 Z1 Y1 X1     (for stos.infer on a box)
 
 The label coordinates must already be in the voxel frame of LEVEL, which is how stos reads them (it does not
 rescale by `resolution`). The default margin is the one stos uses to preload a volume
 (`stos.data.required_chunk_coords`): ceil(sqrt(3) * view_side * 1.4) + 8 + 2 voxels, enough for any rotated
 and zoomed crop around any label point. Chunks that the bucket does not have (masked air) stay missing; stos reads
 them as zeros, like the bucket. Only uncompressed Zarr v2 levels are supported (the Open Data layout).
+
+With --bbox, it copies the chunks of a box (level voxels, end exclusive) plus a margin (default: view_side), so
+that `stos.infer --volume OUT_DIR --bbox ...` can run on the local copy without villa's remote reader.
 """
 import argparse
 import json
@@ -68,12 +72,22 @@ def needed_chunks(cells, cell, chunk, shape, margin):
     return keys
 
 
+def bbox_chunks(bbox, chunk, shape, margin):
+    """Chunks touching the box [z0, z1) x [y0, y1) x [x0, x1) grown by `margin` voxels, clipped to the volume."""
+    b = np.asarray(bbox, dtype=int)
+    lo = np.maximum(b[:3] - margin, 0) // np.asarray(chunk)
+    hi = (np.minimum(b[3:] + margin, np.asarray(shape[:3])) - 1) // np.asarray(chunk)
+    return {(z, y, x) for z in range(lo[0], hi[0] + 1) for y in range(lo[1], hi[1] + 1)
+            for x in range(lo[2], hi[2] + 1)}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("url")
     ap.add_argument("level", type=int)
     ap.add_argument("out")
-    ap.add_argument("labels", nargs="+")
+    ap.add_argument("labels", nargs="*")
+    ap.add_argument("--bbox", type=int, nargs=6, default=None, metavar=("Z0", "Y0", "X0", "Z1", "Y1", "X1"))
     ap.add_argument("--scroll", default=None)
     ap.add_argument("--view-side", type=int, default=128)
     ap.add_argument("--margin", type=int, default=None)
@@ -81,14 +95,19 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     url = a.url.rstrip("/")
-    margin = stos_margin(a.view_side) if a.margin is None else a.margin
+    if bool(a.labels) == (a.bbox is not None):
+        ap.error("give label files or --bbox, not both")
+    margin = (a.view_side if a.bbox else stos_margin(a.view_side)) if a.margin is None else a.margin
     s = requests.Session()
     meta = s.get(f"{url}/{a.level}/.zarray", timeout=60).json()
     assert meta.get("compressor") is None and meta.get("zarr_format") == 2, meta
     sep = meta.get("dimension_separator", ".")
     chunk = tuple(meta["chunks"])
-    cells, npts = label_cells(a.labels, a.scroll)
-    keys = needed_chunks(cells, 32, chunk, meta["shape"], margin)
+    if a.bbox:
+        npts, keys = 0, bbox_chunks(a.bbox, chunk, meta["shape"], margin)
+    else:
+        cells, npts = label_cells(a.labels, a.scroll)
+        keys = needed_chunks(cells, 32, chunk, meta["shape"], margin)
     nbytes = math.prod(chunk) * np.dtype(meta["dtype"]).itemsize
     print(json.dumps({"out": a.out, "points": npts, "margin": margin, "chunks": len(keys),
                       "gb_max": round(len(keys) * nbytes / 1e9, 2)}), flush=True)

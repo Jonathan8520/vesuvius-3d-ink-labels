@@ -50,6 +50,41 @@ unseen scrolls (PHerc0841 −0.50, PHerc1447 +1.02). Weights: Kaggle dataset
 
 ![PHerc0846A prize sheet: reference map, base, v8b, fine-tune](docs/figures/PHerc0846A_prizesheet.jpg)
 
+### Before / after on the three test scrolls
+
+Same picture settings for every model (band-max, light smoothing, contrast stretch 50–99.7 %), fixed before any
+picture of the fine-tune existed. No model shows readable letters on these three scrolls.
+
+PHerc0846B, zoom on vincentl065's labelled lines; left to right: labels, v8b, fine-tune.
+
+![PHerc0846B: labels, v8b, fine-tune](docs/figures/PHerc0846B_zoom_ref_v8b_ft846a.jpg)
+
+PHerc0841 (villa PR #2877 benchmark, left) and PHerc1447 (right); top to bottom: labels, base, v8b, fine-tune.
+
+<p><img src="docs/figures/PHerc0841_w00.jpg" width="49%" alt="PHerc0841: labels, base, v8b, fine-tune">
+<img src="docs/figures/PHerc1447_w058.jpg" width="49%" alt="PHerc1447: labels, base, v8b, fine-tune"></p>
+
+All pictures and what they show: [report, section 6](docs/report.md#6-pictures).
+
+## Use the weights
+
+`ft846a_wise05.pt` stayed within 1 point of v8b on both unseen test scrolls; `ft846a_u750.pt` is the best on
+PHerc. 846. Both load in the unmodified `stos.infer`. Tested on CPU (8 s for a 128³ box) with the minimal `stos`
+package this repository builds:
+
+```bash
+pip install numpy torch pyarrow requests kaggle
+kaggle datasets download jonathan8520/encre3d-ft846a-checkpoints -f ft846a_wise05.pt
+python tools/stos_minipkg.py stospkg      # stos from ScrollPrize/villa, pinned commit
+python tools/stage_zarr.py https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0846B/volumes/20250804142305-9.362um-1.2m-113keV-masked.zarr \
+  0 vol846b --bbox 4800 3500 3600 4928 3628 3728      # local copy of the box + 128 voxels around it
+PYTHONPATH=stospkg python -m vesuvius.ink_detection.stos.infer --checkpoint ft846a_wise05.pt \
+  --volume vol846b --resolution 0 --bbox 4800 3500 3600 4928 3628 3728 --out pred.npz
+```
+
+`pred.npz` holds `prob_DHW`, the ink probability of every voxel of the box. The minimal package has no remote
+reader and no OME-Zarr writer, hence the local copy and the `.npz` output; a full villa install has both.
+
 ## Tracing tool
 
 The labels above were not made with this tool. Open the page (GitHub Pages) on a tablet with a stylus, or on a
