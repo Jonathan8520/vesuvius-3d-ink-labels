@@ -3,7 +3,8 @@
   python idee2_pack.py OUT_DIR PACK_DIR --labels DIR [--cache DIR] [--steps 3000]
 
 Reads OUT_DIR/segments.json and OUT_DIR/export/<roll>/ (tools/idee2_data.py), writes into PACK_DIR:
-  bridge_slab.npy, bridge_lab.npy   kept cubes in roll order (0139, 0500P2, 0009B, 0814, 0343P, 0172) then walk order
+  bridge_slab.npy, bridge_lab.npy   tiles of the kept cubes sorted by (roll in the order 0139, 0500P2, 0009B, 0814,
+                                    0343P, 0172; segment; cube z, y, x; foliation axis; leaf), the order rule 5 shuffles
   witness_img.npy, witness_lab.npy  team surface-volume tile (layers label_z - 8 .. label_z + 8) of the matched witness
   replay_img.npy, replay_lab.npy    replay pool: per segment (manifest order) 16 tiles of 256 px aligned on the
                                     128-px chunk grid with >= 10 % supervised pixels on layer label_z, drawn by one
@@ -61,8 +62,17 @@ def main():
         for r in sorted([r for r in recs if r.get("kept") and r.get("file")], key=lambda r: r["i"]):
             z = np.load(out / "export" / roll / r["file"])
             for t, m in enumerate(r["tiles"]):
-                tiles.append({"roll": roll, "walk_i": r["i"], "cube": r["cube"], "file": r["file"], "t": t, **m})
+                tiles.append({"roll": roll, "walk_i": r["i"], "cube": r["cube"], "segment_of_cube": r["segment"],
+                              "file": r["file"], "t": t, **m})
             slabs.append(z["slab"]); labs.append(z["lab"]); wlabs.append(z["wlab"])
+    # rule 5: tile list sorted by (roll, segment, cube, axis, leaf) before the default_rng(42) shuffle
+    srt = sorted(range(len(tiles)), key=lambda i: (ORDER.index(tiles[i]["roll"]), tiles[i]["segment_of_cube"],
+                                                   *tiles[i]["cube"], tiles[i]["axis"], tiles[i]["k"]))
+    tiles = [tiles[i] for i in srt]
+    allslab = np.concatenate(slabs)[srt]
+    alllab = np.concatenate(labs)[srt]
+    allwlab = np.concatenate(wlabs)[srt]
+    slabs, labs, wlabs = [allslab], [alllab], [allwlab]
     N = len(tiles)
     assert N > 0
     bs = np.lib.format.open_memmap(pack / "bridge_slab.npy", "w+", np.float16, (N, 17, T, T))

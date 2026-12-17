@@ -160,6 +160,8 @@ class SurfVol:
         self.url = f"{B}/{key}/0"
         m = json.loads(get(f"{self.url}/.zarray"))
         assert m["compressor"] is None and m["dtype"] == "|u1" and m["chunks"][1:] == [128, 128], m
+        assert m.get("dimension_separator", ".") == "/" and m.get("order", "C") == "C", m
+        assert m["chunks"][0] == m["shape"][0], m
         self.shape, self.n = m["shape"], m["shape"][0]
         self.cache = Path(cache) / hashlib.sha1(key.encode()).hexdigest()[:16]
         self.cache.mkdir(parents=True, exist_ok=True)
@@ -366,7 +368,7 @@ def cmd_candidates(a):
 
 
 # ---------------------------------------------------------------- step 3: export
-def recording_bridge(ericnyt):
+def recording_bridge(ericnyt, keep_padded=False):
     sys.path.insert(0, str(Path(ericnyt) / "src"))
     import torch
     from torch import nn
@@ -388,9 +390,12 @@ def recording_bridge(ericnyt):
     orig = bd3.score_foliation_leaves_batched_25d
     rec = Recorder()
     store = []
+    axis = [0]
 
     def hooked(leaves, **kw):
         nphi = kw["n_phi_dev"]
+        ax = axis[0]
+        axis[0] += 1
         for leaf in leaves:
             rec.buf = []
             kw2 = dict(kw, reader_models=[rec], use_tta=False, reader_weights=None)
@@ -402,13 +407,16 @@ def recording_bridge(ericnyt):
                                                    nearest_border=True, device=kw["dev"]) for c in range(3)], -1)
             nb /= np.maximum(np.linalg.norm(nb, axis=-1, keepdims=True), 1e-6)
             store.append({"slab": rec.buf[0][0, 0, :, :hf, :wf].numpy().astype(np.float32), "pts": pts,
-                          "valid": valid, "nb": nb.astype(np.float32), "k": int(k_i)})
+                          "valid": valid, "nb": nb.astype(np.float32), "k": int(k_i), "axis": ax})
+            if keep_padded:
+                store[-1]["slab_pad"] = rec.buf[0][0, 0].numpy().astype(np.float32)
         return 0
 
     bd3.score_foliation_leaves_batched_25d = hooked
 
     def run(cube_u8, origin, voxel_um, umb):
         store.clear()
+        axis[0] = 0
         with torch.no_grad():
             bd3.infer_multiaxis_poisson_crop_bridge_3d(
                 cube_u8, crop_origin_zyx=origin, voxel_um=voxel_um, umbilicus=umb, reader_models=[rec],
@@ -513,17 +521,22 @@ def cmd_export(a):
         for L in leaves:
             v = L["valid"]
             pts = L["pts"][v]
-            d, j = tree.query(pts, k=8, distance_upper_bound=LABEL_DIST)
-            j0 = j[:, 0]
-            near = np.isfinite(d[:, 0])
+            d0, j0 = tree.query(pts, k=1, distance_upper_bound=LABEL_DIST + 1e-6)
+            near = np.isfinite(d0)
+            j0 = np.where(near, j0, 0)
             lab = np.full(len(pts), 255, np.uint8)
-            cls0 = np.where(near, allc[np.minimum(j0, len(allc) - 1)], 2)
-            # disagreement: another segment within LABEL_DIST with another class
-            jj = np.minimum(j, len(allc) - 1)
-            fin = np.isfinite(d)
-            other = (fin & (alls[jj] != alls[jj[:, :1]]) & (allc[jj] < 2) & (cls0 < 2)[:, None]
-                     & (allc[jj] != cls0[:, None]))
-            dis = other.any(1)
+            cls0 = np.where(near, allc[j0], 2)
+            # disagreement: another segment within LABEL_DIST (ball query, all neighbours) with the other
+            # supervised class (amendment 4)
+            dis = np.zeros(len(pts), bool)
+            cand_i = np.flatnonzero(near & (cls0 < 2))
+            if len(cand_i) and len(np.unique(alls)) > 1:
+                balls = tree.query_ball_point(pts[cand_i], LABEL_DIST + 1e-6)
+                for qi, nb_ in zip(cand_i, balls):
+                    nb_ = np.asarray(nb_)
+                    o = nb_[(alls[nb_] != alls[j0[qi]]) & (allc[nb_] < 2)]
+                    if len(o) and np.any(allc[o] != cls0[qi]):
+                        dis[qi] = True
             lab[(cls0 == 1) & ~dis] = 1
             lab[(cls0 == 0) & ~dis] = 0
             labeled = lab < 2
@@ -568,13 +581,15 @@ def cmd_export(a):
             wlab[wr[ins] - wr0, wc[ins] - wc0] = allc[um_][ins]
             tiles.append(tile.astype(np.float16))
             tlabs.append(tlab)
-            tmeta.append({"k": L["k"], "n_lab": int((tlab < 2).sum()), "n_ink": int((tlab == 1).sum()),
+            tmeta.append({"k": L["k"], "axis": L["axis"], "n_lab": int((tlab < 2).sum()), "n_ink": int((tlab == 1).sum()),
                           "w_seg": maj, "w_segment": segs[maj]["segment"], "w_rc": [wr0, wc0],
                           "w_lab_png": None, "w_n_lab": int((wlab < 2).sum()), "w_n_ink": int((wlab == 1).sum())})
             tmeta[-1]["_wlab"] = wlab
         side = side_num / side_den if side_den else float("nan")
         rec.update({"n_leaves": len(leaves), "side_frac": side, "side_n": side_den, "n_tiles": len(tiles)})
-        if not (side >= SIDE_MIN):
+        if side_den == 0:
+            rec["reject"] = "no labelled leaf pixel"
+        elif not (side >= SIDE_MIN):
             rec["reject"] = "check (ii)"
         else:
             rec["kept"] = True

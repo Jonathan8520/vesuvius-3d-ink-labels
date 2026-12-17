@@ -282,6 +282,14 @@ ne dépend d'un résultat de (b), de (c) ni de 0306B.
    cube 23, aucun chiffre) et un second essai local a été arrêté pour libérer le CPU. Aucun chiffre de (R) n'est connu.
 10. Tests sur CPU de `kaggle/train_idee2.py` (données factices) : à taux nul, poids et sortie identiques à reader-v3
     (écart 0,0) ; à taux normal, 3 pas sur chaque bras, rechargement identique par le chargeur d'ericnyt.
+11. Après une relecture indépendante du code (aucun bug bloquant ; crochet, repères, sens de (ii), classes, découpe
+    des tuiles et alignement du témoin vérifiés, en partie par des tests synthétiques) : tuiles triées par (rouleau,
+    segment, cube, axe de feuilletage, feuille) avant le mélange de la règle 5 ; désaccord entre canevas cherché sur
+    tous les voisins à 1,5 voxel ou moins ; un cube sans aucun pixel de feuille étiqueté est retiré sous son propre
+    motif (« aucun pixel étiqueté »), compté à part de (ii) ; le Dice étant pris sur le lot entier, un manque de
+    mémoire compte comme un échec d'entraînement (relance identique une fois), sans découpe du lot (marge estimée :
+    4 à 7 Go sur 16) ; le noyau vérifie le sha256 du manifeste des données, noté au journal avant l'envoi ; les poids
+    ne prennent leur nom final qu'après le contrôle de rechargement.
 
 ## a. Tableau « vu par » (sources lues le 17/12 sauf mention)
 

@@ -18,8 +18,9 @@ warm-up steps then cosine to 0 at step 3000; batch 8; no EMA; the last step is t
 normalisation (p1-p99 clip, median, 1.4826 MAD over the tile's non-zero voxels) for witness and replay tiles; bridge
 slabs are used as recorded. Augmentations: quarter turns and horizontal flip in the plane, gain and shift of the
 normalised intensities; the layer order is never flipped.
-Failure (rule 5): crash, non-finite loss 100 steps in a row, or non-finite weights at the end -> the arm is rerun once
-identically; a second failure is recorded and the kernel moves on.
+Failure (rule 5): crash (out of memory included: the Dice is taken over the whole batch, so the batch is not split),
+non-finite loss 100 steps in a row, or non-finite weights at the end -> the arm is rerun once identically; a second
+failure is recorded and the kernel moves on. Weights get their final name only after the reload check.
 """
 import hashlib, json, math, os, subprocess, sys, time, urllib.request
 from pathlib import Path
@@ -29,6 +30,7 @@ import numpy as np
 REPO_COMMIT = "@@REPO_COMMIT@@"
 ERICNYT_COMMIT = "c322b77"
 R3_SHA = "ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"
+MANIFEST_SHA = "@@MANIFEST_SHA@@"   # sha256 of the data manifest, noted in the journal before the kernel is pushed
 DATA = Path(os.environ.get("IDEE2_DATA", "/kaggle/input/encre3d-idee2-train"))
 W = Path(os.environ.get("IDEE2_OUT", "/kaggle/working"))
 STEPS = int(os.environ.get("IDEE2_STEPS", "3000"))
@@ -164,25 +166,29 @@ def train_arm(arm, wp, D, plan, log):
     assert all(torch.isfinite(v).all() for v in sd.values()), "non-finite weights"
     cfg = torch.load(str(wp), map_location="cpu", weights_only=False).get("config", {})
     out = W / f"reader-v3-idee2-{arm}.pth"
-    torch.save({"model": sd, "config": cfg}, str(out))
+    tmp = W / f"unchecked-{arm}.pth"
+    torch.save({"model": sd, "config": cfg}, str(tmp))
     # reload check: the bridge's own loader gives back the same weights, and the output differs from reader-v3
-    m2, _ = load_whitelisted_25d_reader(str(out), device="cpu")
+    m2, _ = load_whitelisted_25d_reader(str(tmp), device="cpu")
     same = all(torch.equal(m2.state_dict()[k].float(), sd[k]) for k in sd)
     r3, _ = load_whitelisted_25d_reader(str(wp), device="cpu")
     xb = torch.from_numpy(D["bridge_slab"][0].astype(np.float32))[None, None]
     with torch.no_grad():
         diff = float((m2(xb) - r3(xb)).abs().max())
-    rec = {"arm": arm, "steps": STEPS, "sha256": sha256(out), "reload_identical": same, "max_abs_diff_vs_r3": diff,
+    rec = {"arm": arm, "steps": STEPS, "sha256": sha256(tmp), "reload_identical": same, "max_abs_diff_vs_r3": diff,
            "seconds": time.time() - t0, "final_loss": hist[-1] if hist else None}
     np.save(W / f"loss_{arm}.npy", np.asarray(hist, np.float32))
     log[arm] = rec
     print(json.dumps(rec), flush=True)
     assert same and diff > 0, rec
+    tmp.rename(out)   # only checked weights get the final name
 
 
 def main():
     import torch
     wp = setup()
+    if not MANIFEST_SHA.startswith("@@"):
+        assert sha256(DATA / "manifest.json") == MANIFEST_SHA, "data manifest is not the journaled one"
     man = json.load(open(DATA / "manifest.json"))
     got = {f: sha256(DATA / f) for f in man["files"]}
     bad = [f for f in man["files"] if got[f] != man["files"][f]]
