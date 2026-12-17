@@ -245,6 +245,44 @@ résultat (ni (R) ni (b) connus) : précisions des règles 1 à 10, repli fixé 
       adapté − témoin, adapté − argus-v3 (avec la phrase de la règle 7), le plafond ;
     - poids, code et listes (cubes avec coordonnées, tuiles, ordre des lots) publiés dès qu'un modèle a été entraîné.
 
+## Amendement d'exécution du 17/12 (après le feu vert, avant l'export et avant tout compte de (b))
+
+Le code (`tools/idee2_data.py`, `tools/idee2_pack.py`, `kaggle/train_idee2.py`) a obligé à préciser ces points ; aucun
+ne dépend d'un résultat de (b), de (c) ni de 0306B.
+
+1. Tirage (règle 4) : la liste complète des candidats d'un rouleau, triée par (segment, z, y, x), est permutée par
+   `numpy.random.default_rng(0)`, puis parcourue dans cet ordre ; un cube dont le segment a déjà 4 cubes est sauté ; un
+   cube qui échoue (i) ou (ii) est sauté ; arrêt à 25 cubes gardés. Les contrôles sont donc faits au fil du parcours
+   (les faire sur des milliers de candidats avant le tirage demanderait le pont sur chacun), la permutation étant
+   appliquée avant les contrôles et non après.
+2. Essai du seuil (i) (commande `trial`) : les 4 premiers cubes de l'ordre de chaque rouleau, r sur tous les pixels
+   valides du maillage du segment rattaché dans le cube (sans étiquette ni masque). Repli à 0,95 pour tous les rouleaux
+   si r ≥ 0,98 échoue sur plus de la moitié de ces cubes dans un rouleau. Le seuil retenu est écrit dans
+   `threshold.json`, lu par l'export.
+3. Normale de l'équipe : différences centrales aux nœuds du tifxyz, produit vectoriel, interpolée bilinéairement puis
+   normalisée. Côté de la couche 0 par segment : bloc 128 × 128 de l'équipe qui contient le pixel supervisé médian ;
+   corrélation de notre CT avec les couches 0 et n − 1 pour les deux signes ; segment retiré si la meilleure est
+   < 0,5. Résultat (avant tout cube) : les 70 segments ont un côté net (0,93 à 0,98 contre −0,12 à +0,08), même
+   signe partout, tailles de canevas toutes conformes.
+4. Désaccord entre canevas (règle 4) : seulement entre classes supervisées (encre contre pas d'encre) de deux segments
+   différents à 1,5 voxel ou moins ; le pixel le plus proche décide sinon.
+5. Rappel : réserve fixe de 16 tuiles par segment (ordre du manifeste), alignées sur la grille des blocs de 128 px,
+   avec au moins 10 % de pixels supervisés sur la couche label_z, tirées par un seul `default_rng(0)` ; 21 couches
+   (label_z − 10 à + 10) gardées pour le décalage de −2 à +2. Plan des lots : rouleau uniforme parmi les 6, segment
+   uniforme dans le rouleau, tuile uniforme dans la réserve du segment, décalage uniforme (`default_rng(43)`) ; ordre
+   des tuiles du pont par `default_rng(42)` (règle 5) ; augmentations par `default_rng(44)` (quart de tour uniforme,
+   retournement avec probabilité 0,5, gain U(0,9 ; 1,1), décalage U(−0,1 ; 0,1)). Les deux bras suivent ce plan.
+6. Témoin : tuile de 256 px dans le canevas du segment majoritaire, centrée sur le milieu de la boîte des pixels de
+   canevas utilisés, ramenée dans le canevas ; image = couches label_z − 8 à + 8 du volume de l'équipe.
+7. Tuiles du pont stockées en float16 (arrondi relatif d'environ 1e-3 sur les valeurs que lit le lecteur).
+8. Perte : BCE moyenne sur les pixels étiquetés, plus Dice douce calculée sur le lot entier (pixels étiquetés,
+   lissage 1). Les deux bras tournent l'un après l'autre (adapté, puis témoin) dans un seul noyau T4.
+9. (R) passe sur un noyau Kaggle CPU (`kaggle/repro_r_cpu.py`, `jonathan8520/encre3d-idee2-repro-r`, même commande,
+   sha256 d'argus-v3 vérifié avant chargement) : le conteneur a redémarré pendant le premier essai local (arrêté au
+   cube 23, aucun chiffre) et un second essai local a été arrêté pour libérer le CPU. Aucun chiffre de (R) n'est connu.
+10. Tests sur CPU de `kaggle/train_idee2.py` (données factices) : à taux nul, poids et sortie identiques à reader-v3
+    (écart 0,0) ; à taux normal, 3 pas sur chaque bras, rechargement identique par le chargeur d'ericnyt.
+
 ## a. Tableau « vu par » (sources lues le 17/12 sauf mention)
 
 | maillon | rôle | rouleaux vus à l'entraînement | source | 0306B ? |
