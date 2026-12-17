@@ -1,12 +1,20 @@
 # État au 16/12/2026 (mis à jour l'après-midi)
 
-## 17/12 (idée 2)
+## 17/12 (idée 2), état en fin d'après-midi
 
-- Idée 2 démarrée (décision de Jonathan du 17/12) : liste `handoff/idee2_liste.md`, brouillon relu deux fois et
-  commité (seuils de (R), (b), fp16 et contrôles de l'outil figés). Ombilics sur le CT seul
-  (`handoff/checks/2026-12-17/umbilicus/`, 1447 sous z 16 198). Outil `tools/eval_bridge_points.py` (non testé sur
-  données réelles). Reproduction (R) du 0,8117 en cours sur CPU (scratch du conteneur, perdu avec lui : se refait par
-  la commande de la règle 3). Aucun GPU, aucun envoi Kaggle : attend le feu vert de Jonathan.
+- Feu vert de Jonathan sur `handoff/idee2_liste.md` (+ ajout adapté − argus-v3). Tout le détail et le journal y sont.
+- Fait : ombilics (CT seul), données d'entraînement (arrêt (b) passé : 129 cubes, 6 rouleaux, 3 550 tuiles ; listes et
+  journaux dans `handoff/idee2_data/`), contrôles de l'enregistreur et de l'outil (1) à (3) passés, jeu privé Kaggle
+  `jonathan8520/encre3d-idee2-data` (13 Go, manifeste sha256 `c5f9a52b…`).
+- En cours : (R) sur noyau Kaggle CPU `jonathan8520/encre3d-idee2-repro-r` (résultat : `kaggle kernels output … -p d`,
+  `summary.json` champ `R_pass`). Lecture de dev, bras figé et argus-v3 : noyaux CPU `jonathan8520/encre3d-idee2-dev-*`
+  (5 sessions CPU au plus chez Kaggle ; file d'attente poussée par `scheduler.sh` dans le scratch du conteneur, perdue
+  avec lui : les dossiers se refont par `kaggle/make_dev_kernels.py`).
+- Prêt, pas encore envoyé : noyau d'entraînement T4 `jonathan8520/encre3d-idee2-train` (`kaggle/train_idee2.py`, avec
+  REPO_COMMIT et le sha256 du manifeste substitués). Règle 3 : seulement après (R) passé.
+- Ensuite : poids adapté et témoin → `handoff/idee2_data/train_sha.json` ; noyaux de dev adapte/temoin ; fusion
+  (`tools/eval_bridge_points.py --merge`) ; barrière (c) → `handoff/idee2_data/gate_c.json` ; passage final 0306B par
+  `handoff/run/run_final_idee2_0306b.sh` seulement si go.
 
 ## Mis à jour le 16/12
 
