@@ -12,7 +12,9 @@ est gardée seulement comme points de comparaison (règle 7) ; idée 3 = ton id�
 **État : brouillon commité le 17/12, avant la fin de (R) et avant tout compte de (b).** Les seuils de (R), du
 contrôle fp16, de (b) et des contrôles de l'outil sont figés par ce commit ; le feu vert de Jonathan fige le reste.
 Toute modification ultérieure est un amendement daté, avec sa raison, écrit avant de lire le résultat qu'il touche.
-Rien n'est lancé sur GPU ; aucun jeu Kaggle ni noyau envoyé. Amendement du 17/12 (troisième relecture), avant tout
+**Feu vert de Jonathan le 17/12** pour cette liste et trois choix (témoin apparié, barrière sur 0841 et 1447 avant
+0306B, développement sur CPU), avec un ajout fait avant tout résultat : l'écart adapté − argus-v3 est publié comme
+résultat secondaire déclaré (règles 6, 7 et 10). Amendement du 17/12 (troisième relecture), avant tout
 résultat (ni (R) ni (b) connus) : précisions des règles 1 à 10, repli fixé d'avance pour le seuil (i), sections a à c.
 
 ## Règle de décision
@@ -62,8 +64,7 @@ résultat (ni (R) ni (b) connus) : précisions des règles 1 à 10, repli fixé 
    réglages de la règle 1 ; elle est datée et commitée, puis un second essai. Si le chiffre publié n'est pas
    reproductible avec le code de `c322b77` : arrêt de l'idée 2, compte rendu à Jonathan avec notre chiffre ; aucun
    réglage n'est changé pour retrouver 0,8117. **Contrôle fp16 (après le feu vert, sur T4) :** segment
-   `20260221022814`, AUC band-max de chaque bras qui ira sur 0306B en fp16, comparée à sa valeur CPU fp32 (bras de dev ; pour argus-v3, valeur du segment
-   `20260221022814` dans la sortie de (R)) ;
+   `20260221022814`, AUC band-max de chaque bras qui ira sur 0306B en fp16, comparée à sa valeur CPU fp32 de dev ;
    |écart| ≤ 0,005 pour chacun, sinon 0306B passe entièrement sur CPU.
 4. **Données d'entraînement (CPU, aucune nouvelle étiquette).**
    - Rouleaux : les 70 segments de `domenicor046/reader-v2-labels` (0139 ×20, 0500P2 ×18, 0009B ×14, 0814 ×8,
@@ -153,7 +154,7 @@ résultat (ni (R) ni (b) connus) : précisions des règles 1 à 10, repli fixé 
      0306B, la lecture « adaptation aux ponts » est exclue. Aucun point intermédiaire n'est jamais noté.
 6. **Développement, déjà regardés (barrière (c)).** PHerc0841 (banc PR #2877, `pts_0841.npz`, 60 213 points, sha256
    `ab065ff1…`) et PHerc1447 w058 et w060 (`pts_1447.npz`, 443 292 points, z ≤ 14 488, sha256 `7081a02a…`). Bras :
-   pont + reader-v3 figé, pont + lecteur adapté, pont + témoin. Outil : `tools/eval_bridge_points.py` (cubes et
+   pont + reader-v3 figé, pont + lecteur adapté, pont + témoin, pont + argus-v3 (secondaire, ajout de Jonathan). Outil : `tools/eval_bridge_points.py` (cubes et
    mélange du script d'ericnyt). Il écrit pour chaque bras un fichier au format de `compare_models.py` : `logits` =
    9 lignes, décalages −4 à +4 dans l'ordre (ligne 4 = décalage 0), plus `ok`, `label`, `group`, `zyx` ; le profil
    −10 à +10 va sous la clé `profile`. Il refuse de tourner sans `--zmax` (16 198 pour 1447, hauteur du volume sinon),
@@ -172,7 +173,8 @@ résultat (ni (R) ni (b) connus) : précisions des règles 1 à 10, repli fixé 
      voxel du jeu. (3) reader-v3 chargé depuis le fichier local
      donne la même carte que reader-v3 de la liste blanche sur 1 cube. Échec : cause, correction datée, second
      essai ; deux échecs : arrêt avant (c).
-   - Aussi calculés et publiés, sans effet sur la barrière : adapté − témoin ; les mêmes écarts avec des blocs 192³
+   - Aussi calculés et publiés, sans effet sur la barrière : adapté − témoin ; **adapté − argus-v3**
+     (`compare_models.py argus.npz adapté.npz`, mêmes réglages, résultat secondaire déclaré, voir règle 7) ; les mêmes écarts avec des blocs 192³
      (`--block 192`, car le pont normalise et feuillette par cube) ; fond proche de l'encre (points sans encre à
      ≤ 8 px d'un point d'encre sur 0841, ≤ 4 px sur 1447, comme l'audit 1b) ; les trois lecteurs sur les rendus de
      maillage (rendus et commande de `run_secondary_r3.sh`, `pts_0841_rc.npz`, `pts_1447_rc.npz`).
@@ -186,8 +188,8 @@ résultat (ni (R) ni (b) connus) : précisions des règles 1 à 10, repli fixé 
      pixel, pas en band-max) ; (5) pont + argus-v3 ; (6) pont de yuichi916 `3c3020c` ; (7) pont d'AmfixXx `3dfb434` ;
      (8) pont de Grudgeboy `1d6c2bb`, à part, déclaré (son modèle de surface a vu 0306B). Tous tournent dans un seul
      passage ; aucune sortie 0306B n'est ouverte avant la fin du dernier bras. Si le budget ou le temps ne couvre pas
-     toute la liste, elle est coupée par la fin avant le lancement (coupure notée au journal) ; aucun bras n'est
-     ajouté ensuite. Tout ce qui a tourné sur 0306B est publié.
+     toute la liste, elle est coupée avant le lancement (coupure notée au journal) en retirant, dans cet ordre, les
+     bras 8, 7, 6 puis 4 ; **les bras 1, 2, 3 et 5 ne sont jamais coupés** ; aucun bras n'est ajouté ensuite. Tout ce qui a tourné sur 0306B est publié.
    - Bras 4 : commande de `handoff/run/run_final_r3_0306b.sh` sans sa porte 1b (rendu à 31 couches, `--first -15
      --sign 1`, inférence de villa, `score_map_points.py --ok-from` des sorties des bras 1 et 2), dans
      `handoff/run/run_final_idee2_0306b.sh`, commité avant le feu vert. Bras 6 à 8 : code du commit cité, réglages par
@@ -203,6 +205,12 @@ résultat (ni (R) ni (b) connus) : précisions des règles 1 à 10, repli fixé 
      entièrement > 0, **négatif** s'il est entièrement < 0, sinon **non concluant**. Publié quelle que soit la classe.
      Publié à côté, sans effet sur la classe : le même écart avec des blocs 192³ ; si la classe change, le texte le
      dit dans la même phrase.
+   - **Résultat secondaire déclaré (ajout de Jonathan du 17/12, avant tout résultat) :** écart adapté − argus-v3
+     (bras 2 contre bras 5) sur 0841, 1447 et 0306B, même bootstrap (blocs 64³, 2000 tirages, graine 0 ; blocs 192³
+     à côté). argus-v3 est déjà un affinage de reader-v3 sur les mêmes étiquettes. Si l'intervalle n'est pas
+     entièrement > 0 sur un ensemble, le texte public dit clairement, pour cet ensemble, que le lecteur adapté ne bat
+     pas argus-v3 (« fait moins bien » si l'intervalle est entièrement < 0), et cette phrase accompagne toute mention
+     d'un gain du lecteur adapté, dans le résumé comme dans le corps du texte.
    - **Lecture imposée :** « adaptation aux ponts » seulement si adapté − témoin a aussi un intervalle entièrement
      > 0 ; si cet intervalle est entièrement < 0, on écrit que les images du pont nuisent par rapport à l'affinage sur
      maillage seul ; sinon le gain éventuel se lit « affiner reader-v3 sur ces étiquettes aide dans le pont » (ce
@@ -219,21 +227,22 @@ résultat (ni (R) ni (b) connus) : précisions des règles 1 à 10, repli fixé 
 9. **Matériel et budget (d).** (R), dev et contrôles sur CPU fp32 (ce conteneur et noyaux Kaggle CPU en parallèle,
    par fragments de cubes ; environ 120 s par cube et par bras avec TTA, mesuré ici ; dev ≈ 57 h de CPU en tout).
    Le GPU ne sert qu'aux deux affinages (environ 1 à 2 h), au contrôle fp16 et à 0306B (environ 2,5 à 4 h pour les
-   bras 1 à 5). GPU : ≤ 8 h avant la remise à zéro hebdomadaire, ≤ 20 h en tout pour l'idée 2. **Arrêt (d)** : seulement si
+   bras 1 à 5). Dev : 4 bras (figé, adapté, témoin, argus-v3). GPU : ≤ 8 h avant la remise à zéro hebdomadaire, ≤ 20 h en tout pour l'idée 2. **Arrêt (d)** : seulement si
    le budget GPU ne suffit pas aux deux affinages ; alors 0306B n'est pas utilisé. Une fois les affinages faits, tout
    dépassement fait seulement passer le reste sur CPU. Date : le 26/12, on publie avant le 28/12 ce qui est fini, sans
    aucune sortie 0306B (publication d'étape, pas un arrêt) ; un passage final en cours continue jusqu'au dernier bras
    sans rien ouvrir ; s'il n'a pas commencé, il démarre ensuite, une seule fois, règle inchangée, puis il est publié.
-   Dev : 120 s × cubes actifs comptés par l'outil × 3 bras, recalculé dès le comptage.
+   Dev : 120 s × cubes actifs comptés par l'outil × 4 bras, recalculé dès le comptage.
 10. **Ce qui est publié dans chaque cas** (`docs/result_idee2.md` et brouillon #robots ; divulgation IA en tête ;
     Jonathan poste lui-même) :
     - dans tous les cas : chiffre de (R), contrôle fp16 et comptes de (b) s'ils existent, journaux, raison de
       tout arrêt ;
     - arrêt (R) ou (b) : rien d'autre n'est lancé ;
     - arrêt (c), arrêt (d) (budget GPU insuffisant pour les affinages), ou entraînement échoué : les bras disponibles sur 0841 et 1447, écarts et intervalles (64³ et
-      192³), annexe idée 3 sur 0841 et 1447 ; 0306B inutilisé ;
+      192³), dont adapté − argus-v3 si le lecteur adapté existe, avec la phrase de la règle 7 ; annexe idée 3 sur
+      0841 et 1447 ; 0306B inutilisé ;
     - passage final : en plus, tout bras qui a tourné sur 0306B, avec ses AUC, l'écart principal et sa classe,
-      adapté − témoin, le plafond ;
+      adapté − témoin, adapté − argus-v3 (avec la phrase de la règle 7), le plafond ;
     - poids, code et listes (cubes avec coordonnées, tuiles, ordre des lots) publiés dès qu'un modèle a été entraîné.
 
 ## a. Tableau « vu par » (sources lues le 17/12 sauf mention)
@@ -250,7 +259,7 @@ résultat (ni (R) ni (b) connus) : précisions des règles 1 à 10, repli fixé 
 | reader-v3 | poids de départ, bras figé | reader-v2 continué sur tuiles 256 puis 384, mêmes données (0139, 1667, Paris4, 0814, 0009B, 0343P, 0500P2, 0172) | `train_config.json` (`DomRusso2/reader-v3`, relu le 17/12) | non |
 | reader-v2, ink9um-dense, `scrollprize/ink_9um` | lignée de reader-v3 | voir 1b | `idee1_liste.md`, tableau a | non |
 | rappel (rendus de maillage) | données d'entraînement | 70 segments de reader-v2-labels | ce fichier | non |
-| argus-v3 | contrôle (R) et contrôles de l'outil sur 0841 et 1447 ; bras 5 sur 0306B | moyenne uniforme de 4 affinages de reader-v3, chacun sur 30 % des 70 segments ; le 4e aussi sur des rendus 2,4 µm de 0139, 1667, Paris4, 0814 convertis par un noyau ajusté sur 0814 ; jamais 0841 ni 1447 | fiche HF `ruiconte/argus-v3` (lue le 17/12), sha256 `2d887d2b…` | non (selon la fiche) |
+| argus-v3 | contrôle (R) et contrôles de l'outil ; bras secondaire en dev (0841, 1447) et bras 5 sur 0306B (écart adapté − argus-v3 déclaré) | moyenne uniforme de 4 affinages de reader-v3, chacun sur 30 % des 70 segments ; le 4e aussi sur des rendus 2,4 µm de 0139, 1667, Paris4, 0814 convertis par un noyau ajusté sur 0814 ; jamais 0841 ni 1447 | fiche HF `ruiconte/argus-v3` (lue le 17/12), sha256 `2d887d2b…` | non (selon la fiche) |
 | lecteur adapté, témoin | bras | reader-v3 (8 rouleaux, voir sa ligne), puis affinage sur les 6 rouleaux de reader-v2-labels | ce fichier | non |
 | pont de Grudgeboy (`1d6c2bb`) | comparaison seulement (bras 8), hors résultat principal | son modèle de surface `atlas-mini-h-allowed` a été entraîné sur 1 629 fenêtres de 0306B, à 5,8 voxels des points de test | note privée du 17/12 (session du 16/12), à revérifier dans son code à `1d6c2bb` (règle 7) avant tout texte | **oui** |
 | ponts de yuichi916 (`3c3020c`) et AmfixXx (`3dfb434`) | comparaison seulement (bras 6, 7) | à établir par le code seul (règle 7) | | à établir |
@@ -339,3 +348,9 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
   (i), sens n̂ pour les fragments, bras 4 et 6 à 8, témoin « presque » apparié, ordre des lots, OneSheet, contacts,
   sources), tous reportés dans cet amendement, avant tout résultat ; outil corrigé (`--zmax` obligatoire, cartes de
   cubes pour le contrôle (2), fusion vérifiée) ; script des écarts d'ombilic 1447 sauvé.
+- 17/12 : feu vert de Jonathan (cité) : « Feu vert pour la liste de l'idée 2 et tes trois choix (témoin apparié,
+  barrière sur 0841 et 1447 avant 0306B, développement sur CPU). Un ajout avant tout résultat : publie aussi l'écart
+  adapté − argus-v3 (bras 5), avec le même bootstrap, sur 0841, 1447 et 0306B, comme résultat secondaire déclaré.
+  argus-v3 est déjà un affinage de reader-v3 sur les mêmes étiquettes : si l'adapté ne le bat pas, le texte public
+  doit le dire clairement. » Ajout reporté (règles 6, 7, 9, 10, tableau a) et commité avant la préparation des
+  données ; (R) en cours, aucun résultat connu.
