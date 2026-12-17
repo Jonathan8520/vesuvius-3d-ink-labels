@@ -1,19 +1,26 @@
 """Write the folders of the development kernels (rule 6): one Kaggle CPU kernel per (set, arm, shard).
   python make_dev_kernels.py OUT_DIR REPO_COMMIT ARMS [--sha-adapte S --sha-temoin S]
-Shards: 0841 in 2, 1447 in 3 (fixed; cubes are dealt round-robin by tools/eval_bridge_points.py --shard).
+Shards: 0841 in 2, 1447 in 6 (cubes dealt round-robin by tools/eval_bridge_points.py --shard; the merge checks that
+every cube is covered exactly once, so a 1447 shard 2/3 run elsewhere stands for 2/6 and 5/6).
 """
 import argparse, json
 from pathlib import Path
 
-SHARDS = {"0841": 2, "1447": 3}
+SHARDS = {"0841": 2, "1447": 6}   # Kaggle CPU: about 386 s per cube (measured by (R)), 12 h per session
 ap = argparse.ArgumentParser()
 ap.add_argument("out"); ap.add_argument("commit"); ap.add_argument("arms")
 ap.add_argument("--sha-adapte", default="@@"); ap.add_argument("--sha-temoin", default="@@")
+ap.add_argument("--sets", default="0841,1447")
+ap.add_argument("--skip", default="", help="comma list of set-arm-i to leave out (covered elsewhere)")
 a = ap.parse_args()
 src = (Path(__file__).parent / "eval_idee2_dev.py").read_text()
 for st, n in SHARDS.items():
+    if st not in a.sets.split(","):
+        continue
     for arm in a.arms.split(","):
         for i in range(n):
+            if f"{st}-{arm}-{i}" in a.skip.split(","):
+                continue
             kid = f"encre3d-idee2-dev-{st}-{arm}-{i}of{n}"
             d = Path(a.out) / kid
             d.mkdir(parents=True, exist_ok=True)

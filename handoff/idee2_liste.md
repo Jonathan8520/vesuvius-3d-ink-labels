@@ -432,3 +432,10 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
   comparaisons fixées) commitée **en retard** : la règle 7 la voulait avant le feu vert ; elle l'est avant tout
   résultat de (c) et avant toute sortie sur 0306B. Le maillage de Prodigle est désigné par son sha256 (`e6f14ec2…`,
   comme en 1b) ; sa source sera notée au moment du passage.
+- 17/12 soir : le noyau Kaggle CPU de (R) a été arrêté par Kaggle à 12 h, au cube 111 sur 163 (386 s par cube, plus de
+  3 fois plus lent que ce conteneur ; aucun chiffre produit). (R) est refait dans ce conteneur (même commande, sha256
+  d'argus-v3 vérifié avant). Un premier essai local de secours a été tué par manque de mémoire au cube 1 (aucun
+  chiffre). Lecture de dev : 1447 redécoupé en 6 fragments (environ 75 cubes) au lieu de 3, pour tenir dans les 12 h
+  de Kaggle ; le fragment figé 2/3 de 1447, fait dans ce conteneur (149 cubes, 126 s par cube), couvre exactement les
+  fragments 2/6 et 5/6 ; la fusion vérifie maintenant que chaque cube est couvert une fois et une seule. Le noyau argus
+  1447 0/3, lancé avant le constat, a été supprimé sans sortie lue.

@@ -137,9 +137,10 @@ def run(a):
     if a.zmax is not None and max_z_read > a.zmax:
         raise SystemExit(f"a cube would read z up to {max_z_read} > zmax {a.zmax}: refused")
     si, sn = (int(v) for v in a.shard.split("/"))
-    mine = [c for k, c in enumerate(cubes) if k % sn == si]
+    mine_idx = [k for k in range(len(cubes)) if k % sn == si]
     if a.max_cubes:
-        mine = mine[:a.max_cubes]   # checks only (rule 6, tool check 2): never used for scores
+        mine_idx = mine_idx[:a.max_cubes]   # checks only (rule 6, tool check 2): never used for scores
+    mine = [cubes[k] for k in mine_idx]
     infer = functools.partial(
         bd3.infer_multiaxis_poisson_crop_bridge_3d, voxel_um=a.voxel_um, umbilicus=umb, reader_models=[reader],
         foliation_step_vox=4.0, foliation_axes="auto", depth_offsets=(0.0,), leaf_batch_size=16,
@@ -180,7 +181,7 @@ def run(a):
             "reader_sha256": wsha, "volume": a.volume, "voxel_um": a.voxel_um, "umbilicus": str(a.umbilicus),
             "umbilicus_sha256": sha256(a.umbilicus), "crop": a.crop, "stride": a.stride, "tta": bool(a.tta),
             "fp16": bool(a.fp16), "device": a.device, "shard": a.shard, "cubes_total": len(cubes),
-            "cubes_shard": len(mine), "max_l0_z_read": int(max_z_read), "zmax": a.zmax, "cube_sec_mean": float(np.mean(secs)) if secs else None,
+            "cubes_shard": len(mine), "cube_idx": mine_idx, "max_l0_z_read": int(max_z_read), "zmax": a.zmax, "cube_sec_mean": float(np.mean(secs)) if secs else None,
             "elapsed_s": time.time() - t0, "torch": torch.__version__, "host": platform.node(),
             "ericnyt": str(a.ericnyt)}
     tag = a.shard.replace("/", "of")
@@ -196,12 +197,15 @@ def merge(a):
     out = Path(a.merge)
     parts = sorted(out.glob(f"{a.name}__{a.arm}__shard*.npz"))
     infos = [json.loads(p.with_suffix(".json").read_text()) for p in parts]
-    sn = {int(i["shard"].split("/")[1]) for i in infos}
-    assert len(sn) == 1 and len(parts) == sn.pop(), f"missing shards: {[p.name for p in parts]}"
     assert len({i["points_sha256"] for i in infos}) == 1 and infos[0]["points_sha256"] == sha256(a.points)
     assert len({i["reader_sha256"] for i in infos}) == 1, "shards used different weights"
-    n_sh = len(parts)
-    assert sorted(int(i["shard"].split("/")[0]) for i in infos) == list(range(n_sh)), "shard indices"
+    # coverage: every active cube exactly once over all parts (shards of different sizes allowed, e.g. 2/3 = 2/6 + 5/6)
+    tot = infos[0]["cubes_total"]
+    cov = []
+    for i in infos:
+        si, sn = (int(v) for v in i["shard"].split("/"))
+        cov += i.get("cube_idx", [k for k in range(tot) if k % sn == si])
+    assert sorted(cov) == list(range(tot)), f"cubes not covered exactly once: {len(cov)} for {tot}"
     assert all(i["profile"] == a.profile for i in infos), "profile differs between run and merge"
     for k in ("tta", "fp16", "device", "umbilicus_sha256", "volume", "crop", "stride", "cubes_total", "zmax",
               "voxel_um"):
