@@ -428,3 +428,7 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
 - 17/12 : lecture de dev (règle 6) sur noyaux Kaggle CPU (`kaggle/eval_idee2_dev.py`, `kaggle/make_dev_kernels.py`) :
   0841 en 2 fragments, 1447 en 3, un noyau par (ensemble, bras, fragment). Bras figé et argus-v3 lancés avant la fin
   de l'entraînement (ils n'en dépendent pas) ; aucune sortie n'est ouverte avant que les 4 bras soient finis.
+- 17/12 : commande du passage final (`handoff/run/run_final_idee2_0306b.sh`, bras 1 à 5 dans l'ordre de la règle 7,
+  comparaisons fixées) commitée **en retard** : la règle 7 la voulait avant le feu vert ; elle l'est avant tout
+  résultat de (c) et avant toute sortie sur 0306B. Le maillage de Prodigle est désigné par son sha256 (`e6f14ec2…`,
+  comme en 1b) ; sa source sera notée au moment du passage.
