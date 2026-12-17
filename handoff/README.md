@@ -3,7 +3,7 @@
 Lire dans cet ordre : `RULES.md`, `STATE.md`, `idee1_liste.md` (travail en cours), `PLAN.md`.
 
 Invite pour lancer la session suivante : la version complète a été donnée à Jonathan dans la conversation du
-17/12 (elle décrit l'idée 2, gardée hors du dépôt public jusqu'à son pré-enregistrement). Version courte :
+17/12 (le détail de l'idée 2 reste hors du dépôt public jusqu'à son pré-enregistrement). Version courte :
 
 ```
 Projet Vesuvius Challenge, suite (idée 2). Dans le dépôt Jonathan8520/vesuvius-3d-ink-labels, travaille sur la
