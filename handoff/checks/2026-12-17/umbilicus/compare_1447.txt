@@ -1,0 +1,2 @@
+centre gap (yx): 108.6 to 188.9 voxels; axis angle 1.4 to 4.9 deg
+nodes 143555: distance to our centre p1 458, median 1094, p99 1684; radial direction change median 4.5, p99 15.7, max 35.1 deg

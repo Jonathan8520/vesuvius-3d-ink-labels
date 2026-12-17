@@ -16,7 +16,10 @@ no surface map, no CT table. On CUDA, FP16=1 swaps the bridge's bf16 autocast fo
          --umbilicus U.json --ericnyt CLONE --sha256 HEX [--zmax Z] [--shard i/n] [--profile 10] [--device cpu]
   python eval_bridge_points.py --merge OUT_DIR --name SET --arm ARM PTS.npz      (sum the shards, write SET__ARM.npz)
 
-R is argus-v3, reader-v3, reader-v4 (downloaded by ericnyt's loader) or a local .pth in the same layout.
+R is argus-v3 or reader-v3 (fetched to the loader's cache path) or a local .pth in the same layout.
+--zmax is required (16198 for PHerc1447, the volume height otherwise): the run is refused before any read if the
+last chunk read in z would reach it. --dump-cubes K writes the probability map of the K first cubes of the shard
+(prob_dhw, for the identity check of rule 6), without changing any computation.
 --sha256 is required and checked on the weights file before it is loaded.
 """
 from __future__ import annotations
@@ -105,6 +108,8 @@ def run(a):
     from recto_stos.crop_recto_bridge import WHITELISTED_READER_MODELS
     if not a.sha256:
         raise SystemExit("--sha256 is required (rule 1: weights checked before any loading)")
+    if a.zmax is None:
+        raise SystemExit("--zmax is required (16198 for PHerc1447, the volume height otherwise)")
     if a.reader in WHITELISTED_READER_MODELS:
         spec = WHITELISTED_READER_MODELS[a.reader]
         wpath = cache / "reader_weights" / f"{spec['model_id']}.pth"
@@ -130,7 +135,7 @@ def run(a):
     max_z_read = max(-(-min(shape[0], z0 + a.crop) // cz) * cz for z0, _, _, _ in cubes)   # end of last chunk read
     print(f"[{a.name}] {len(cubes)} active cubes, max level-0 z read {max_z_read}", flush=True)
     if a.zmax is not None and max_z_read > a.zmax:
-        raise SystemExit(f"a cube would read z up to {max_z_read} >= zmax {a.zmax}: refused")
+        raise SystemExit(f"a cube would read z up to {max_z_read} > zmax {a.zmax}: refused")
     si, sn = (int(v) for v in a.shard.split("/"))
     mine = [c for k, c in enumerate(cubes) if k % sn == si]
     infer = functools.partial(
@@ -155,6 +160,10 @@ def run(a):
         w = np.clip(w, 1e-3, 1.0)
         with torch.no_grad():
             res = infer(cube, crop_origin_zyx=(z0, y0, x0))
+        if ci <= a.dump_cubes:
+            Path(a.out_dir).mkdir(parents=True, exist_ok=True)
+            np.savez_compressed(Path(a.out_dir) / f"{a.name}__{a.arm}__cube_{z0}_{y0}_{x0}.npz",
+                                prob_dhw=res.prob_dhw, origin=np.array([z0, y0, x0]))
         v = ndimage.map_coordinates(res.prob_dhw, np.vstack([lz, ly, lx]), order=1, mode="nearest")
         num[idx] += w * v.astype(np.float64)
         den[idx] += w
@@ -189,6 +198,12 @@ def merge(a):
     assert len(sn) == 1 and len(parts) == sn.pop(), f"missing shards: {[p.name for p in parts]}"
     assert len({i["points_sha256"] for i in infos}) == 1 and infos[0]["points_sha256"] == sha256(a.points)
     assert len({i["reader_sha256"] for i in infos}) == 1, "shards used different weights"
+    n_sh = len(parts)
+    assert sorted(int(i["shard"].split("/")[0]) for i in infos) == list(range(n_sh)), "shard indices"
+    assert all(i["profile"] == a.profile for i in infos), "profile differs between run and merge"
+    for k in ("tta", "fp16", "device", "umbilicus_sha256", "volume", "crop", "stride", "cubes_total", "zmax",
+              "voxel_um"):
+        assert len({str(i[k]) for i in infos}) == 1, k
     num = sum(np.load(p)["num"] for p in parts)
     den = sum(np.load(p)["den"] for p in parts)
     v = np.where(den > 0, num / np.maximum(den, 1e-12), np.nan)
@@ -227,6 +242,7 @@ if __name__ == "__main__":
     ap.add_argument("--fp16", type=int, default=int(os.environ.get("FP16", "0")))
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--threads", type=int, default=0)
+    ap.add_argument("--dump-cubes", type=int, default=0)
     ap.add_argument("--cache-dir", default="bridge_cache")
     a = ap.parse_args()
     merge(a) if a.merge else run(a)
