@@ -2,14 +2,14 @@
 
 Lire dans cet ordre : `RULES.md`, `STATE.md`, `idee1_liste.md` (travail en cours), `PLAN.md`.
 
-Invite pour lancer la session suivante (à coller par Jonathan) :
+Invite pour lancer la session suivante : la version complète a été donnée à Jonathan dans la conversation du
+17/12 (elle décrit l'idée 2, gardée hors du dépôt public jusqu'à son pré-enregistrement). Version courte :
 
 ```
-Projet Vesuvius Challenge, suite. Dans le dépôt Jonathan8520/vesuvius-3d-ink-labels, fais
-git fetch origin claude/amazing-goodall-qvlbby, puis lis handoff/RULES.md, handoff/STATE.md et handoff/PLAN.md
-sur cette branche (git show origin/claude/amazing-goodall-qvlbby:handoff/RULES.md, etc.), puis
-handoff/idee1_liste.md. Suis STATE.md : idée 1, variante 1b (règle commitée avant tout entraînement, test
-PHerc0306B w074 ; 0841 et 1447 sont des résultats secondaires déjà regardés), à finir avant le 28/12, et option 3
-de PLAN.md (dossier pour le 3D Ink Detection Prize, avant le 10/01). Respecte RULES.md à la lettre. Fais tout toi-même,
-vérifie ce que tu rends, publie tous les chiffres. Réponds-moi en français, court, sans tirets longs.
+Projet Vesuvius Challenge, suite (idée 2). Dans le dépôt Jonathan8520/vesuvius-3d-ink-labels, travaille sur la
+branche claude/amazing-goodall-qvlbby (git fetch origin claude/amazing-goodall-qvlbby). Lis handoff/RULES.md (à la
+lettre), handoff/STATE.md, handoff/PLAN.md, handoff/idee1_liste.md (modèle de liste) et docs/result_1b.md, puis sur
+la VM amd-vm : ~/CLAUDE.md et ~/vesuvius-notes/2026-12-17_idee2.md. Prépare l'idée 2 décidée le 17/12 (STATE.md),
+remplis sa liste de contrôle dans handoff/idee2_liste.md et montre-la-moi avant tout GPU. Réponds-moi en français,
+court, sans tirets longs.
 ```

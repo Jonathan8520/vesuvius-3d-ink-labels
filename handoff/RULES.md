@@ -13,6 +13,13 @@ Citées telles quelles :
   « Ok continue défoule toi vérifie tout au moins 2 fois » : sous-agents et workflows permis pour vérifier, chaque
   point au moins deux fois. Les autres règles ne changent pas. Confirmé le 16/12 (fin d'après-midi), après la
   question de Jonathan sur les relectures : « Heu non si tu veux sous agents tu peux pardon vas-y ».
+- Décision du 17/12 pour l'idée 2 (citée) : « Prépare l'idée 1 en principal, avec l'idée 3 en plus. Pour l'idée 2,
+  garde seulement ce qui sert à évaluer l'idée 1 : les ponts publics notés sur 0306B comme points de comparaison,
+  pas un banc autonome […]. Exclus le pont de Grudgeboy du résultat principal. Important : le pont qui fabrique les
+  images d'entraînement ne doit utiliser aucun modèle ayant vu 0306B ; ajoute-le au tableau « vu par ». Montre-moi
+  la liste de contrôle remplie avant tout GPU. » Et : « plus de modèle 3D natif appris sur un seul rouleau ».
+- Hygiène du test 0306B : n'ouvrir aucune carte ni prédiction de modèle sur 0306B, y compris celles publiées par
+  d'autres (liste dans `STATE.md`). Ne rien ouvrir du tiers réservé des volumes GP 2027.
 
 Et aussi :
 

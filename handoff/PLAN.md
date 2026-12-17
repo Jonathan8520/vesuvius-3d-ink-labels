@@ -42,6 +42,10 @@ meilleurs même si personne n'atteint le seuil (10 lettres lisibles dans 5 roule
 4. Livrables : `docs/3d_ink_prize.md` (méthode, lignée, zones d'entraînement, commande), script, brouillon des
    réponses au formulaire pour Jonathan.
 
+**Mise à jour du 17/12 :** 1b fini (arrêt (c), résultat négatif publié dans `docs/result_1b.md`). Suite décidée
+par Jonathan : idée 2 = lecteur adapté aux ponts + épaisseur de tranche (voir `STATE.md` et `RULES.md`), test unique
+PHerc0306B w074, publication avant le 28/12 ; dossier 3D (option 3) avant le 10/01.
+
 **Mise à jour du 16/12 après-midi :** l'option 1 est devenue l'idée 1, variante 1b (`handoff/idee1_liste.md`,
 qui remplace `docs/preregistration_v2.md` pour l'instant ; une copie publique dans `docs/` est à prévoir avant le
 texte). 0841 et 1447 ne sont plus des rouleaux inconnus (corpus mix28 des Chen, puis arrêt (c) de 1b) : ce sont

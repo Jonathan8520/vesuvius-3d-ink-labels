@@ -34,6 +34,25 @@
   85,4 et 81,5 (+27 sur v8b ; +17 et +12 entre les traits), vérifié deux fois, sans bug ; étiquettes de style
   « lecteur 2D » (détail et sources dans le journal de `idee1_liste.md`). Sorties : `results/train_1b/`. À faire :
   texte public du résultat négatif (avant le 28/12), prochaine idée.
+- **17/12, décision de Jonathan pour la suite (idée 2)** : en principal, un **lecteur adapté aux ponts** (affiner
+  reader-v3, modèle 2D, sur les images qu'un pont sans maillage fabrique dans le cube, sur plusieurs rouleaux
+  permis, avec un bras témoin), plus l'**épaisseur de tranche à déclarer au jury** en annexe ; les ponts publics
+  notés sur 0306B servent seulement de points de comparaison ; Grudgeboy hors du résultat principal ; le pont qui
+  fabrique les images d'entraînement ne doit utiliser aucun modèle ayant vu 0306B (au tableau « vu par ») ; liste
+  de contrôle montrée à Jonathan avant tout GPU. Détail, sources et pièges : note privée sur amd-vm,
+  `~/vesuvius-notes/2026-12-17_idee2.md` (lire `~/CLAUDE.md` de la VM d'abord), et l'invite de `README.md`.
+- Hygiène 0306B (ne jamais ouvrir) : images du classement de jamiejmann (Discord, 15/12), résultats w074 de
+  `praysimanjuntak/onesheet` (mêmes étiquettes que notre test), cartes 0306B du data browser et de S3, carte vitrine
+  de reader-v4, sorties 0306B publiées par d'autres dépôts (liste dans la note privée).
+- Kaggle : environ 22 h de GPU utilisées cette semaine (≈ 15 h les 15-16/12 + 6,8 h pour 1b), donc environ 8 h
+  jusqu'à la remise à zéro hebdomadaire (date à vérifier sur Kaggle). Noyau privé `encre3d-train-1b` ; jeu privé
+  `encre3d-0306b-points` (points du test, sha256 `40793e5d…`).
+- Perdu avec le conteneur (scratch) : poids reader-v3, rendus des fenêtres secondaires, cartes reader-v3 0841/1447,
+  sorties point par point de reader-v3. Tout se refait : `handoff/run/run_secondary_r3.sh` (poids
+  `domenicor046/reader-v3`), sorties du noyau par `kaggle kernels output jonathan8520/encre3d-train-1b`.
+- En attente de Jonathan : poster ou non le résultat 1b (brouillon dans `submission_drafts.md`, texte
+  `docs/result_1b.md` sur la branche, pas sur `main`) ; corriger « +1.5 » en « +1.4 » dans son post à la prochaine
+  modification.
 - 16/12 nuit : texte du résultat négatif écrit (`docs/result_1b.md`, brouillon #robots dans `submission_drafts.md`),
   relu deux fois par IA ; Jonathan décide s'il le poste. Trois idées pour la suite proposées à Jonathan (détail gardé
   hors du dépôt public jusqu'à son choix : scratch `research/idee2_propositions.md`). Rien lancé.
