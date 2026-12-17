@@ -426,8 +426,9 @@ def recording_bridge(ericnyt, keep_padded=False):
     return run
 
 
-def canvas_in_cube(s, mesh, origin, labels_dir):
-    """canvas pixels of segment s whose label-layer position lies in the cube: local zyx, n_hat, class, r, c."""
+def canvas_in_cube(s, mesh, origin, labels_dir, block=256):
+    """canvas pixels of segment s whose label-layer position lies in the cube: local zyx, n_hat, class, r, c
+    (the canvas box is processed by blocks of rows to bound memory; the result does not depend on the block size)."""
     lo = np.asarray(origin, np.float32)
     box = mesh.canvas_box_in(lo, lo + CROP)
     if box is None:
@@ -435,15 +436,20 @@ def canvas_in_cube(s, mesh, origin, labels_dir):
     r0, r1, c0, c1 = box
     ink, sup = label_layers(s, labels_dir)
     lz, n = s["label_z"], s["canvas_zyx"][0]
-    S = np.asarray(sup[lz, r0:r1, c0:c1]) > 0
-    I = np.asarray(ink[lz, r0:r1, c0:c1]) > 0
-    R, C = np.meshgrid(np.arange(r0, r1), np.arange(c0, c1), indexing="ij")
-    p, nc, v = mesh.pixels(R.ravel().astype(float), C.ravel().astype(float))
-    nh = -s["sign"] * nc
-    q = p + ((n - 1) / 2.0 - lz) * nh - lo
-    m = v & np.all((q >= 0) & (q <= CROP - 1), 1)
-    cls = np.where(S.ravel() & I.ravel(), 1, np.where(S.ravel(), 0, 2)).astype(np.uint8)
-    return {"q": q[m], "nh": nh[m], "cls": cls[m], "r": R.ravel()[m], "c": C.ravel()[m]}
+    parts = {k: [] for k in ("q", "nh", "cls", "r", "c")}
+    for b0 in range(r0, r1, block):
+        b1 = min(r1, b0 + block)
+        S = np.asarray(sup[lz, b0:b1, c0:c1]) > 0
+        I = np.asarray(ink[lz, b0:b1, c0:c1]) > 0
+        R, C = np.meshgrid(np.arange(b0, b1), np.arange(c0, c1), indexing="ij")
+        p, nc, v = mesh.pixels(R.ravel().astype(float), C.ravel().astype(float))
+        nh = -s["sign"] * nc
+        q = p + ((n - 1) / 2.0 - lz) * nh - lo
+        m = v & np.all((q >= 0) & (q <= CROP - 1), 1)
+        cls = np.where(S.ravel() & I.ravel(), 1, np.where(S.ravel(), 0, 2)).astype(np.uint8)
+        for k, val in (("q", q[m]), ("nh", nh[m]), ("cls", cls[m]), ("r", R.ravel()[m]), ("c", C.ravel()[m])):
+            parts[k].append(val)
+    return {k: np.concatenate(v) for k, v in parts.items()}
 
 
 def cmd_export(a):

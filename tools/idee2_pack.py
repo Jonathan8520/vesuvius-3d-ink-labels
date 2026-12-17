@@ -39,62 +39,7 @@ def sha256(p):
     return h.hexdigest()
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("out")
-    ap.add_argument("pack")
-    ap.add_argument("--labels", required=True)
-    ap.add_argument("--cache", default="idee2_cache")
-    ap.add_argument("--steps", type=int, default=3000)
-    a = ap.parse_args()
-    out, pack = Path(a.out), Path(a.pack)
-    pack.mkdir(parents=True, exist_ok=True)
-    segs = json.load(open(out / "segments.json"))
-    seg_by_name = {s["segment"]: i for i, s in enumerate(segs)}
-
-    # 1. bridge tiles and witness labels, in roll order then walk order
-    tiles, slabs, labs, wlabs = [], [], [], []
-    for roll in ORDER:
-        f = out / "export" / roll / "walk.jsonl"
-        if not f.exists():
-            continue
-        recs = [json.loads(l) for l in open(f)]
-        for r in sorted([r for r in recs if r.get("kept") and r.get("file")], key=lambda r: r["i"]):
-            z = np.load(out / "export" / roll / r["file"])
-            for t, m in enumerate(r["tiles"]):
-                tiles.append({"roll": roll, "walk_i": r["i"], "cube": r["cube"], "segment_of_cube": r["segment"],
-                              "file": r["file"], "t": t, **m})
-            slabs.append(z["slab"]); labs.append(z["lab"]); wlabs.append(z["wlab"])
-    # rule 5: tile list sorted by (roll, segment, cube, axis, leaf) before the default_rng(42) shuffle
-    srt = sorted(range(len(tiles)), key=lambda i: (ORDER.index(tiles[i]["roll"]), tiles[i]["segment_of_cube"],
-                                                   *tiles[i]["cube"], tiles[i]["axis"], tiles[i]["k"]))
-    tiles = [tiles[i] for i in srt]
-    allslab = np.concatenate(slabs)[srt]
-    alllab = np.concatenate(labs)[srt]
-    allwlab = np.concatenate(wlabs)[srt]
-    slabs, labs, wlabs = [allslab], [alllab], [allwlab]
-    N = len(tiles)
-    assert N > 0
-    bs = np.lib.format.open_memmap(pack / "bridge_slab.npy", "w+", np.float16, (N, 17, T, T))
-    k = 0
-    for s in slabs:
-        bs[k:k + len(s)] = s
-        k += len(s)
-    bs.flush(); del bs
-    np.save(pack / "bridge_lab.npy", np.concatenate(labs))
-    np.save(pack / "witness_lab.npy", np.concatenate(wlabs))
-
-    # 2. witness images
-    wi = np.lib.format.open_memmap(pack / "witness_img.npy", "w+", np.uint8, (N, 17, T, T))
-    for i, m in enumerate(tiles):
-        s = segs[seg_by_name[m["w_segment"]]]
-        lz = s["label_z"]
-        sv = SurfVol(s["surface_volume"], Path(a.cache) / "surfvol")
-        r0, c0 = m["w_rc"]
-        wi[i] = sv.read(list(range(lz - 8, lz + 9)), r0, r0 + T, c0, c0 + T)
-    wi.flush(); del wi
-
-    # 3. replay pool
+def build_replay(segs, pack, a):
     rng = np.random.default_rng(0)
     pool = []
     for si, s in enumerate(segs):
@@ -127,6 +72,72 @@ def main():
     ri.flush(); del ri
     np.save(pack / "replay_lab.npy", rl)
 
+    (pack / "replay.json").write_text(json.dumps(pool))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("out")
+    ap.add_argument("pack")
+    ap.add_argument("--labels", required=True)
+    ap.add_argument("--cache", default="idee2_cache")
+    ap.add_argument("--steps", type=int, default=3000)
+    ap.add_argument("--replay-only", action="store_true")
+    a = ap.parse_args()
+    out, pack = Path(a.out), Path(a.pack)
+    pack.mkdir(parents=True, exist_ok=True)
+    segs = json.load(open(out / "segments.json"))
+    if a.replay_only:
+        build_replay(segs, pack, a)
+        return
+    seg_by_name = {s["segment"]: i for i, s in enumerate(segs)}
+
+    # 1. bridge tiles and witness labels (streamed cube by cube; rule 5 order: (roll, segment, cube, axis, leaf))
+    tiles = []
+    for roll in ORDER:
+        f = out / "export" / roll / "walk.jsonl"
+        if not f.exists():
+            continue
+        recs = [json.loads(l) for l in open(f)]
+        for r in [r for r in recs if r.get("kept") and r.get("file")]:
+            for t, m in enumerate(r["tiles"]):
+                tiles.append({"roll": roll, "walk_i": r["i"], "cube": r["cube"], "segment_of_cube": r["segment"],
+                              "file": r["file"], "t": t, **m})
+    tiles.sort(key=lambda m: (ORDER.index(m["roll"]), m["segment_of_cube"], *m["cube"], m["axis"], m["k"]))
+    N = len(tiles)
+    assert N > 0
+    bs = np.lib.format.open_memmap(pack / "bridge_slab.npy", "w+", np.float16, (N, 17, T, T))
+    bl = np.full((N, T, T), 255, np.uint8)
+    wlb = np.full((N, T, T), 255, np.uint8)
+    cur, z = None, None
+    for i, m in enumerate(tiles):
+        if m["file"] != cur:   # load each cube's arrays once (an NpzFile decompresses on every access)
+            cur = m["file"]
+            with np.load(out / "export" / m["roll"] / cur) as f:
+                z = {k: f[k] for k in ("slab", "lab", "wlab")}
+        bs[i] = z["slab"][m["t"]]
+        bl[i] = z["lab"][m["t"]]
+        wlb[i] = z["wlab"][m["t"]]
+    bs.flush(); del bs
+    np.save(pack / "bridge_lab.npy", bl)
+    np.save(pack / "witness_lab.npy", wlb)
+
+    # 2. witness images
+    wi = np.lib.format.open_memmap(pack / "witness_img.npy", "w+", np.uint8, (N, 17, T, T))
+    for i, m in enumerate(tiles):
+        s = segs[seg_by_name[m["w_segment"]]]
+        lz = s["label_z"]
+        sv = SurfVol(s["surface_volume"], Path(a.cache) / "surfvol")
+        r0, c0 = m["w_rc"]
+        wi[i] = sv.read(list(range(lz - 8, lz + 9)), r0, r0 + T, c0, c0 + T)
+    wi.flush(); del wi
+
+    # 3. replay pool (skipped if already built by --replay-only)
+    if not ((pack / "replay.json").exists() and (pack / "replay_lab.npy").exists()):
+        build_replay(segs, pack, a)
+    pool = json.load(open(pack / "replay.json"))
+    M = len(pool)
+
     # 4. batch plan
     S_ = a.steps
     g42 = np.random.default_rng(42)
@@ -154,7 +165,6 @@ def main():
              gain=g44.uniform(0.9, 1.1, (S_, 8)).astype(np.float32),
              shift=g44.uniform(-0.1, 0.1, (S_, 8)).astype(np.float32))
     (pack / "tiles.json").write_text(json.dumps(tiles))
-    (pack / "replay.json").write_text(json.dumps(pool))
     files = ["bridge_slab.npy", "bridge_lab.npy", "witness_img.npy", "witness_lab.npy", "replay_img.npy",
              "replay_lab.npy", "plan.npz", "tiles.json", "replay.json"]
     man = {"files": {f: sha256(pack / f) for f in files}, "n_bridge": N, "n_replay": M, "steps": S_,

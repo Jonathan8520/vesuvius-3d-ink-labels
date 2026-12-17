@@ -1,0 +1,71 @@
+{
+ "cubes": 129,
+ "rolls": 6,
+ "tiles": 3550,
+ "lab": 21405445,
+ "ink": 3105374,
+ "noink": 18300071,
+ "per_roll": {
+  "0009B": {
+   "kept": 25,
+   "walked": 56,
+   "rejects": {
+    "check (ii)": 28
+   },
+   "tiles": 496,
+   "lab": 2283226,
+   "ink": 512826
+  },
+  "0139": {
+   "kept": 25,
+   "walked": 28,
+   "rejects": {},
+   "tiles": 849,
+   "lab": 6087804,
+   "ink": 837961
+  },
+  "0172": {
+   "kept": 16,
+   "walked": 7393,
+   "rejects": {
+    "check (i)": 1,
+    "check (ii)": 1
+   },
+   "tiles": 145,
+   "lab": 867283,
+   "ink": 255182
+  },
+  "0343P": {
+   "kept": 13,
+   "walked": 148,
+   "rejects": {
+    "check (ii)": 88
+   },
+   "tiles": 454,
+   "lab": 3024396,
+   "ink": 156939
+  },
+  "0500P2": {
+   "kept": 25,
+   "walked": 87,
+   "rejects": {
+    "check (ii)": 48,
+    "check (i)": 7
+   },
+   "tiles": 909,
+   "lab": 4793036,
+   "ink": 555605
+  },
+  "0814": {
+   "kept": 25,
+   "walked": 54,
+   "rejects": {
+    "check (ii)": 1
+   },
+   "tiles": 697,
+   "lab": 4349700,
+   "ink": 786861
+  }
+ },
+ "stop_b_pass": true
+}

@@ -1,0 +1,2732 @@
+[
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20250108000000-w025_2025010863",
+  "segdir": "20250108000000-w025_2025010863",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20250108000000-w025_2025010863/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20250108000000-w025_2025010863/mesh/20250108000000-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "ff1f6aad64f3c29194f78b627aec196b534f4746d8cdae240aba9f8ae4fe36fe",
+   "y.tif": "a6850b1923ac23892bfc1e6da5f3aa55680d58e4f6662380564fbc4b5d64d370",
+   "z.tif": "f4b958977c488b6e163c528f43ad04d78328c6ba4fd0e6a6807336fcc9e61625"
+  },
+  "canvas_zyx": [
+   28,
+   7280,
+   6800
+  ],
+  "label_z": 14,
+  "grid": [
+   364,
+   340
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9719662472104061,
+   "1": 0.04957686813315139
+  },
+  "orient_window": [
+   3584,
+   3200
+  ],
+  "orient_n": 16383
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20250108000001-w026_2025010854",
+  "segdir": "20250108000001-w026_2025010854",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20250108000001-w026_2025010854/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20250108000001-w026_2025010854/mesh/20250108000001-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "35d313f44f4c17b9d0422c4ec1d1a8ed09bce08d9798e3ee710273353eae6ffa",
+   "y.tif": "dd1ab789f1041bfef626315129105f61bd82501a8b06205c9ddd1a31afc3ffef",
+   "z.tif": "36d437e39dac232510ad3e3a53ab159f4e1b9a2958783d877e19cf507409b195"
+  },
+  "canvas_zyx": [
+   28,
+   7440,
+   7320
+  ],
+  "label_z": 14,
+  "grid": [
+   372,
+   366
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9788890931638712,
+   "1": -0.06381027013263779
+  },
+  "orient_window": [
+   3712,
+   3456
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20250108000002-w027_2025010845",
+  "segdir": "20250108000002-w027_2025010845",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20250108000002-w027_2025010845/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20250108000002-w027_2025010845/mesh/20250108000002-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "07b44b19b21e519d07865cf9503d2c94f3d39fa6d82587a01747875179e3c114",
+   "y.tif": "6c25ddec9fd6c8e7b79a8666590d0eeadbf8f9d3588ab7cd57cc1431b4cc8281",
+   "z.tif": "2bf3b83ede387cdf19a4f7941865e78ccc3fafd886b0fe4508b45939c62bca73"
+  },
+  "canvas_zyx": [
+   28,
+   7320,
+   7300
+  ],
+  "label_z": 14,
+  "grid": [
+   366,
+   365
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.8999845682010214,
+   "1": -0.030988913065202628
+  },
+  "orient_window": [
+   3712,
+   3456
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20250108000003-w028_2025010836",
+  "segdir": "20250108000003-w028_2025010836",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20250108000003-w028_2025010836/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20250108000003-w028_2025010836/mesh/20250108000003-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "7e73ca24e799a22aed3f8c5c63a3929a35bac0f01374a78987cf148703299b95",
+   "y.tif": "b845cf31e18db353685646ef092ec3284f4b6dfd7e2f275438e5635217a0f7ea",
+   "z.tif": "aad84f6f11911532a69d9e5b04f3a833bde72177508074407fc1768a9d28ada0"
+  },
+  "canvas_zyx": [
+   28,
+   7260,
+   7360
+  ],
+  "label_z": 14,
+  "grid": [
+   363,
+   368
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9782701023834746,
+   "1": -0.006538856238660767
+  },
+  "orient_window": [
+   3712,
+   3456
+  ],
+  "orient_n": 16376
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20250108000005-w030_2025010818",
+  "segdir": "20250108000005-w030_2025010818",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20250108000005-w030_2025010818/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20250108000005-w030_2025010818/mesh/20250108000005-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "97e72afbeedb1a2c6865905ec11461d4bc92a24c5ef6a118ab25bff0215f51fd",
+   "y.tif": "dc8578076acfa576ff61568494bb17bca84e7e349ca5c82252545a01c6065cce",
+   "z.tif": "bd8416250a9c9bad3e842a2a808c052aa9051bf836db618bd3a1cb54f23991ea"
+  },
+  "canvas_zyx": [
+   28,
+   7140,
+   7460
+  ],
+  "label_z": 14,
+  "grid": [
+   357,
+   373
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9773872531960721,
+   "1": -0.1365648369251582
+  },
+  "orient_window": [
+   3712,
+   3584
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20250223000000-w059_2025022312",
+  "segdir": "20250223000000-w059_2025022312",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20250223000000-w059_2025022312/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20250223000000-w059_2025022312/mesh/20250223000000-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "c9c8e0e2d173b419c1c51b862eb3d82dd750b256e860e2a8fb15bcaa39e121b4",
+   "y.tif": "2a94107c24eb06fb37f8e52d3a81b3e0221ae08c34e661424181df10da1d5f15",
+   "z.tif": "44e766a103267b73795ede77d50b0a79dbb5f3ceffaf32de94210f139f2bbd6e"
+  },
+  "canvas_zyx": [
+   28,
+   7220,
+   10020
+  ],
+  "label_z": 14,
+  "grid": [
+   361,
+   501
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9793104259840965,
+   "1": 0.22274940825009484
+  },
+  "orient_window": [
+   3968,
+   4736
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20251226000000-w055_2025122611",
+  "segdir": "20251226000000-w055_2025122611",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20251226000000-w055_2025122611/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20251226000000-w055_2025122611/mesh/20251226000000-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "a640c8babecf435abc0478694adbf7b89017fe6128d8526a2602aa0adaa77471",
+   "y.tif": "3c29c433585eb40f2546349f1f7d3dae185b2ca850fbf8e07b8f5c3fb6d9f7c5",
+   "z.tif": "7dfd66e3033d4eec792fd71b0c6ee7438018ed9dda79db618ee453742eff7d0b"
+  },
+  "canvas_zyx": [
+   28,
+   7720,
+   10420
+  ],
+  "label_z": 14,
+  "grid": [
+   386,
+   521
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9804728884689429,
+   "1": -0.08396166489610626
+  },
+  "orient_window": [
+   3840,
+   5120
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20260112000000-w043_2026011217",
+  "segdir": "20260112000000-w043_2026011217",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20260112000000-w043_2026011217/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20260112000000-w043_2026011217/mesh/20260112000000-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "7435434f9ac4cc4fb34a628c245ecc4302b7a7f6997f3c2636cd09a23e941dd4",
+   "y.tif": "0371b951a2ca0124b70c76855e52518eda050690a73b4c2557a09322cf6e94a7",
+   "z.tif": "b2536418fea6d9c67f2877d08dfbd17e504594c763f8728d04dfb55ca1efb93f"
+  },
+  "canvas_zyx": [
+   28,
+   6120,
+   8120
+  ],
+  "label_z": 14,
+  "grid": [
+   306,
+   406
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9817155851570714,
+   "1": -0.04801031907057955
+  },
+  "orient_window": [
+   2944,
+   3840
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20260115000001-w056_2026011514",
+  "segdir": "20260115000001-w056_2026011514",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20260115000001-w056_2026011514/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20260115000001-w056_2026011514/mesh/20260115000001-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "a5bad50869e422fe791c4dabc1a7c7fd1371fd8e0f709321b414bc67a794692e",
+   "y.tif": "a222e026870a743ec70770eeb4366efe256858c5e41914ebb90266bcd75a5cff",
+   "z.tif": "71dea1cabcc53bd4798dc163e377065dafa5e06dbbc6551dde33d02bd10fbbf0"
+  },
+  "canvas_zyx": [
+   28,
+   7180,
+   9740
+  ],
+  "label_z": 14,
+  "grid": [
+   359,
+   487
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9772149709888305,
+   "1": 0.03839598102536343
+  },
+  "orient_window": [
+   3712,
+   4736
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20260126000000-w045_2026012619",
+  "segdir": "20260126000000-w045_2026012619",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20260126000000-w045_2026012619/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20260126000000-w045_2026012619/mesh/20260126000000-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "152250af01f4997f3e49ccc2ec21a865e34d44a1b7cbff91f610cce3e400bdc5",
+   "y.tif": "7b05ff73132afdad9a3c03d3de53a5fb8741f8be1c8a398cd7b49901dff27b9f",
+   "z.tif": "c29c270be3daec9ed8d108d7df348daeb32d7ab867072feba028d1309633a58e"
+  },
+  "canvas_zyx": [
+   28,
+   5980,
+   8240
+  ],
+  "label_z": 14,
+  "grid": [
+   299,
+   412
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.934213285983317,
+   "1": 0.010209964137839514
+  },
+  "orient_window": [
+   2944,
+   3840
+  ],
+  "orient_n": 16374
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20260127000000-w057_2026012713",
+  "segdir": "20260127000000-w057_2026012713",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20260127000000-w057_2026012713/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20260127000000-w057_2026012713/mesh/20260127000000-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "9aef172ef4f00c5b1cf42f64ee9c903ceb946f071d0d99c6a1aeda70db07d1a5",
+   "y.tif": "3f6ed9153006b994986c6cdb35f5dd6d5b0ff473022d94dd66a87887f91df298",
+   "z.tif": "262714ec02671fadbe84ffe958e2affd0d61100d0c74df9066ef9e8469fa30ec"
+  },
+  "canvas_zyx": [
+   28,
+   7600,
+   9780
+  ],
+  "label_z": 14,
+  "grid": [
+   380,
+   489
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9858417894766496,
+   "1": 0.18920492487330418
+  },
+  "orient_window": [
+   3840,
+   4864
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20260130000000-w031_2026013019",
+  "segdir": "20260130000000-w031_2026013019",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20260130000000-w031_2026013019/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20260130000000-w031_2026013019/mesh/20260130000000-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "8464ee39888928d3db09f46d42f01dacc1cf1d7d9174b3bd7b28ea4a64eb85ad",
+   "y.tif": "bbb9bc151db05b8bff79fcc2097ee0ee313b496ff50193a6aeaacf4ad633f7c0",
+   "z.tif": "78330aa4632ee1ac39d8fbe43720d023902e98ba049a2c601a519c39bfbf7af6"
+  },
+  "canvas_zyx": [
+   28,
+   7080,
+   7500
+  ],
+  "label_z": 14,
+  "grid": [
+   354,
+   375
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9096165118622972,
+   "1": -0.00045316924522001076
+  },
+  "orient_window": [
+   3584,
+   3584
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20260203000000-w032_2026020303",
+  "segdir": "20260203000000-w032_2026020303",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20260203000000-w032_2026020303/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20260203000000-w032_2026020303/mesh/20260203000000-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "42fc7198e748685143f9be84ec64bfe011854edabe9d8e8371706b8673ebe427",
+   "y.tif": "5470420dad5516c8ade6c9a410a45296d6ac7316dd6f6de13a464c0fa680109f",
+   "z.tif": "02b8c2879786826783a34f6605d1168efae37b5d71844ddae2926f85a6ffd936"
+  },
+  "canvas_zyx": [
+   28,
+   7100,
+   7600
+  ],
+  "label_z": 14,
+  "grid": [
+   355,
+   380
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9795425876765267,
+   "1": -0.022618970874135988
+  },
+  "orient_window": [
+   3712,
+   3584
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20260206000000-w042_2026020613",
+  "segdir": "20260206000000-w042_2026020613",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20260206000000-w042_2026020613/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20260206000000-w042_2026020613/mesh/20260206000000-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "a8f89d90cc0c0d093e2353c1dcd45c97ac789f06b38d6a98c7a2c7af69810934",
+   "y.tif": "879ae57271cc868ec7058e64f0320b85d8ae3ae365d667076829868154c305e5",
+   "z.tif": "42ccfb9c1486b40999aeb9a7f4c5408ba95baea4d6cc885bd18e83a9b5052ff0"
+  },
+  "canvas_zyx": [
+   28,
+   5980,
+   7880
+  ],
+  "label_z": 14,
+  "grid": [
+   299,
+   394
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9800517914333067,
+   "1": -0.009452623204052582
+  },
+  "orient_window": [
+   2944,
+   3712
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20260206000002-w054_2026020617",
+  "segdir": "20260206000002-w054_2026020617",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20260206000002-w054_2026020617/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20260206000002-w054_2026020617/mesh/20260206000002-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "3fa0e97293aefaf3c55241912abdb92e06a9aebdab68af5cb48d8c79f71efada",
+   "y.tif": "bc94bed82789be49b4e99dc556d73d5117ff0f8f4adfcb7c56f3e97c488b2ea0",
+   "z.tif": "78e7d9ef63a9e7ad1567fd3efa551319b8beb20390e5c9f704d6c6b3e68b6d5f"
+  },
+  "canvas_zyx": [
+   28,
+   7660,
+   11140
+  ],
+  "label_z": 14,
+  "grid": [
+   383,
+   557
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9821859050175201,
+   "1": -0.09628822124879971
+  },
+  "orient_window": [
+   3968,
+   5504
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20260210000000-w058_2026021020",
+  "segdir": "20260210000000-w058_2026021020",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20260210000000-w058_2026021020/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20260210000000-w058_2026021020/mesh/20260210000000-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "caa2552e84c04283c3814664809f995d351bd03460383ad3c084c816b7044d4b",
+   "y.tif": "7df4eb7704659225d6173f4b8bd2187121b894c8b039620afe602276f0a4e5ea",
+   "z.tif": "478c0983728cf4ba279e86ae79e0acb46c2576dc628e545d70f325dde66c6afc"
+  },
+  "canvas_zyx": [
+   28,
+   7500,
+   9880
+  ],
+  "label_z": 14,
+  "grid": [
+   375,
+   494
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9863004853857559,
+   "1": 0.043686862493322695
+  },
+  "orient_window": [
+   3968,
+   4736
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20260219000000-w033_2026021913",
+  "segdir": "20260219000000-w033_2026021913",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20260219000000-w033_2026021913/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20260219000000-w033_2026021913/mesh/20260219000000-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "fd8af5422d9d094ed45e8cd7ac6558d9c6dafa4e8608b6a716a4277aafa8c893",
+   "y.tif": "677ebc9ec84f26918fcc1702d35b44c09b7d11e2abcfb29ed6dfe0de4c4cb835",
+   "z.tif": "5c81f5bd4967b6d91cb3e1d455734b5b5b50c26db820223d71886cd713ebf1de"
+  },
+  "canvas_zyx": [
+   28,
+   7100,
+   7680
+  ],
+  "label_z": 14,
+  "grid": [
+   355,
+   384
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9754135962322197,
+   "1": 0.197440886813591
+  },
+  "orient_window": [
+   3584,
+   3584
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20260219000001-w048_2026021912",
+  "segdir": "20260219000001-w048_2026021912",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20260219000001-w048_2026021912/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20260219000001-w048_2026021912/mesh/20260219000001-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "095a1a7a38ac5dc81974da947ff4722ef87886bad171d58d99b3ab66bd9099dc",
+   "y.tif": "2ac79fd5d28642d4ac1bc2a2467d39fa91bda9a24d2c9087a23e0c69a5529809",
+   "z.tif": "a718f03def3d5ba4d9899e91c75755eae5821ffb05361f94f540dde3c669766c"
+  },
+  "canvas_zyx": [
+   28,
+   5720,
+   8520
+  ],
+  "label_z": 14,
+  "grid": [
+   286,
+   426
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.973255334993415,
+   "1": 0.05545846210852899
+  },
+  "orient_window": [
+   2816,
+   4096
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20260227000000-w052_2026022705",
+  "segdir": "20260227000000-w052_2026022705",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20260227000000-w052_2026022705/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20260227000000-w052_2026022705/mesh/20260227000000-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "f14645f55d4f542a8dd50e7001edc6a56b8577a178e278dc012d5d172f2dfd1e",
+   "y.tif": "a06ed50e73071bb4943e2e4b438bf84ade94fc3bb94745e9c947c5163b8efd5a",
+   "z.tif": "393b58f4a223da48a3f09f1039d5ee2275177692fbc92204c19df7da2f34178a"
+  },
+  "canvas_zyx": [
+   28,
+   7700,
+   9760
+  ],
+  "label_z": 14,
+  "grid": [
+   385,
+   488
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9852712127821249,
+   "1": 0.051694431239423806
+  },
+  "orient_window": [
+   3840,
+   4864
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0139",
+  "object": "PHerc0139",
+  "object_dir": "0139",
+  "segment": "20260302000001-w050_2026030220",
+  "segdir": "20260302000001-w050_2026030220",
+  "scan": "20250728140407",
+  "voxel_um": 9.362,
+  "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0139/segments/20260302000001-w050_2026030220/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+  "mesh": "PHerc0139/segments/20260302000001-w050_2026030220/mesh/20260302000001-on-20250728140407-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "bb3f5df9fe8c10dd65384451960828e3fa7aaa7bdcb9f7de901a9669a58264c6",
+   "y.tif": "661c7001ad1e187e670fa92a6a0b3d455c5bb0e987f882917bb7d44a6683669d",
+   "z.tif": "9cde493dc19263d054b8e6f11b38861d3bc99571c9a4dfba129afe11209044b2"
+  },
+  "canvas_zyx": [
+   28,
+   5300,
+   3880
+  ],
+  "label_z": 14,
+  "grid": [
+   265,
+   194
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9804629903817539,
+   "1": -0.09658236455991337
+  },
+  "orient_window": [
+   2688,
+   1792
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0814",
+  "object": "PHerc0814",
+  "object_dir": "0814",
+  "segment": "20250925161630-auto_grown_20250925161630",
+  "segdir": "20250925161630-auto_grown_20250925161630635",
+  "scan": "20250804134230",
+  "voxel_um": 9.362,
+  "volume": "PHerc0814/volumes/20250804134230-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0814/segments/20250925161630-auto_grown_20250925161630635/surface-volumes/9.362um-1.2m-113keV-volume-20250804134230.zarr",
+  "mesh": "PHerc0814/segments/20250925161630-auto_grown_20250925161630635/mesh/20250925161630-on-20250804134230-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "e52291eebcd1785dbec24bd99f0e8c7faf74a6b1a95666523d1fcb2168d7be7a",
+   "y.tif": "0836889c47d622bba2f1eed32cf0cbc684229bf0f802b2596a1d6f5c338d90e2",
+   "z.tif": "117221e9595edbbc3c5fee59f6204202e679d8197fc2189176be78b0567b8131"
+  },
+  "canvas_zyx": [
+   28,
+   5160,
+   19000
+  ],
+  "label_z": 14,
+  "grid": [
+   258,
+   950
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9754829618482316,
+   "1": 0.10873980349996008
+  },
+  "orient_window": [
+   2304,
+   8320
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0814",
+  "object": "PHerc0814",
+  "object_dir": "0814",
+  "segment": "20250925182632-auto_grown_20250925182632",
+  "segdir": "20250925182632-auto_grown_20250925182632715",
+  "scan": "20250804134230",
+  "voxel_um": 9.362,
+  "volume": "PHerc0814/volumes/20250804134230-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0814/segments/20250925182632-auto_grown_20250925182632715/surface-volumes/9.362um-1.2m-113keV-volume-20250804134230.zarr",
+  "mesh": "PHerc0814/segments/20250925182632-auto_grown_20250925182632715/mesh/20250925182632-on-20250804134230-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "36dd50f42e9c2b9ac3c8379ed1394d48d29b805a26b04c26d2ab79e723819031",
+   "y.tif": "aa0123ec5ac86aa9b81b99856ea9513c3180f562f053e59724876a6e56e4f692",
+   "z.tif": "c7f291b0487066833a93e9464f6a1ca76318d6bebcf859f616a77f6188fe6105"
+  },
+  "canvas_zyx": [
+   28,
+   4780,
+   21680
+  ],
+  "label_z": 14,
+  "grid": [
+   239,
+   1084
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9554505108281406,
+   "1": 0.00952039241051352
+  },
+  "orient_window": [
+   2048,
+   11904
+  ],
+  "orient_n": 16381
+ },
+ {
+  "roll": "0814",
+  "object": "PHerc0814",
+  "object_dir": "0814",
+  "segment": "20250925204843-auto_grown_20250925204843",
+  "segdir": "20250925204843-auto_grown_20250925204843950",
+  "scan": "20250804134230",
+  "voxel_um": 9.362,
+  "volume": "PHerc0814/volumes/20250804134230-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0814/segments/20250925204843-auto_grown_20250925204843950/surface-volumes/9.362um-1.2m-113keV-volume-20250804134230.zarr",
+  "mesh": "PHerc0814/segments/20250925204843-auto_grown_20250925204843950/mesh/20250925204843-on-20250804134230-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "c9a23b69ff0c95222ab6d24c477e0fc9eaf59b483fa38d72f4be54b1f6843719",
+   "y.tif": "73c881e6c22b6dc5eff20d151bd7ddfa4b590677f8524b23ab025b15678dbdef",
+   "z.tif": "6ade2195c60688b33c7ff2f7e0364377197e014262fa42aa1973d30711ea6bb9"
+  },
+  "canvas_zyx": [
+   28,
+   4640,
+   31860
+  ],
+  "label_z": 14,
+  "grid": [
+   232,
+   1593
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.8165735290356386,
+   "1": 0.16257191304317561
+  },
+  "orient_window": [
+   2816,
+   15616
+  ],
+  "orient_n": 10051
+ },
+ {
+  "roll": "0814",
+  "object": "PHerc0814",
+  "object_dir": "0814",
+  "segment": "20250925212701-auto_grown_20250925212701",
+  "segdir": "20250925212701-auto_grown_20250925212701145",
+  "scan": "20250804134230",
+  "voxel_um": 9.362,
+  "volume": "PHerc0814/volumes/20250804134230-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0814/segments/20250925212701-auto_grown_20250925212701145/surface-volumes/9.362um-1.2m-113keV-volume-20250804134230.zarr",
+  "mesh": "PHerc0814/segments/20250925212701-auto_grown_20250925212701145/mesh/20250925212701-on-20250804134230-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "d80ab2ed2d6d470571fa79e5a68e6e9583f64400608cfd284fb2699cbd021284",
+   "y.tif": "a2d00deaff661fcdc29e803e8f2f7fbfcaf429b57ff2e5ab3f43772403324345",
+   "z.tif": "2ad6d38a81fde6faf431c73ca2db2e43fdbbe425b74bf26c5806a7ace49acf2c"
+  },
+  "canvas_zyx": [
+   28,
+   4080,
+   6900
+  ],
+  "label_z": 14,
+  "grid": [
+   204,
+   345
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9397296316107082,
+   "1": -0.0476400911883221
+  },
+  "orient_window": [
+   1536,
+   3200
+  ],
+  "orient_n": 16383
+ },
+ {
+  "roll": "0814",
+  "object": "PHerc0814",
+  "object_dir": "0814",
+  "segment": "20250925222237-auto_grown_20250925222237",
+  "segdir": "20250925222237-auto_grown_20250925222237459",
+  "scan": "20250804134230",
+  "voxel_um": 9.362,
+  "volume": "PHerc0814/volumes/20250804134230-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0814/segments/20250925222237-auto_grown_20250925222237459/surface-volumes/9.362um-1.2m-113keV-volume-20250804134230.zarr",
+  "mesh": "PHerc0814/segments/20250925222237-auto_grown_20250925222237459/mesh/20250925222237-on-20250804134230-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "72f0e90d4cea386c126a4c8b7a544db58740faee9b55838aa3cadd2a13ab85e0",
+   "y.tif": "b7e9827c1fe1342d91ca9a341eaa805a3c0725b9805b7e776e58772b08e31ea6",
+   "z.tif": "45d5c0ba6a072e99a2705d8da4d433f0c28c7cbdb5e85f85c6a4fdc3ee7e344e"
+  },
+  "canvas_zyx": [
+   28,
+   3920,
+   11900
+  ],
+  "label_z": 14,
+  "grid": [
+   196,
+   595
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.880696659244844,
+   "1": -0.030808112540156994
+  },
+  "orient_window": [
+   1280,
+   5120
+  ],
+  "orient_n": 3248
+ },
+ {
+  "roll": "0814",
+  "object": "PHerc0814",
+  "object_dir": "0814",
+  "segment": "20250926051122-auto_grown_20250926051122",
+  "segdir": "20250926051122-auto_grown_20250926051122829",
+  "scan": "20250804134230",
+  "voxel_um": 9.362,
+  "volume": "PHerc0814/volumes/20250804134230-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0814/segments/20250926051122-auto_grown_20250926051122829/surface-volumes/9.362um-1.2m-113keV-volume-20250804134230.zarr",
+  "mesh": "PHerc0814/segments/20250926051122-auto_grown_20250926051122829/mesh/20250926051122-on-20250804134230-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "344005063f1f64c057742e9cfad5d0d5ba10117f3ddd3de076cd4189ab852a4e",
+   "y.tif": "43664ddd4d080af3ce273ab5ad6b47fe3fa362a56139962f0e20ef564fb6352a",
+   "z.tif": "cfd59ddef1f6254390061319f65b098c39c3a83f9342eab0e6435685c3033bd9"
+  },
+  "canvas_zyx": [
+   28,
+   5400,
+   51780
+  ],
+  "label_z": 14,
+  "grid": [
+   270,
+   2589
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9861500822579495,
+   "1": 0.12612205234986842
+  },
+  "orient_window": [
+   2432,
+   28544
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0814",
+  "object": "PHerc0814",
+  "object_dir": "0814",
+  "segment": "20250926165636-auto_trace_20250926165636",
+  "segdir": "20250926165636-auto_trace_20250926165636789",
+  "scan": "20250804134230",
+  "voxel_um": 9.362,
+  "volume": "PHerc0814/volumes/20250804134230-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0814/segments/20250926165636-auto_trace_20250926165636789/surface-volumes/9.362um-1.2m-113keV-volume-20250804134230.zarr",
+  "mesh": "PHerc0814/segments/20250926165636-auto_trace_20250926165636789/mesh/20250926165636-on-20250804134230-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "2a2f4fcf441383839eddcb9b606199d20d982472b89270442604df953d07338e",
+   "y.tif": "4b052fbeda51508c3c8a7df16dcae8a8c56bb95b9e971915a2c4edd4dc2a14f8",
+   "z.tif": "c0a2960c7dd77c99833e02da889d08a478ef759f2e7bc6bb2a49cb4d30dd6f2f"
+  },
+  "canvas_zyx": [
+   28,
+   4820,
+   27220
+  ],
+  "label_z": 14,
+  "grid": [
+   241,
+   1361
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9657561406432429,
+   "1": 0.015844909888754984
+  },
+  "orient_window": [
+   2688,
+   14592
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0814",
+  "object": "PHerc0814",
+  "object_dir": "0814",
+  "segment": "20250926203608-auto_grown_20250926203608",
+  "segdir": "20250926203608-auto_grown_20250926203608932",
+  "scan": "20250804134230",
+  "voxel_um": 9.362,
+  "volume": "PHerc0814/volumes/20250804134230-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0814/segments/20250926203608-auto_grown_20250926203608932/surface-volumes/9.362um-1.2m-113keV-volume-20250804134230.zarr",
+  "mesh": "PHerc0814/segments/20250926203608-auto_grown_20250926203608932/mesh/20250926203608-on-20250804134230-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "88669e014e0fb8ba38b70adc77c5e6d097ac47dc1f3d3f904bbb877d8ac60413",
+   "y.tif": "30206149b7f652b2bd337bce30edf116e6d2ffeda27998ef4eb9a68a66317d45",
+   "z.tif": "1bb941776322378c3ce72ccc5268cb22a47afe13142dcb8332d5e3de2b77fe77"
+  },
+  "canvas_zyx": [
+   28,
+   4620,
+   24460
+  ],
+  "label_z": 14,
+  "grid": [
+   231,
+   1223
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9694770936344745,
+   "1": -0.11004962194319096
+  },
+  "orient_window": [
+   2432,
+   10752
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0500P2",
+  "object": "PHerc0500P2",
+  "object_dir": "0500P2",
+  "segment": "20250609204953-z_dbg_gen_00612",
+  "segdir": "20250609204953-z_dbg_gen_00612",
+  "scan": "20250820143440",
+  "voxel_um": 9.362,
+  "volume": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0500P2/segments/20250609204953-z_dbg_gen_00612/surface-volumes/9.362um-1.2m-113keV-volume-20250820143440.zarr",
+  "mesh": "PHerc0500P2/segments/20250609204953-z_dbg_gen_00612/mesh/20250609204953-on-20250820143440-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "f3574d93cf93a0c0ae1164b045718d676ee927195e86653621e98cd94983d5fd",
+   "y.tif": "4707c9829aa43c5926640aa760b522168cc7fae5027c80c3415a5a03bdf0e62b",
+   "z.tif": "3f8d2b6b4f178c5a19cb2445f5e65066d8530e954a10fd25b9ce021f35d093ab"
+  },
+  "canvas_zyx": [
+   28,
+   4520,
+   3120
+  ],
+  "label_z": 14,
+  "grid": [
+   226,
+   156
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9315944752072916,
+   "1": -0.04392003625693024
+  },
+  "orient_window": [
+   2944,
+   1664
+  ],
+  "orient_n": 13399
+ },
+ {
+  "roll": "0500P2",
+  "object": "PHerc0500P2",
+  "object_dir": "0500P2",
+  "segment": "20250611132918-z_dbg_gen_00302_inp_hr",
+  "segdir": "20250611132918-z_dbg_gen_00302_inp_hr",
+  "scan": "20250820143440",
+  "voxel_um": 9.362,
+  "volume": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0500P2/segments/20250611132918-z_dbg_gen_00302_inp_hr/surface-volumes/9.362um-1.2m-113keV-volume-20250820143440.zarr",
+  "mesh": "PHerc0500P2/segments/20250611132918-z_dbg_gen_00302_inp_hr/mesh/20250611132918-on-20250820143440-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "2f41cbe9e83bb1ecb32b07cfdaf8959aaeceb696bf526f0890d09a446225bebc",
+   "y.tif": "46b112786014fb7827a6787ebae58b624a647eacc75b0362d8d43672a16b9e5b",
+   "z.tif": "7e7864062e6e366377b4f4b857284f8f17f8bf7ce31af7a1088f4223960438d7"
+  },
+  "canvas_zyx": [
+   28,
+   5040,
+   3260
+  ],
+  "label_z": 14,
+  "grid": [
+   252,
+   163
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9761942500536145,
+   "1": 0.03548786617225902
+  },
+  "orient_window": [
+   2688,
+   1664
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0500P2",
+  "object": "PHerc0500P2",
+  "object_dir": "0500P2",
+  "segment": "20250611133823-z_dbg_gen_00130_inp_hr",
+  "segdir": "20250611133823-z_dbg_gen_00130_inp_hr",
+  "scan": "20250820143440",
+  "voxel_um": 9.362,
+  "volume": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0500P2/segments/20250611133823-z_dbg_gen_00130_inp_hr/surface-volumes/9.362um-1.2m-113keV-volume-20250820143440.zarr",
+  "mesh": "PHerc0500P2/segments/20250611133823-z_dbg_gen_00130_inp_hr/mesh/20250611133823-on-20250820143440-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "16f1e62c57aa76ce758ef321d791bd32656c81a78eb91eb2d159d014f6bdb2fc",
+   "y.tif": "7adb2b9ac242640c4aa585572a2dc7f43743de4e6c9edb6863fd4ab5f88d20e9",
+   "z.tif": "a7ced0eb11d9eaf5aab266d20b99cad54e8e24d3286f69d9901378f3988eb489"
+  },
+  "canvas_zyx": [
+   28,
+   5380,
+   1800
+  ],
+  "label_z": 14,
+  "grid": [
+   269,
+   90
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9685479489977584,
+   "1": 0.02243368457438011
+  },
+  "orient_window": [
+   3200,
+   640
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0500P2",
+  "object": "PHerc0500P2",
+  "object_dir": "0500P2",
+  "segment": "20250611134135-z_dbg_gen_00331_inp_hr",
+  "segdir": "20250611134135-z_dbg_gen_00331_inp_hr",
+  "scan": "20250820143440",
+  "voxel_um": 9.362,
+  "volume": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0500P2/segments/20250611134135-z_dbg_gen_00331_inp_hr/surface-volumes/9.362um-1.2m-113keV-volume-20250820143440.zarr",
+  "mesh": "PHerc0500P2/segments/20250611134135-z_dbg_gen_00331_inp_hr/mesh/20250611134135-on-20250820143440-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "af1bc8d98dec2463f6d61aca6b7838e070af3f3fa414bb3fa8771fbf7fa9df4a",
+   "y.tif": "73724d8bba861821db5602a06e1a261efc54c0b254f3f374ae6674922f4cd854",
+   "z.tif": "2fe49d1f676b8694ca8c69bfc089c43d7dd2b38124dbd475782d2743c3d5dcab"
+  },
+  "canvas_zyx": [
+   28,
+   5420,
+   3280
+  ],
+  "label_z": 14,
+  "grid": [
+   271,
+   164
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9688775222331449,
+   "1": 0.09803330594680151
+  },
+  "orient_window": [
+   3200,
+   1536
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0500P2",
+  "object": "PHerc0500P2",
+  "object_dir": "0500P2",
+  "segment": "20250611153340-z_dbg_gen_00275",
+  "segdir": "20250611153340-z_dbg_gen_00275",
+  "scan": "20250820143440",
+  "voxel_um": 9.362,
+  "volume": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0500P2/segments/20250611153340-z_dbg_gen_00275/surface-volumes/9.362um-1.2m-113keV-volume-20250820143440.zarr",
+  "mesh": "PHerc0500P2/segments/20250611153340-z_dbg_gen_00275/mesh/20250611153340-on-20250820143440-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "d92aec9d3c6889fb27a88bfc30bb0649dedc813787e381acd39a58a6dfc1dc41",
+   "y.tif": "85219eee458d06ed00d362816b2550b4dbfa189b93de747ca541fe9420aa5fb5",
+   "z.tif": "a7feb8c2581d578c158563b923fec0aeef67c1b0f9c2cc3972456ce16050dd12"
+  },
+  "canvas_zyx": [
+   28,
+   3980,
+   2380
+  ],
+  "label_z": 14,
+  "grid": [
+   199,
+   119
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9538286088127952,
+   "1": -0.16529947653171734
+  },
+  "orient_window": [
+   2560,
+   768
+  ],
+  "orient_n": 14864
+ },
+ {
+  "roll": "0500P2",
+  "object": "PHerc0500P2",
+  "object_dir": "0500P2",
+  "segment": "20250611153346-z_dbg_gen_00286_inp_hr",
+  "segdir": "20250611153346-z_dbg_gen_00286_inp_hr",
+  "scan": "20250820143440",
+  "voxel_um": 9.362,
+  "volume": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0500P2/segments/20250611153346-z_dbg_gen_00286_inp_hr/surface-volumes/9.362um-1.2m-113keV-volume-20250820143440.zarr",
+  "mesh": "PHerc0500P2/segments/20250611153346-z_dbg_gen_00286_inp_hr/mesh/20250611153346-on-20250820143440-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "2cca5a8a9746a16961d844ad3956b521861202988306544d3a98ad224df77e01",
+   "y.tif": "4639e31a34e1c4c7a075cdabc9ecb5779ab52da98af7d2ffb172273e8c127103",
+   "z.tif": "e43ec0861d9b49ef57710b4481bf369f46631b6a8eba27a27a19e44511b7ca40"
+  },
+  "canvas_zyx": [
+   28,
+   4280,
+   2800
+  ],
+  "label_z": 14,
+  "grid": [
+   214,
+   140
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.956008376569115,
+   "1": 0.1469386034168328
+  },
+  "orient_window": [
+   2048,
+   1408
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0500P2",
+  "object": "PHerc0500P2",
+  "object_dir": "0500P2",
+  "segment": "20250611153347-z_dbg_gen_00105_inp_hr",
+  "segdir": "20250611153347-z_dbg_gen_00105_inp_hr",
+  "scan": "20250820143440",
+  "voxel_um": 9.362,
+  "volume": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0500P2/segments/20250611153347-z_dbg_gen_00105_inp_hr/surface-volumes/9.362um-1.2m-113keV-volume-20250820143440.zarr",
+  "mesh": "PHerc0500P2/segments/20250611153347-z_dbg_gen_00105_inp_hr/mesh/20250611153347-on-20250820143440-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "8d05540ff3bc9b5faa234defa0eed9290b96583d23a271850b16cde59cc695d6",
+   "y.tif": "b4ac7106e293ce039038f246121ddcb254f0bc5d2d0c88ede36b577475a3c4f7",
+   "z.tif": "ecd7496b855855510b2d5216f0c9cbac3b4a5230d66e848e6cbedebac8beb442"
+  },
+  "canvas_zyx": [
+   28,
+   4380,
+   2060
+  ],
+  "label_z": 14,
+  "grid": [
+   219,
+   103
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9307226224098144,
+   "1": -0.048762563657099814
+  },
+  "orient_window": [
+   2304,
+   768
+  ],
+  "orient_n": 12958
+ },
+ {
+  "roll": "0500P2",
+  "object": "PHerc0500P2",
+  "object_dir": "0500P2",
+  "segment": "20250611154256-z_dbg_gen_00354_inp_hr",
+  "segdir": "20250611154256-z_dbg_gen_00354_inp_hr",
+  "scan": "20250820143440",
+  "voxel_um": 9.362,
+  "volume": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0500P2/segments/20250611154256-z_dbg_gen_00354_inp_hr/surface-volumes/9.362um-1.2m-113keV-volume-20250820143440.zarr",
+  "mesh": "PHerc0500P2/segments/20250611154256-z_dbg_gen_00354_inp_hr/mesh/20250611154256-on-20250820143440-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "c1970ca98ef8353cf1ddeefdff68a90872403275a9ec5b683e7ff299f25e91b0",
+   "y.tif": "c4d323bcfaa0066ac49d0bc78dd4e06b51147896f2d060a482b2dc10d005ce94",
+   "z.tif": "967c44b1b034567e1692b46d3e5e102ac69e05eb118e287c8d99452e289b31e3"
+  },
+  "canvas_zyx": [
+   28,
+   5360,
+   3560
+  ],
+  "label_z": 14,
+  "grid": [
+   268,
+   178
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9741010411635458,
+   "1": 0.057226684637592576
+  },
+  "orient_window": [
+   3072,
+   1792
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0500P2",
+  "object": "PHerc0500P2",
+  "object_dir": "0500P2",
+  "segment": "20250611161023-z_dbg_gen_00205_inp_hr",
+  "segdir": "20250611161023-z_dbg_gen_00205_inp_hr",
+  "scan": "20250820143440",
+  "voxel_um": 9.362,
+  "volume": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0500P2/segments/20250611161023-z_dbg_gen_00205_inp_hr/surface-volumes/9.362um-1.2m-113keV-volume-20250820143440.zarr",
+  "mesh": "PHerc0500P2/segments/20250611161023-z_dbg_gen_00205_inp_hr/mesh/20250611161023-on-20250820143440-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "1dc32c9ed3d9556be091bafefca7acb49752433d4bbd6ee4fe5310cf58193bb0",
+   "y.tif": "3bc328ad9142f5596aa0e3d4bcc5b7833af365d04e805f79f6bbd2ddf989edb3",
+   "z.tif": "336e030bc2846f3b445373d4ce41fa52d0473c25d51b6e31e4129582a19d1360"
+  },
+  "canvas_zyx": [
+   28,
+   5180,
+   1520
+  ],
+  "label_z": 14,
+  "grid": [
+   259,
+   76
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9676200353877695,
+   "1": -0.05729236264643575
+  },
+  "orient_window": [
+   3328,
+   512
+  ],
+  "orient_n": 13563
+ },
+ {
+  "roll": "0500P2",
+  "object": "PHerc0500P2",
+  "object_dir": "0500P2",
+  "segment": "20250611161415-z_dbg_gen_00411_inp_hr",
+  "segdir": "20250611161415-z_dbg_gen_00411_inp_hr",
+  "scan": "20250820143440",
+  "voxel_um": 9.362,
+  "volume": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0500P2/segments/20250611161415-z_dbg_gen_00411_inp_hr/surface-volumes/9.362um-1.2m-113keV-volume-20250820143440.zarr",
+  "mesh": "PHerc0500P2/segments/20250611161415-z_dbg_gen_00411_inp_hr/mesh/20250611161415-on-20250820143440-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "5c5a985b5da186ee415bad30222f22cb78a4a7a7262169fcd94d0e5ffdf0c6a3",
+   "y.tif": "5ecd0919988d89bb13ed0e9c565e8bf031b550179d6777bef8ae6e406aec543d",
+   "z.tif": "3d51790b40119ec0cedc9fa85893d2cc2a227f59be39ccdf5d6290a54a83c2c9"
+  },
+  "canvas_zyx": [
+   28,
+   4780,
+   2960
+  ],
+  "label_z": 14,
+  "grid": [
+   239,
+   148
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9712376501405589,
+   "1": 0.10197636305302767
+  },
+  "orient_window": [
+   2432,
+   1536
+  ],
+  "orient_n": 8182
+ },
+ {
+  "roll": "0500P2",
+  "object": "PHerc0500P2",
+  "object_dir": "0500P2",
+  "segment": "20250611170257-z_dbg_gen_00308_inp_hr",
+  "segdir": "20250611170257-z_dbg_gen_00308_inp_hr",
+  "scan": "20250820143440",
+  "voxel_um": 9.362,
+  "volume": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0500P2/segments/20250611170257-z_dbg_gen_00308_inp_hr/surface-volumes/9.362um-1.2m-113keV-volume-20250820143440.zarr",
+  "mesh": "PHerc0500P2/segments/20250611170257-z_dbg_gen_00308_inp_hr/mesh/20250611170257-on-20250820143440-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "d010665fb1d1cc0cb36424c9610816b3dbec416c0fbeaed907d8c1d691057bc6",
+   "y.tif": "394b7c2185786fcb82d1ba5df080e88d0b3f05129efde71d1185af3ba34f1094",
+   "z.tif": "2a4a5489076d5b798b05ecb4f9fefca9b6857b3316893ac7fefecbf3687c2ffb"
+  },
+  "canvas_zyx": [
+   28,
+   8240,
+   6120
+  ],
+  "label_z": 14,
+  "grid": [
+   412,
+   306
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9339522490066202,
+   "1": 0.1288498284520786
+  },
+  "orient_window": [
+   3328,
+   1536
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0500P2",
+  "object": "PHerc0500P2",
+  "object_dir": "0500P2",
+  "segment": "20250611171318-z_dbg_gen_00440_inp_hr",
+  "segdir": "20250611171318-z_dbg_gen_00440_inp_hr",
+  "scan": "20250820143440",
+  "voxel_um": 9.362,
+  "volume": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0500P2/segments/20250611171318-z_dbg_gen_00440_inp_hr/surface-volumes/9.362um-1.2m-113keV-volume-20250820143440.zarr",
+  "mesh": "PHerc0500P2/segments/20250611171318-z_dbg_gen_00440_inp_hr/mesh/20250611171318-on-20250820143440-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "bbdcf5f1f28dda8792f0a2b98300e75bfe253e497f8d96db7ceefaa39797e0ba",
+   "y.tif": "c4c7aa7be3f9e35e70bbb4df665cfdc92a5891be4b397019ca470a0ddcd60730",
+   "z.tif": "7ac0ceee9ec654da0f801d42fdbe3f54a52a9aa58b965298ed7dff7ae4905303"
+  },
+  "canvas_zyx": [
+   28,
+   3340,
+   2700
+  ],
+  "label_z": 14,
+  "grid": [
+   167,
+   135
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9300764132569934,
+   "1": 0.0885087523217328
+  },
+  "orient_window": [
+   1792,
+   1152
+  ],
+  "orient_n": 12939
+ },
+ {
+  "roll": "0500P2",
+  "object": "PHerc0500P2",
+  "object_dir": "0500P2",
+  "segment": "20250611171745-z_dbg_gen_00225_inp_hr",
+  "segdir": "20250611171745-z_dbg_gen_00225_inp_hr",
+  "scan": "20250820143440",
+  "voxel_um": 9.362,
+  "volume": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0500P2/segments/20250611171745-z_dbg_gen_00225_inp_hr/surface-volumes/9.362um-1.2m-113keV-volume-20250820143440.zarr",
+  "mesh": "PHerc0500P2/segments/20250611171745-z_dbg_gen_00225_inp_hr/mesh/20250611171745-on-20250820143440-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "06056e3195191355ca670b008c83f367614e2eb1c5db58d338b440a1eee54469",
+   "y.tif": "91dc143988ff76406ef781afe35e218cbd36bd8bb4a919b63f145ed71c9f4428",
+   "z.tif": "b11a964ee69ccd24e7bd821f0e2d0cf05e5355e2458ab95e43fa77acacf463c7"
+  },
+  "canvas_zyx": [
+   28,
+   4680,
+   1960
+  ],
+  "label_z": 14,
+  "grid": [
+   234,
+   98
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9394281125945736,
+   "1": 0.11229900783831975
+  },
+  "orient_window": [
+   2176,
+   896
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0500P2",
+  "object": "PHerc0500P2",
+  "object_dir": "0500P2",
+  "segment": "20250611172135-z_dbg_gen_00346_inp_hr",
+  "segdir": "20250611172135-z_dbg_gen_00346_inp_hr",
+  "scan": "20250820143440",
+  "voxel_um": 9.362,
+  "volume": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0500P2/segments/20250611172135-z_dbg_gen_00346_inp_hr/surface-volumes/9.362um-1.2m-113keV-volume-20250820143440.zarr",
+  "mesh": "PHerc0500P2/segments/20250611172135-z_dbg_gen_00346_inp_hr/mesh/20250611172135-on-20250820143440-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "39a59f574df24ae6d134c8230ded8d2f4e5e998972ca3585a4446134c827a94c",
+   "y.tif": "ca04caf338bae349a580336551884390bdb65aa03d37b506ff34693dfac0a051",
+   "z.tif": "18e2a3cb2618901b26aa26156463eeb6925245e358df86d64b6f899abe871834"
+  },
+  "canvas_zyx": [
+   28,
+   5140,
+   3040
+  ],
+  "label_z": 14,
+  "grid": [
+   257,
+   152
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9692027633275351,
+   "1": 0.012017790876087339
+  },
+  "orient_window": [
+   2688,
+   1280
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0500P2",
+  "object": "PHerc0500P2",
+  "object_dir": "0500P2",
+  "segment": "20250611173014-z_dbg_gen_00506_inp_hr",
+  "segdir": "20250611173014-z_dbg_gen_00506_inp_hr",
+  "scan": "20250820143440",
+  "voxel_um": 9.362,
+  "volume": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0500P2/segments/20250611173014-z_dbg_gen_00506_inp_hr/surface-volumes/9.362um-1.2m-113keV-volume-20250820143440.zarr",
+  "mesh": "PHerc0500P2/segments/20250611173014-z_dbg_gen_00506_inp_hr/mesh/20250611173014-on-20250820143440-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "bab7dd9074ecdcffab6553e8a05c5cbec94795e44308d9cf9cc5bc16ed58a586",
+   "y.tif": "3b243aad939b286d00c0ae67b474df747397622b34353dca6eaef2b0e69eb140",
+   "z.tif": "ff2a49c60453e20ea4c1f6d802c2ef8746ccc4771f14625128ba51679e0e9733"
+  },
+  "canvas_zyx": [
+   28,
+   5720,
+   4500
+  ],
+  "label_z": 14,
+  "grid": [
+   286,
+   225
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.975127421050292,
+   "1": 0.1270227459024367
+  },
+  "orient_window": [
+   3072,
+   2816
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0500P2",
+  "object": "PHerc0500P2",
+  "object_dir": "0500P2",
+  "segment": "20250628074500-500P2_front",
+  "segdir": "20250628074500-500P2_front",
+  "scan": "20250820143440",
+  "voxel_um": 9.362,
+  "volume": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0500P2/segments/20250628074500-500P2_front/surface-volumes/9.362um-1.2m-113keV-volume-20250820143440.zarr",
+  "mesh": "PHerc0500P2/segments/20250628074500-500P2_front/mesh/20250628074500-on-20250820143440-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "6e563934fcab59ad71674cf95b9c11feddae55a587784bc1244cf9024d608c6f",
+   "y.tif": "2482e3d7f4327086496b8ee7d74a45b8815e6226ba34fbb4f9537bb58367fc77",
+   "z.tif": "63228d5255db0247256724739c5bd68ab3471fc0efb6bd6de9536254311cad85"
+  },
+  "canvas_zyx": [
+   28,
+   6280,
+   3580
+  ],
+  "label_z": 14,
+  "grid": [
+   314,
+   179
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9630038851635623,
+   "1": -0.040171285769876566
+  },
+  "orient_window": [
+   3456,
+   1664
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0500P2",
+  "object": "PHerc0500P2",
+  "object_dir": "0500P2",
+  "segment": "20250716055227-z_dbg_gen_00260_inp_hr",
+  "segdir": "20250716055227-z_dbg_gen_00260_inp_hr",
+  "scan": "20250820143440",
+  "voxel_um": 9.362,
+  "volume": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0500P2/segments/20250716055227-z_dbg_gen_00260_inp_hr/surface-volumes/9.362um-1.2m-113keV-volume-20250820143440.zarr",
+  "mesh": "PHerc0500P2/segments/20250716055227-z_dbg_gen_00260_inp_hr/mesh/20250716055227-on-20250820143440-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "f52608a147119859d9cf6ce07f6ed951d0ac9122897545ab909292e3c59f7b80",
+   "y.tif": "7b8f89f603f8316dc021b42139de81e857599eecd969718d5b903b20818b1f2d",
+   "z.tif": "ad1c302977f2cd99d9ebcb905638b73a835565349eda8189def642c745081079"
+  },
+  "canvas_zyx": [
+   28,
+   2660,
+   1760
+  ],
+  "label_z": 14,
+  "grid": [
+   133,
+   88
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9721784262425854,
+   "1": 0.04459164948470284
+  },
+  "orient_window": [
+   1152,
+   768
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0500P2",
+  "object": "PHerc0500P2",
+  "object_dir": "0500P2",
+  "segment": "20250716055228-z_dbg_gen_00333_inp_hr",
+  "segdir": "20250716055228-z_dbg_gen_00333_inp_hr",
+  "scan": "20250820143440",
+  "voxel_um": 9.362,
+  "volume": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "surface_volume": "PHerc0500P2/segments/20250716055228-z_dbg_gen_00333_inp_hr/surface-volumes/9.362um-1.2m-113keV-volume-20250820143440.zarr",
+  "mesh": "PHerc0500P2/segments/20250716055228-z_dbg_gen_00333_inp_hr/mesh/20250716055228-on-20250820143440-9.362um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "352d5cdfd4491b9061b23066f7d8de88158472ca3bb7244e9151d650dcae4f19",
+   "y.tif": "093369b2a3f8992dff54f63c394d13bb55442b642704608544055afbf46e093e",
+   "z.tif": "5d136eafaf8c1331203c8243fc1da0cf9182a24198e5fd4e596cada314b625d6"
+  },
+  "canvas_zyx": [
+   28,
+   2760,
+   2220
+  ],
+  "label_z": 14,
+  "grid": [
+   138,
+   111
+  ],
+  "scale": 0.05000000074505806,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.8464619232706954,
+   "1": 0.05917333615604006
+  },
+  "orient_window": [
+   1408,
+   1024
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0343P",
+  "object": "PHerc0343P",
+  "object_dir": "0343P",
+  "segment": "20250511003658-tifxyz",
+  "segdir": "20250511003658-tifxyz",
+  "scan": "20250521134555",
+  "voxel_um": 8.64,
+  "volume": "PHerc0343P/volumes/20250521134555-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0343P/segments/20250511003658-tifxyz/surface-volumes/8.64um-1.2m-116keV-volume-20250521134555.zarr",
+  "mesh": "PHerc0343P/segments/20250511003658-tifxyz/mesh/20250511003658-on-20250521134555-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "50f14fcfeec0b4521c49a3230573bb1b076449bd94e8053cc0e6aa879bd0e070",
+   "y.tif": "1bdb329a8184e763ec958f8b028155b9712d55d6589b9e7c780e32e49dfc4eb9",
+   "z.tif": "a0fc93cb15b0e33b1db5317255ccf111ebfbc7e23f2d7a29c5af7a35a1655e02"
+  },
+  "canvas_zyx": [
+   31,
+   3440,
+   2060
+  ],
+  "label_z": 15,
+  "grid": [
+   172,
+   103
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9236465580267342,
+   "1": 0.021318010768321224
+  },
+  "orient_window": [
+   1408,
+   1024
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0343P",
+  "object": "PHerc0343P",
+  "object_dir": "0343P",
+  "segment": "20250902170435--5_b2",
+  "segdir": "20250902170435--5_b2",
+  "scan": "20250521134555",
+  "voxel_um": 8.64,
+  "volume": "PHerc0343P/volumes/20250521134555-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0343P/segments/20250902170435--5_b2/surface-volumes/8.64um-1.2m-116keV-volume-20250521134555.zarr",
+  "mesh": "PHerc0343P/segments/20250902170435--5_b2/mesh/20250902170435-on-20250521134555-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "a4db4cfbe87364fa1226556b240700c3f04d52ff314261a39580a298fd69c939",
+   "y.tif": "217268da599cf8c4b93615bf9a323d5bcb7124835495573517ec261a2b51953f",
+   "z.tif": "6b347b16d983820d03e0f7b1df7023974b0ba6316036cdb55913ff82f5fcfeb4"
+  },
+  "canvas_zyx": [
+   31,
+   3280,
+   2420
+  ],
+  "label_z": 15,
+  "grid": [
+   164,
+   121
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9253662694486,
+   "1": 0.05691631251188807
+  },
+  "orient_window": [
+   1536,
+   1280
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0343P",
+  "object": "PHerc0343P",
+  "object_dir": "0343P",
+  "segment": "20250902170441--4_b2",
+  "segdir": "20250902170441--4_b2",
+  "scan": "20250521134555",
+  "voxel_um": 8.64,
+  "volume": "PHerc0343P/volumes/20250521134555-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0343P/segments/20250902170441--4_b2/surface-volumes/8.64um-1.2m-116keV-volume-20250521134555.zarr",
+  "mesh": "PHerc0343P/segments/20250902170441--4_b2/mesh/20250902170441-on-20250521134555-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "bc80761d2bfef33542f0f7aeb062f4674df602a6abb6b0b9f888ea6cc0b9a191",
+   "y.tif": "13054930528f57fe02f31e846ac498abd350a7c5d3c4ccc660740d38dffe67a8",
+   "z.tif": "bd55a41e72f35974c794d6be3edcc77743f8a3b934f16ab387f4f7e18a46839d"
+  },
+  "canvas_zyx": [
+   31,
+   3300,
+   2520
+  ],
+  "label_z": 15,
+  "grid": [
+   165,
+   126
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9717485546330771,
+   "1": -0.12193606935480844
+  },
+  "orient_window": [
+   1664,
+   1280
+  ],
+  "orient_n": 16382
+ },
+ {
+  "roll": "0343P",
+  "object": "PHerc0343P",
+  "object_dir": "0343P",
+  "segment": "20250902170447--3_b2",
+  "segdir": "20250902170447--3_b2",
+  "scan": "20250521134555",
+  "voxel_um": 8.64,
+  "volume": "PHerc0343P/volumes/20250521134555-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0343P/segments/20250902170447--3_b2/surface-volumes/8.64um-1.2m-116keV-volume-20250521134555.zarr",
+  "mesh": "PHerc0343P/segments/20250902170447--3_b2/mesh/20250902170447-on-20250521134555-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "bba247bc2a9867c22292bc7f7f614b9f15534c47e94b2d1498e9222670e1cb25",
+   "y.tif": "c9b177fcb2ed3205a32cc3544a4dfdb4b385953a38efa367c6773cdf21163cd9",
+   "z.tif": "efaf7dfa15ce028f80b72292ebf8531ddb9dd09a2fb9a255d5096808ad63c6ef"
+  },
+  "canvas_zyx": [
+   31,
+   3560,
+   2600
+  ],
+  "label_z": 15,
+  "grid": [
+   178,
+   130
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9694313073499106,
+   "1": -0.042131000560331616
+  },
+  "orient_window": [
+   1664,
+   1280
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0343P",
+  "object": "PHerc0343P",
+  "object_dir": "0343P",
+  "segment": "20250902171202--2_b2",
+  "segdir": "20250902171202--2_b2",
+  "scan": "20250521134555",
+  "voxel_um": 8.64,
+  "volume": "PHerc0343P/volumes/20250521134555-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0343P/segments/20250902171202--2_b2/surface-volumes/8.64um-1.2m-116keV-volume-20250521134555.zarr",
+  "mesh": "PHerc0343P/segments/20250902171202--2_b2/mesh/20250902171202-on-20250521134555-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "109710b7fe931000056181086e230628c37d7fc4c9d367120b8dc6ace6f38234",
+   "y.tif": "b9430edbfd3b86ad9efd16f767c7d1a960a2f27e981af27832159cd080b46cdc",
+   "z.tif": "de8c38a68253b88d3e0340b5a08f98047a5155cf9732db8f2a7d80ff1db5ca8b"
+  },
+  "canvas_zyx": [
+   31,
+   3440,
+   2320
+  ],
+  "label_z": 15,
+  "grid": [
+   172,
+   116
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9424581767511131,
+   "1": -0.008462523143288558
+  },
+  "orient_window": [
+   1536,
+   1024
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0343P",
+  "object": "PHerc0343P",
+  "object_dir": "0343P",
+  "segment": "20250902171204--1_b2",
+  "segdir": "20250902171204--1_b2",
+  "scan": "20250521134555",
+  "voxel_um": 8.64,
+  "volume": "PHerc0343P/volumes/20250521134555-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0343P/segments/20250902171204--1_b2/surface-volumes/8.64um-1.2m-116keV-volume-20250521134555.zarr",
+  "mesh": "PHerc0343P/segments/20250902171204--1_b2/mesh/20250902171204-on-20250521134555-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "8cda470ff51f2054587ee9f9161924cf2e7dd868e05fff6573fe331356200ad1",
+   "y.tif": "4c99bfa20f3d62197ea86801f4c7ac3c223baf7af3e2496663578e6c204017a1",
+   "z.tif": "53f46c78ea3d99cddfee784746838924eba746fb43fb6502ff2b519817df9c74"
+  },
+  "canvas_zyx": [
+   31,
+   3340,
+   2340
+  ],
+  "label_z": 15,
+  "grid": [
+   167,
+   117
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9563201851947025,
+   "1": 0.0035753409792585187
+  },
+  "orient_window": [
+   1536,
+   1152
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0172",
+  "object": "PHerc0172",
+  "object_dir": "0172",
+  "segment": "20250917143559-w062_20250917143559205_fl",
+  "segdir": "20250917143559-w062_20250917143559205_flatboi",
+  "scan": "20241024131838",
+  "voxel_um": 7.91,
+  "volume": "PHerc0172/volumes/20241024131838-7.910um-53keV-masked.zarr",
+  "surface_volume": "PHerc0172/segments/20250917143559-w062_20250917143559205_flatboi/surface-volumes/7.91um-53keV-volume-20241024131838.zarr",
+  "mesh": "PHerc0172/segments/20250917143559-w062_20250917143559205_flatboi/mesh/20250917143559-on-20241024131838-7.91um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "fd4831c943b31baf3bfef6b5734495420efcc7d7a00194b3e17bf53604348fd6",
+   "y.tif": "e3633625dde040fc3d1fd88c7068872a905e13bbd7c05b9d865d9d7a9202fefb",
+   "z.tif": "83df01f253be6a2e26bc67ced2ce2fa2cf5d66edc720ae32a9376cbfbde8f3f7"
+  },
+  "canvas_zyx": [
+   33,
+   12600,
+   13740
+  ],
+  "label_z": 16,
+  "grid": [
+   630,
+   687
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9215896334095548,
+   "1": 0.1167295640803746
+  },
+  "orient_window": [
+   6272,
+   6784
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0172",
+  "object": "PHerc0172",
+  "object_dir": "0172",
+  "segment": "20250926112011-w078_20250926112011918_fl",
+  "segdir": "20250926112011-w078_20250926112011918_flatboi",
+  "scan": "20241024131838",
+  "voxel_um": 7.91,
+  "volume": "PHerc0172/volumes/20241024131838-7.910um-53keV-masked.zarr",
+  "surface_volume": "PHerc0172/segments/20250926112011-w078_20250926112011918_flatboi/surface-volumes/7.91um-53keV-volume-20241024131838.zarr",
+  "mesh": "PHerc0172/segments/20250926112011-w078_20250926112011918_flatboi/mesh/20250926112011-on-20241024131838-7.91um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "5abd8e99a79fff42bba70a2032e99f6d90fbeb3d27ba3c07e82ffe736d636b2d",
+   "y.tif": "7f48aa038ff1c4c0fe5b67cf2d70469eeb1ba3e14dfa825c234c50c2e6dfaeb8",
+   "z.tif": "31c0139e61f021251725587f35c3daa23945df393f00f8b3d5288f58007038c5"
+  },
+  "canvas_zyx": [
+   33,
+   13700,
+   12500
+  ],
+  "label_z": 16,
+  "grid": [
+   685,
+   625
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9316613648144958,
+   "1": -0.02743864206064002
+  },
+  "orient_window": [
+   7040,
+   6528
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0172",
+  "object": "PHerc0172",
+  "object_dir": "0172",
+  "segment": "20250926113336-w079_20250926113336891_fl",
+  "segdir": "20250926113336-w079_20250926113336891_flatboi",
+  "scan": "20241024131838",
+  "voxel_um": 7.91,
+  "volume": "PHerc0172/volumes/20241024131838-7.910um-53keV-masked.zarr",
+  "surface_volume": "PHerc0172/segments/20250926113336-w079_20250926113336891_flatboi/surface-volumes/7.91um-53keV-volume-20241024131838.zarr",
+  "mesh": "PHerc0172/segments/20250926113336-w079_20250926113336891_flatboi/mesh/20250926113336-on-20241024131838-7.91um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "18a3333428925406a0b3d78ffb7c1508b312dbccdddcacb850a06486f3c8a5e2",
+   "y.tif": "54ddc2e789ef072047bfa8fb8c552b9be2098c32a911e8e917d7298310aa85a3",
+   "z.tif": "11aa194cdf5bd38efa82a5210fba97135a92203939756a7e0d8a2de1855494ee"
+  },
+  "canvas_zyx": [
+   33,
+   14520,
+   16380
+  ],
+  "label_z": 16,
+  "grid": [
+   726,
+   819
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9574427026461365,
+   "1": -0.10286228735690586
+  },
+  "orient_window": [
+   5760,
+   9472
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0172",
+  "object": "PHerc0172",
+  "object_dir": "0172",
+  "segment": "20250926114310-w080_20250926114310705_fl",
+  "segdir": "20250926114310-w080_20250926114310705_flatboi",
+  "scan": "20241024131838",
+  "voxel_um": 7.91,
+  "volume": "PHerc0172/volumes/20241024131838-7.910um-53keV-masked.zarr",
+  "surface_volume": "PHerc0172/segments/20250926114310-w080_20250926114310705_flatboi/surface-volumes/7.91um-53keV-volume-20241024131838.zarr",
+  "mesh": "PHerc0172/segments/20250926114310-w080_20250926114310705_flatboi/mesh/20250926114310-on-20241024131838-7.91um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "47b7e65cbeacee0c058823201445592c61d5d787b110bc557ae6760d57ce3f99",
+   "y.tif": "bddaa28a5433a42a11619e6e93c8e7790008919a90c7638d1151aa35d3715765",
+   "z.tif": "7880b48d55112f618c981d12cfa2077a6f931c0ef8039ea4a4e3813e0cf1a7df"
+  },
+  "canvas_zyx": [
+   33,
+   12480,
+   11420
+  ],
+  "label_z": 16,
+  "grid": [
+   624,
+   571
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9558662014119522,
+   "1": -0.1666523153986506
+  },
+  "orient_window": [
+   6016,
+   5888
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0009B",
+  "object": "PHerc0009B",
+  "object_dir": "0009B",
+  "segment": "20250510172804",
+  "segdir": "20250510172804",
+  "scan": "20250521125136",
+  "voxel_um": 8.64,
+  "volume": "PHerc0009B/volumes/20250521125136-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0009B/segments/20250510172804/surface-volumes/8.64um-1.2m-116keV-volume-20250521125136.zarr",
+  "mesh": "PHerc0009B/segments/20250510172804/mesh/20250510172804-on-20250521125136-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "17ed6a56ab80a15af5b10d0bb5f963386b5a11fa930a586b80da8e8942b332c7",
+   "y.tif": "278b2d5b58650940a0827bdc36eacafb40f4c68b41ae8116e34504afb8aaf54f",
+   "z.tif": "598b0b4f82e5724613fcbd200cb992dba9b14136a3415945da9dcebcb00abcdc"
+  },
+  "canvas_zyx": [
+   31,
+   4080,
+   5900
+  ],
+  "label_z": 15,
+  "grid": [
+   204,
+   295
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.919648851929598,
+   "1": 0.05039687143750582
+  },
+  "orient_window": [
+   2048,
+   2944
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0009B",
+  "object": "PHerc0009B",
+  "object_dir": "0009B",
+  "segment": "20250511200236",
+  "segdir": "20250511200236",
+  "scan": "20250521125136",
+  "voxel_um": 8.64,
+  "volume": "PHerc0009B/volumes/20250521125136-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0009B/segments/20250511200236/surface-volumes/8.64um-1.2m-116keV-volume-20250521125136.zarr",
+  "mesh": "PHerc0009B/segments/20250511200236/mesh/20250511200236-on-20250521125136-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "df2d6576860e697f57a8afa132abdaf846acd4badc6d605a14de36bc1e62e26c",
+   "y.tif": "9615229642c93c43a49d6c1c6266b3fbb38fecaeb3b0c796ab6bba1076b20fd0",
+   "z.tif": "76f0d9b7460cd9b354926be4eddf3fa98207ee6e665ec094f574988ccd6e6044"
+  },
+  "canvas_zyx": [
+   31,
+   4160,
+   4020
+  ],
+  "label_z": 15,
+  "grid": [
+   208,
+   201
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9063080100795102,
+   "1": -0.07934594949391204
+  },
+  "orient_window": [
+   1792,
+   2048
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0009B",
+  "object": "PHerc0009B",
+  "object_dir": "0009B",
+  "segment": "20250919064353",
+  "segdir": "20250919064353-auto_grown_20250918234353791",
+  "scan": "20250521125136",
+  "voxel_um": 8.64,
+  "volume": "PHerc0009B/volumes/20250521125136-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0009B/segments/20250919064353-auto_grown_20250918234353791/surface-volumes/8.64um-1.2m-116keV-volume-20250521125136.zarr",
+  "mesh": "PHerc0009B/segments/20250919064353-auto_grown_20250918234353791/mesh/20250919064353-on-20250521125136-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "5ed189693bc6587a26e461737b4eb61237aebc4b13d3ac969a7fa1b26ab1fd44",
+   "y.tif": "aaa7a94252fb9c28752b3c869aaaa3cc00c74a145c12c36190afe0ac9e71df01",
+   "z.tif": "26c68006fc23b02739a8dde9e629349fadd8fa2ded734ad859ddb5b0f4b3cf77"
+  },
+  "canvas_zyx": [
+   31,
+   6720,
+   5800
+  ],
+  "label_z": 15,
+  "grid": [
+   336,
+   290
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9732925522985374,
+   "1": 0.011362770649819613
+  },
+  "orient_window": [
+   3712,
+   2944
+  ],
+  "orient_n": 4472
+ },
+ {
+  "roll": "0009B",
+  "object": "PHerc0009B",
+  "object_dir": "0009B",
+  "segment": "20250919123506",
+  "segdir": "20250919123506-auto_grown_20250919053506178_inp_hr",
+  "scan": "20250521125136",
+  "voxel_um": 8.64,
+  "volume": "PHerc0009B/volumes/20250521125136-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0009B/segments/20250919123506-auto_grown_20250919053506178_inp_hr/surface-volumes/8.64um-1.2m-116keV-volume-20250521125136.zarr",
+  "mesh": "PHerc0009B/segments/20250919123506-auto_grown_20250919053506178_inp_hr/mesh/20250919123506-on-20250521125136-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "ff4f4398f45259dbd1925d108326c0f3ca9ce77cc1e26f7912bd503de830ac90",
+   "y.tif": "02916b89f73d6150551f040177786b0bed6962d9c62f28863ae83c819618f6c3",
+   "z.tif": "49da7f1bd2ead46c7e75d45da4cb15734407cc32019e83fac1912746aa82502a"
+  },
+  "canvas_zyx": [
+   31,
+   7260,
+   5660
+  ],
+  "label_z": 15,
+  "grid": [
+   363,
+   283
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9421710313980576,
+   "1": 0.060201723105520355
+  },
+  "orient_window": [
+   3712,
+   2816
+  ],
+  "orient_n": 16382
+ },
+ {
+  "roll": "0009B",
+  "object": "PHerc0009B",
+  "object_dir": "0009B",
+  "segment": "20250919124722",
+  "segdir": "20250919124722-auto_grown_20250919054722721_inp_hr",
+  "scan": "20250521125136",
+  "voxel_um": 8.64,
+  "volume": "PHerc0009B/volumes/20250521125136-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0009B/segments/20250919124722-auto_grown_20250919054722721_inp_hr/surface-volumes/8.64um-1.2m-116keV-volume-20250521125136.zarr",
+  "mesh": "PHerc0009B/segments/20250919124722-auto_grown_20250919054722721_inp_hr/mesh/20250919124722-on-20250521125136-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "46b294d15e5dd3bef298e473b11abb58562721caed922ed01d9a412b51254a2a",
+   "y.tif": "ae267058ec4ac39c6c9973d4dc48a09274f7873efc8dda857df69831105bfd7a",
+   "z.tif": "0086c701f0a1840a5ec918e523af93297383f30265c38a64c7f9f31a26249dde"
+  },
+  "canvas_zyx": [
+   31,
+   7320,
+   5000
+  ],
+  "label_z": 15,
+  "grid": [
+   366,
+   250
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9469851076911726,
+   "1": -0.0639163130535978
+  },
+  "orient_window": [
+   3456,
+   2688
+  ],
+  "orient_n": 16383
+ },
+ {
+  "roll": "0009B",
+  "object": "PHerc0009B",
+  "object_dir": "0009B",
+  "segment": "20250919124917",
+  "segdir": "20250919124917-auto_grown_20250919054917419_inp_hr",
+  "scan": "20250521125136",
+  "voxel_um": 8.64,
+  "volume": "PHerc0009B/volumes/20250521125136-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0009B/segments/20250919124917-auto_grown_20250919054917419_inp_hr/surface-volumes/8.64um-1.2m-116keV-volume-20250521125136.zarr",
+  "mesh": "PHerc0009B/segments/20250919124917-auto_grown_20250919054917419_inp_hr/mesh/20250919124917-on-20250521125136-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "768a34201a9d030fe647d4d8d7e81af4abbf5c9ff02825a97b2b091e63b58fa0",
+   "y.tif": "93c771e3a2f2432f1dbd1dc39f87442fb323243a7a34c32ed2efa3548270250a",
+   "z.tif": "9d5246e8fa92e6340aebdc2a8fa94112505730a8788597812fd7698be05fa068"
+  },
+  "canvas_zyx": [
+   31,
+   7000,
+   3780
+  ],
+  "label_z": 15,
+  "grid": [
+   350,
+   189
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9142464524744482,
+   "1": 0.04741154264989905
+  },
+  "orient_window": [
+   3712,
+   1536
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0009B",
+  "object": "PHerc0009B",
+  "object_dir": "0009B",
+  "segment": "20250919125302",
+  "segdir": "20250919125302-auto_grown_20250919055302061",
+  "scan": "20250521125136",
+  "voxel_um": 8.64,
+  "volume": "PHerc0009B/volumes/20250521125136-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0009B/segments/20250919125302-auto_grown_20250919055302061/surface-volumes/8.64um-1.2m-116keV-volume-20250521125136.zarr",
+  "mesh": "PHerc0009B/segments/20250919125302-auto_grown_20250919055302061/mesh/20250919125302-on-20250521125136-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "118523a67b89c9f3e81c039accec582d1f31977a93c61cc6d7e47bad502424e2",
+   "y.tif": "f7e97269ce39a23c4acf82bab77295e071818f7f83b24a1e7eb58b34325a6438",
+   "z.tif": "890a5358c6fc79f37aff8c23ce8d0080e280e033ec3babc74a7910b54df680d1"
+  },
+  "canvas_zyx": [
+   31,
+   6180,
+   5160
+  ],
+  "label_z": 15,
+  "grid": [
+   309,
+   258
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9638475237473443,
+   "1": -0.10273252220089538
+  },
+  "orient_window": [
+   3456,
+   2944
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0009B",
+  "object": "PHerc0009B",
+  "object_dir": "0009B",
+  "segment": "20250919125605",
+  "segdir": "20250919125605-auto_grown_20250919055605407",
+  "scan": "20250521125136",
+  "voxel_um": 8.64,
+  "volume": "PHerc0009B/volumes/20250521125136-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0009B/segments/20250919125605-auto_grown_20250919055605407/surface-volumes/8.64um-1.2m-116keV-volume-20250521125136.zarr",
+  "mesh": "PHerc0009B/segments/20250919125605-auto_grown_20250919055605407/mesh/20250919125605-on-20250521125136-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "957a4f08a4ff5d1047bc7c2d19a7df20eedd332f9fccf3f4854b993804c5757e",
+   "y.tif": "efd380e2fbbbf972ae314294ffe99c612dab332924b3d376a635c3e59f134508",
+   "z.tif": "8a6b810bd69437ea0c765e79bbff21fa27097b92b989524ec530611ebabe9cd0"
+  },
+  "canvas_zyx": [
+   31,
+   6960,
+   5740
+  ],
+  "label_z": 15,
+  "grid": [
+   348,
+   287
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9773879355443568,
+   "1": 0.14634484161181163
+  },
+  "orient_window": [
+   3712,
+   2688
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0009B",
+  "object": "PHerc0009B",
+  "object_dir": "0009B",
+  "segment": "20250919130642",
+  "segdir": "20250919130642-auto_grown_20250919060642061",
+  "scan": "20250521125136",
+  "voxel_um": 8.64,
+  "volume": "PHerc0009B/volumes/20250521125136-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0009B/segments/20250919130642-auto_grown_20250919060642061/surface-volumes/8.64um-1.2m-116keV-volume-20250521125136.zarr",
+  "mesh": "PHerc0009B/segments/20250919130642-auto_grown_20250919060642061/mesh/20250919130642-on-20250521125136-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "c5b9c771de22f3e9ef8e785ef58d7e5e1eb0decc5712af3ad307cfdc02602091",
+   "y.tif": "04182f479486054773ac0a2d53dafb81ede1697a1269a1c11b7e993f8aa8ebde",
+   "z.tif": "f9a605c29a8e85f8b03d0ab193381b222596199a56eb564ef27656eda40e3bc7"
+  },
+  "canvas_zyx": [
+   31,
+   7180,
+   5260
+  ],
+  "label_z": 15,
+  "grid": [
+   359,
+   263
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.939238804384475,
+   "1": 0.04879611868709803
+  },
+  "orient_window": [
+   3712,
+   2304
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0009B",
+  "object": "PHerc0009B",
+  "object_dir": "0009B",
+  "segment": "20250919131352",
+  "segdir": "20250919131352-auto_grown_20250919061352722_inp_hr",
+  "scan": "20250521125136",
+  "voxel_um": 8.64,
+  "volume": "PHerc0009B/volumes/20250521125136-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0009B/segments/20250919131352-auto_grown_20250919061352722_inp_hr/surface-volumes/8.64um-1.2m-116keV-volume-20250521125136.zarr",
+  "mesh": "PHerc0009B/segments/20250919131352-auto_grown_20250919061352722_inp_hr/mesh/20250919131352-on-20250521125136-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "2154cc7d9a2b2d7d31d2ba5d9a0552795612b6f41475b7b33861edf62f1d8d15",
+   "y.tif": "e2bfbf70f06cbb48a069994d2eb61e19a9b2b04fa54351d729b2a10f22a5674e",
+   "z.tif": "cd6e101318b31077291a639b2bf052ebc6b8bc9de6bd07f246f41e97186fe148"
+  },
+  "canvas_zyx": [
+   31,
+   7640,
+   5700
+  ],
+  "label_z": 15,
+  "grid": [
+   382,
+   285
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9451947184260261,
+   "1": 0.018545027333924637
+  },
+  "orient_window": [
+   3968,
+   2816
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0009B",
+  "object": "PHerc0009B",
+  "object_dir": "0009B",
+  "segment": "20250919131642",
+  "segdir": "20250919131642-auto_grown_20250919061642215_inp_hr",
+  "scan": "20250521125136",
+  "voxel_um": 8.64,
+  "volume": "PHerc0009B/volumes/20250521125136-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0009B/segments/20250919131642-auto_grown_20250919061642215_inp_hr/surface-volumes/8.64um-1.2m-116keV-volume-20250521125136.zarr",
+  "mesh": "PHerc0009B/segments/20250919131642-auto_grown_20250919061642215_inp_hr/mesh/20250919131642-on-20250521125136-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "dead69ea99d309793d550faf4588bef3043ef291f3beffce428d1acf844bc6c0",
+   "y.tif": "d67b6d14b5505bc01965da2c3e9bed55413112cf6b72109a909982d26185d95f",
+   "z.tif": "e98c000dd9c9a0db8ca69ed4a0c222536f68258f3445aab2784ed64d15408f88"
+  },
+  "canvas_zyx": [
+   31,
+   6580,
+   3620
+  ],
+  "label_z": 15,
+  "grid": [
+   329,
+   181
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9641646304062312,
+   "1": 0.0033482204159194376
+  },
+  "orient_window": [
+   3840,
+   2048
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0009B",
+  "object": "PHerc0009B",
+  "object_dir": "0009B",
+  "segment": "20250919132115",
+  "segdir": "20250919132115-auto_grown_20250919062115592_inp_hr",
+  "scan": "20250521125136",
+  "voxel_um": 8.64,
+  "volume": "PHerc0009B/volumes/20250521125136-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0009B/segments/20250919132115-auto_grown_20250919062115592_inp_hr/surface-volumes/8.64um-1.2m-116keV-volume-20250521125136.zarr",
+  "mesh": "PHerc0009B/segments/20250919132115-auto_grown_20250919062115592_inp_hr/mesh/20250919132115-on-20250521125136-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "6988254daa7db4bd7b0c27572018e389d3800b35839a1b1d7e0b048cf09e02f7",
+   "y.tif": "c9dbbaf76c5856025c15e78ff31808ec92b92338bfa28a83cf47b4dfcfbaeda2",
+   "z.tif": "e26ba360319b5fdf6894f47a79f9aabd7823cc098a44e23bee3d0279cec7e0c6"
+  },
+  "canvas_zyx": [
+   31,
+   7240,
+   6560
+  ],
+  "label_z": 15,
+  "grid": [
+   362,
+   328
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9587324853158685,
+   "1": -0.004288606977246079
+  },
+  "orient_window": [
+   3712,
+   2944
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0009B",
+  "object": "PHerc0009B",
+  "object_dir": "0009B",
+  "segment": "20250919135433",
+  "segdir": "20250919135433-auto_grown_20250919065433578_inp_hr",
+  "scan": "20250521125136",
+  "voxel_um": 8.64,
+  "volume": "PHerc0009B/volumes/20250521125136-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0009B/segments/20250919135433-auto_grown_20250919065433578_inp_hr/surface-volumes/8.64um-1.2m-116keV-volume-20250521125136.zarr",
+  "mesh": "PHerc0009B/segments/20250919135433-auto_grown_20250919065433578_inp_hr/mesh/20250919135433-on-20250521125136-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "c27429eb27fb5056851ebf616dcf926c44101c57adfaf37dbc69efa5a29922f0",
+   "y.tif": "e1e5d800b4961919ea8f2532bc26f6cb897f9d2cece328827e1592035b97542f",
+   "z.tif": "23f8aa0e9c309747ec5b8c2cfa2704f696dc7ea3a90010d2b6b6b8ab00bc25f9"
+  },
+  "canvas_zyx": [
+   31,
+   7040,
+   6880
+  ],
+  "label_z": 15,
+  "grid": [
+   352,
+   344
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9599705618668861,
+   "1": 0.07924805262199322
+  },
+  "orient_window": [
+   3456,
+   2816
+  ],
+  "orient_n": 16384
+ },
+ {
+  "roll": "0009B",
+  "object": "PHerc0009B",
+  "object_dir": "0009B",
+  "segment": "20250919135915",
+  "segdir": "20250919135915-auto_grown_20250919065915092_inp_hr",
+  "scan": "20250521125136",
+  "voxel_um": 8.64,
+  "volume": "PHerc0009B/volumes/20250521125136-8.640um-1.2m-116keV-masked.zarr",
+  "surface_volume": "PHerc0009B/segments/20250919135915-auto_grown_20250919065915092_inp_hr/surface-volumes/8.64um-1.2m-116keV-volume-20250521125136.zarr",
+  "mesh": "PHerc0009B/segments/20250919135915-auto_grown_20250919065915092_inp_hr/mesh/20250919135915-on-20250521125136-8.64um.tifxyz/",
+  "mesh_sha256": {
+   "x.tif": "b6953bd77b2aedbb54470fea83930635a3b6cd664ddab11c6273ea758ffb2b30",
+   "y.tif": "5722a4362f60b79c7a4c9cdc31675808999d8f743d5d6ca5707e4c073ae07012",
+   "z.tif": "0a89d5ff500626552c392da081483200dbca0cb61613b3c1da5a6c99f0309a05"
+  },
+  "canvas_zyx": [
+   31,
+   6580,
+   5380
+  ],
+  "label_z": 15,
+  "grid": [
+   329,
+   269
+  ],
+  "scale": 0.05,
+  "shape_ok": true,
+  "sign": -1,
+  "orient_r": {
+   "-1": 0.9443905344743766,
+   "1": -0.051447043045802845
+  },
+  "orient_window": [
+   3712,
+   2944
+  ],
+  "orient_n": 16382
+ }
+]

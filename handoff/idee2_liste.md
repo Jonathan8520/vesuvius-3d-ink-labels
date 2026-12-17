@@ -400,3 +400,24 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
   argus-v3 est déjà un affinage de reader-v3 sur les mêmes étiquettes : si l'adapté ne le bat pas, le texte public
   doit le dire clairement. » Ajout reporté (règles 6, 7, 9, 10, tableau a) et commité avant la préparation des
   données ; (R) en cours, aucun résultat connu.
+- 17/12 : essai du seuil (i) (`handoff/idee2_data/threshold.json`) : sous 0,98 sur 4 cubes sur 4 pour 0172 et 3 sur 4
+  pour 0814, donc repli prévu à **0,95 pour tous les rouleaux**.
+- 17/12 : contrôle de l'enregistreur (règle 4, `check_recorder.py`) : 2 cubes de 0139 (68 et 142 feuilles), écart
+  maximal 1,2e-6 entre reader-v3 sur les tranches enregistrées et les logits de feuille du pont : **passé** (≤ 1e-5).
+- 17/12 : contrôle (1) de l'outil (`check_points_0841.py`) : `pts_0841.npz` = les points du script d'ericnyt (60 213,
+  même ordre, |Δzyx| ≤ 0,0005 voxel, étiquettes et groupes égaux, normales identiques et de même signe) : **passé**.
+- 17/12 : export (règle 4) : **129 cubes gardés** (0139 25, 0814 25, 0500P2 25, 0009B 25, 0172 16 = plafond de ses 4
+  segments, 0343P 13 après ses 148 candidats). Retraits (ii) : 0343P 88, 0500P2 48, 0009B 28, 0814 1, 0172 1 ; retraits
+  (i) : 0500P2 7, 0172 1. Sur les fragments, l'ombilic tombe souvent sur la mauvaise face (sens 0,00 à 0,15 pour les
+  retirés, ≥ 0,95 pour les gardés) : retraits prévus par la règle. Incidents : 5 processus tués par manque de mémoire
+  (3 exports en parallèle) ; chaque rouleau a repris à son cube en cours, refait à l'identique ; mémoire bornée par
+  blocs de lignes (même résultat). Journaux : `handoff/idee2_data/walk_*.jsonl.gz`, comptes `summary_b.json`.
+- 17/12 : **arrêt (b) passé** : 129 cubes sur 6 rouleaux, 3 550 tuiles du pont, 3 105 374 pixels d'encre et
+  18 300 071 sans encre (seuils : 100 cubes, 5 rouleaux, 10⁵ et 10⁵).
+- 17/12 : assemblage (`tools/idee2_pack.py`) : témoin 14 557 172 pixels étiquetés dont 2 249 329 d'encre (68 % de ceux du
+  pont : plusieurs pixels de feuille tombent sur un même pixel de canevas, et la tuile du témoin en coupe une partie) ;
+  rappel 1 120 tuiles (16 par segment). Contrôle visuel de 3 tuiles (pont, témoin, étiquettes) : cohérent. Manifeste
+  `handoff/idee2_data/manifest.json`, sha256 `c5f9a52bbf08309c37e42e677ff63992f8082e0499a53da644137e281a81430d`,
+  jeu privé `jonathan8520/encre3d-idee2-data` (13 Go). Assemblage relancé une fois (lenteur, sans effet sur le contenu).
+- 17/12 : contrôle (2) de l'outil : un premier essai a été tué par manque de mémoire après 1 cube de 0841 (écart 0,0
+  sur ce cube) ; refait seul ensuite (résultat au journal).

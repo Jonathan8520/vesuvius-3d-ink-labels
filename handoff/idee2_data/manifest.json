@@ -1,0 +1,20 @@
+{
+ "files": {
+  "bridge_slab.npy": "98170c55070de0072e7f65eb8c8cfe174ee26379dc1673d8209822c8d00a2c16",
+  "bridge_lab.npy": "f90f62d3f367919fbc91ebb86568c0c580b13ac929dafdb8fad0d60fe42fb46a",
+  "witness_img.npy": "d66553010b85596f377c0dd9d1c47c93b24a41fcba02c474e19bb56fbb131740",
+  "witness_lab.npy": "8bd5ad693bbac9e9c22c3667be6f50ee7a86f545ba650cabb399c7c6dc8274bc",
+  "replay_img.npy": "73176a205198534a31fd8fdd36c56b7ac437e1e336bcd00821d3a273ce31789b",
+  "replay_lab.npy": "706cb5f889d7db84ce408a409289ea921302aa4f244f1422ad80e1a4881dc4df",
+  "plan.npz": "106bbb07dfe0719b9be05f1db8adf68eb4e48fa3e80eb4e922b2e037a7ed0910",
+  "tiles.json": "0690ab942f28a7fb7f7402c6ac229f8ab9104440f5392d54fb54f34b3b996b40",
+  "replay.json": "87fa4ef00f86ae5e041085e530d107d4a983f553bbae413dbdf0042ca33b6a33"
+ },
+ "n_bridge": 3550,
+ "n_replay": 1120,
+ "steps": 3000,
+ "bridge_lab": 21405445,
+ "bridge_ink": 3105374,
+ "witness_lab": 14557172,
+ "witness_ink": 2249329
+}

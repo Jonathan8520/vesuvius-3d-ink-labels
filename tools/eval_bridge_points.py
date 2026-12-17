@@ -138,6 +138,8 @@ def run(a):
         raise SystemExit(f"a cube would read z up to {max_z_read} > zmax {a.zmax}: refused")
     si, sn = (int(v) for v in a.shard.split("/"))
     mine = [c for k, c in enumerate(cubes) if k % sn == si]
+    if a.max_cubes:
+        mine = mine[:a.max_cubes]   # checks only (rule 6, tool check 2): never used for scores
     infer = functools.partial(
         bd3.infer_multiaxis_poisson_crop_bridge_3d, voxel_um=a.voxel_um, umbilicus=umb, reader_models=[reader],
         foliation_step_vox=4.0, foliation_axes="auto", depth_offsets=(0.0,), leaf_batch_size=16,
@@ -243,6 +245,7 @@ if __name__ == "__main__":
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--threads", type=int, default=0)
     ap.add_argument("--dump-cubes", type=int, default=0)
+    ap.add_argument("--max-cubes", type=int, default=0)
     ap.add_argument("--cache-dir", default="bridge_cache")
     a = ap.parse_args()
     merge(a) if a.merge else run(a)
