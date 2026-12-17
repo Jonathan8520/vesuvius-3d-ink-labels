@@ -421,3 +421,10 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
   jeu privé `jonathan8520/encre3d-idee2-data` (13 Go). Assemblage relancé une fois (lenteur, sans effet sur le contenu).
 - 17/12 : contrôle (2) de l'outil : un premier essai a été tué par manque de mémoire après 1 cube de 0841 (écart 0,0
   sur ce cube) ; refait seul ensuite (résultat au journal).
+- 17/12 : contrôles (2) et (3) de l'outil (`handoff/checks/2026-12-17/tool_checks/`) : sur 3 cubes de 0841 et 3 de
+  1447, carte de l'outil (argus-v3) = appel direct avec les arguments de `_infer_stock` plus TTA, écart 0,0 ;
+  reader-v3 en fichier local = reader-v3 de la liste blanche, écart 0,0 : **passés**. Cubes actifs de dev (profil
+  −10 à +10) : 0841 170, 1447 447 ; plus grand z lu sur 1447 : 14 656 (< 16 198).
+- 17/12 : lecture de dev (règle 6) sur noyaux Kaggle CPU (`kaggle/eval_idee2_dev.py`, `kaggle/make_dev_kernels.py`) :
+  0841 en 2 fragments, 1447 en 3, un noyau par (ensemble, bras, fragment). Bras figé et argus-v3 lancés avant la fin
+  de l'entraînement (ils n'en dépendent pas) ; aucune sortie n'est ouverte avant que les 4 bras soient finis.

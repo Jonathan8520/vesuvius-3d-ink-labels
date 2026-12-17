@@ -1,0 +1,4 @@
+{'cube': [10944, 2688, 3264], 'max_abs_diff_local': 0.0}
+{'cube': [10944, 2688, 3456], 'max_abs_diff_local': 0.0}
+{'cube': [10944, 2688, 3648], 'max_abs_diff_local': 0.0}
+{"name": "1447", "arm": "argus", "cubes": [{"cube": [10944, 2688, 3264], "max_abs_diff_local": 0.0}, {"cube": [10944, 2688, 3456], "max_abs_diff_local": 0.0}, {"cube": [10944, 2688, 3648], "max_abs_diff_local": 0.0}], "pass": true}

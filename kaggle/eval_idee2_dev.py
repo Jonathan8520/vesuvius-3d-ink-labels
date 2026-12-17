@@ -65,3 +65,5 @@ with open(W / "run.log", "w") as log:
 (W / "summary.json").write_text(json.dumps({"repo_commit": REPO_COMMIT, "set": SET, "arm": ARM, "shard": SHARD,
                                             "returncode": rc, "elapsed_s": time.time() - t0, "cmd": cmd[2:]}, indent=1))
 subprocess.run(["rm", "-rf", str(W / "cache"), str(W / "ericnyt")])
+if src.startswith("hf:"):
+    wp.unlink()   # keep the kernel output small: only the shard sums, its json, the log and the summary

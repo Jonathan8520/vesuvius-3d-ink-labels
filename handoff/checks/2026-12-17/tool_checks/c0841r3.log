@@ -1,0 +1,2 @@
+{'cube': [12864, 2880, 3648], 'max_abs_diff_local': 0.0, 'max_abs_diff_whitelist': 0.0}
+{"name": "0841", "arm": "fige", "cubes": [{"cube": [12864, 2880, 3648], "max_abs_diff_local": 0.0, "max_abs_diff_whitelist": 0.0}], "pass": true}
