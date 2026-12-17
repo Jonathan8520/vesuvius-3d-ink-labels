@@ -1,0 +1,296 @@
+# Idée 2 : lecteur adapté aux ponts, liste de contrôle, règle de décision, journal (17/12/2026)
+
+Décision de Jonathan du 17/12 (citée dans `RULES.md`) : affiner reader-v3 (modèle 2D) sur les images qu'un pont sans
+maillage fabrique à l'intérieur d'un cube 256³, avec un bras témoin apparié, et en annexe l'épaisseur de tranche à
+déclarer au jury. Test unique : PHerc0306B w074, noté une seule fois à la fin. Les ponts publics notés sur 0306B ne
+sont que des points de comparaison ; le pont de Grudgeboy est hors du résultat principal ; le pont qui fabrique les
+images d'entraînement n'utilise aucun modèle ayant vu 0306B. Plus de modèle 3D natif appris sur un seul rouleau.
+
+Correspondance des numéros : idée 2 du projet = ton idée 1 du 16/12 (lecteur adapté) ; ton idée 2 (ponts publics)
+est gardée seulement comme points de comparaison (règle 7) ; idée 3 = ton idée 3 (épaisseur, annexe, règle 8).
+
+**État : brouillon commité le 17/12, avant la fin de (R) et avant tout compte de (b).** Les seuils de (R), du
+contrôle fp16, de (b) et des contrôles de l'outil sont figés par ce commit ; le feu vert de Jonathan fige le reste.
+Toute modification ultérieure est un amendement daté, avec sa raison, écrit avant de lire le résultat qu'il touche.
+Rien n'est lancé sur GPU ; aucun jeu Kaggle ni noyau envoyé.
+
+## Règle de décision
+
+1. **Pont (fixé).** `ericnyt/vesuvius-3d-recto-stos` au commit `c322b77` (MIT), code inchangé. Nos outils appellent
+   directement `bridge_distill_3d.infer_multiaxis_poisson_crop_bridge_3d`, comme le script PR #2877 d'ericnyt :
+   cubes 256³, pas 192, grille globale, feuilletage de Poisson tous les 4 voxels (`--stock-foliation-step 4.0` du
+   banc), axes `auto`, suppression des non-maxima r = 1,5 (défaut), une seule profondeur (`depth_offsets = 0`, le
+   réglage du 0,8117), lots de 16 feuilles. Deux seuls changements, par enveloppe : `tta_flips=True` partout (le pont
+   l'active seul sur CUDA et pas sur CPU ; le 0,8117 a été fait sur GPU, donc avec) et, sur T4 seulement, l'autocast
+   bf16 remplacé par fp16 (le T4 n'a pas de bf16). Jamais de modèle 3D : `stos_models=None` (vérifié par assert),
+   `load_frozen_3d_ink_checkpoint` jamais appelé, lanceur colab jamais utilisé (il charge seul
+   `checkpoints/stos-9um-v2-ensemble.json` ou `stos-9um-v1.pt`) ; ni carte de surface (`surface_m7_prob_dhw=None`)
+   ni table de CT (`cdf_lut_256=None`). Jamais `infer_crop_bridge_3d` ni `stream_bridge_volume_z_roi` (autres
+   défauts). Poids passés au chargeur d'ericnyt par chemin local, sha256 vérifié avant tout chargement : argus-v3
+   `2d887d2bffaadcefae1507bea269e04e1e79c47a6320cce6071d701b4089bbe3` (`ruiconte/argus-v3`, révision `dc8eaad`,
+   inchangée depuis le 17-18/11, donc le fichier du 0,8117 du 13/12) ; reader-v3
+   `ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a` (révision `aee1d64`).
+2. **Ombilics (CT seul).** Estimateur d'ericnyt (`UmbilicusCurve.estimate_from_volume_l3` : centre médian du premier
+   plan sur 9 coupes basse résolution), réécrit dans `handoff/checks/2026-12-17/estimate_umbilicus_zmax.py` pour
+   s'arrêter sous une limite en z (blocs entiers). Il redonne exactement les fichiers d'ericnyt pour 0841, 0139 et
+   0009B (écart 0,0 voxel). Fichiers (`handoff/checks/2026-12-17/umbilicus/`) : 0841 = fichier d'ericnyt (identique
+   au nôtre) ; **1447 = notre estimation au niveau 3, z < 16 198 seulement** (aucun bloc lu au-dessus de z 14 336) ;
+   le fichier d'ericnyt n'est pas utilisé : 3 de ses 9 coupes sont dans le tiers réservé (z 17 232, 19 792, 22 352).
+   **0306B = notre estimation sur le CT seul** (niveau 5, 9 coupes, aucune sortie de modèle). Rouleaux
+   d'entraînement : nos estimations (0139 et 0009B identiques à celles d'ericnyt). Écart entre notre 1447 et celui
+   d'ericnyt aux z des points (11 103 à 14 488) : 109 à 189 voxels sur le centre (plan yx, interpolation linéaire du
+   pont), axe du rouleau différent de 3 à 5° ; les nœuds de w058 et w060 sont à 440 à 1 700 voxels du centre
+   (médiane environ 1 100), direction radiale changée de 4,5° en médiane, 35° au plus. L'ombilic fixe le sens des
+   normales (recto) et l'axe du rouleau, donc l'orientation des feuilles et le choix des axes de feuilletage. L'ombilic
+   est toujours passé en fichier : ne sont jamais appelés `estimate_from_volume_l3`,
+   `load_pherc1447_public_eval_segments`, `harvest_teacher_distill_cubes`, ni aucun script de `colab_jobs` (ils
+   estimeraient l'ombilic de 1447 jusqu'à z ≈ 22 352).
+   **Contrôle de sens (CT et maillages seulement, avant (c) pour 0841 et 1447, avant le passage final pour 0306B) :**
+   sur les nœuds définis des maillages de test dans leurs fenêtres (0841 : 3 segments ; 1447 : w058, w060 ; 0306B :
+   maillage de Prodigle), la direction vers notre axe doit concorder avec la normale rentrante établie en 1b pour au
+   moins 90 % des nœuds. Échec : arrêt avant l'étape concernée, compte rendu à Jonathan.
+3. **Contrôle de reproduction (R), sur CPU.** Script d'ericnyt `scripts/run_pr2877_exact_benchmark.py` inchangé, via
+   `handoff/checks/2026-12-17/run_pr2877_tta.py` (`TTA=1`), `--reader-models argus-v3 --stock-foliation-step 4.0
+   --depth-offsets=0 --device cpu`, fp32. La moyenne des 3 segments de 0841 (AUC band-max, 60 213 points) doit
+   tomber dans **0,8117 ± 0,0100**. Une correction ne peut toucher que notre enveloppe ou l'environnement, jamais les
+   réglages de la règle 1 ; elle est datée et commitée, puis un second essai. Si le chiffre publié n'est pas
+   reproductible avec le code de `c322b77` : arrêt de l'idée 2, compte rendu à Jonathan avec notre chiffre ; aucun
+   réglage n'est changé pour retrouver 0,8117. **Contrôle fp16 (après le feu vert, sur T4) :** segment
+   `20260221022814`, AUC band-max de chaque bras qui ira sur 0306B en fp16, comparée à sa valeur CPU fp32 de dev ;
+   |écart| ≤ 0,005 pour chacun, sinon 0306B passe entièrement sur CPU.
+4. **Données d'entraînement (CPU, aucune nouvelle étiquette).**
+   - Rouleaux : les 70 segments de `domenicor046/reader-v2-labels` (0139 ×20, 0500P2 ×18, 0009B ×14, 0814 ×8,
+     0343P ×6, 0172 ×4), sur leurs scans natifs (0139 `20250728140407`, 0500P2 `20250820143440`, 0009B
+     `20250521125136`, 0814 `20250804134230`, 0343P `20250521134555`, 0172 `20241024131838`). Aucun n'est dans les
+     listes Grand Prix 2027 ni First Letters (`prizeEligibility.json` de villa `3f7e0de`, lu le 17/12) ; aucun
+     n'est 0306B, 0841 ou 1447.
+   - Maillage de chaque segment : dossier pris dans `surface_volume_s3` du manifeste (la colonne `segment` est
+     tronquée), fichier `<horodatage>-on-<scan>-<µm>.tifxyz` sans `-t2`. Contrôle : taille de la grille / échelle =
+     taille du canevas du manifeste, sinon le segment est retiré.
+   - Position 3D d'un pixel du canevas : point du maillage + ((n − 1)/2 − label_z) × normale sortante, n = nombre de
+     couches du canevas, label_z = n // 2 (−0,5 voxel pour 28 couches, 0 pour un nombre impair).
+   - Cubes candidats : cubes du treillis global (256³, pas 192, celui de l'évaluation) dont la partie centrale 192³
+     contient au moins 5 000 pixels supervisés d'un même segment, dont au moins 1 % d'encre ; chaque cube est
+     rattaché au segment qui y a le plus de pixels supervisés et n'apparaît qu'une fois.
+   - Contrôles par cube, sur tous les candidats avant le tirage : (i) CT lu par nous (trilinéaire) à la position de la
+     couche label_z, comparé à la couche label_z du volume de surface de l'équipe sur les pixels supervisés :
+     r ≥ 0,98 ; (ii) sens : la couche 0 des tranches du pont et la couche 0 du volume de l'équipe sont du même côté
+     de la feuille pour au moins 90 % des pixels de feuille étiquetés. Cube retiré sinon ; retraits comptés par
+     rouleau (0009B, 0343P et 0500P2, fragments, signalés à part). Le seuil (i) est d'abord essayé sur le CT seul,
+     sur un segment par rouleau ; s'il retire plus de la moitié des candidats d'un rouleau, il est amendé avant
+     l'export, jamais après.
+   - Tirage : par rouleau, candidats gardés triés par (segment, z, y, x), permutés par
+     `numpy.random.default_rng(0)`, pris dans cet ordre tant que leur segment a moins de 4 cubes, jusqu'à 25 par
+     rouleau (0172 : 16 au plus ; 0343P : 24 au plus), sans remise. La liste des cubes est commitée avant le feu vert.
+   - Images : le pont tourne sur chaque cube (règle 1, ombilic de la règle 2) avec un « lecteur » enregistreur :
+     `nn.Module` avec `input_depth = 17` et `total_stride = 32` (comme reader-v3, sinon le bourrage diffère), appelé
+     avec `tta_flips=False` (la TTA ne change que la lecture, pas les tranches), qui garde exactement ce que le pont
+     donne à lire (17 couches normalisées MAD, bourrage compris) et rend une sortie nulle. La position 3D de chaque
+     pixel (`pts_hw3`, `valid_hw`) est prise par un crochet sur `score_foliation_leaves_batched_25d`, sans changer
+     aucun calcul. Contrôle avant tout GPU, sur 2 cubes : reader-v3 appliqué aux tranches enregistrées redonne les
+     logits de feuille du pont avec reader-v3 à 1e-5 près.
+   - Étiquettes reprojetées : chaque pixel valide de feuille reçoit l'étiquette du pixel de canevas le plus proche en
+     3D, parmi les canevas de tous les segments de reader-v2-labels présents dans le cube, s'il est à 1,5 voxel au
+     plus ; encre si l'étiquette vaut 255, pas d'encre si le pixel est supervisé sans encre ; ignoré sinon (non
+     supervisé, trop loin, ce qui couvre les autres spires, ou deux canevas en désaccord).
+   - Tuiles du pont : une tuile de 256 px par feuille enregistrée, centrée sur le barycentre de ses pixels étiquetés
+     (bourrage par réflexion si la feuille est plus petite), gardée si elle a au moins 2 000 pixels étiquetés.
+   - **Arrêt (b), contrôle de quantité fixé avant de voir les comptes :** au moins 100 cubes gardés sur au moins
+     5 rouleaux, au moins 10⁵ pixels d'encre et 10⁵ pixels sans encre dans les tuiles du pont. Sinon arrêt avant tout
+     GPU. Seules les tuiles retenues sont stockées (taille au journal).
+5. **Entraînement (GPU T4, après le feu vert de Jonathan).**
+   - Départ : reader-v3 (sha256 ci-dessus), architecture `Local3DStem2DUNet` du chargeur d'ericnyt (celle que le pont
+     lit). Boucle écrite par nous (`kaggle/train_idee2.py`, à écrire ; le `train.py` de villa ne lit pas
+     directement les tranches du pont), testée sur CPU avant : à taux nul, sortie identique à reader-v3 (1e-6).
+   - Recette fixée : perte BCE (lissage 0,5) plus Dice (sans lissage) comme reader-v3, calculées seulement sur les
+     pixels étiquetés ; fp16 mixte ; SGD, élan 0,99, Nesterov (défauts de villa `3f7e0de`), décroissance des poids
+     3e-5, coupure du gradient à 1,0 ; 200 pas de montée puis cosinus jusqu'à 0. Réglages repris d'argus-v3 (affinage
+     public de reader-v3, meilleur lecteur dans le pont sur le banc interne d'ericnyt : 0,7115 contre 0,6875 pour
+     reader-v3) : tuiles 256 px, lot 8, taux 2,5e-4 (celui de 2 de ses 4 affinages ; les 2 autres à 5e-4). Choix à
+     nous, fixés d'avance : **3000 pas** (argus-v3 : 12 000 par affinage, puis moyenne de 4), seul le dernier pas est
+     gardé, graine 42, un seul affinage par bras, sans moyenne de poids ni EMA.
+   - Augmentations, identiques dans les deux bras (mêmes tirages) : rotations de 90° et retournement dans le plan,
+     gain ×[0,9 ; 1,1] et décalage [−0,1 ; +0,1] d'intensité ; jamais d'inversion de l'ordre des couches.
+   - **Lecteur adapté** : lot = 4 tuiles du pont + 4 tuiles de rappel. Rappel = rendus de maillage des 70 segments
+     (volumes de surface de l'équipe) : rouleau tiré au hasard uniforme parmi les 6, puis segment, puis position avec
+     au moins 10 % de pixels supervisés ; 17 couches centrées sur label_z, décalées au hasard de −2 à +2 (comme
+     reader-v3) ; normalisation MAD p1-p99 par tuile (comme reader-v3).
+   - **Témoin apparié** (rendus de maillage seulement) : même plan de lots, même graine, mêmes tuiles de rappel dans
+     le même ordre ; dans chaque lot, chaque tuile du pont est remplacée par la tuile de 256 px du volume de surface de
+     l'équipe qui porte les mêmes pixels étiquetés (centrée sur le barycentre, dans le canevas du segment majoritaire,
+     des pixels de canevas qui ont étiqueté la tuile du pont ; 17 couches centrées sur label_z, sans décalage ;
+     normalisation par tuile ; supervision limitée à ces mêmes pixels, mêmes valeurs). Ainsi adapté − témoin ne
+     diffère que par l'image (pont contre maillage), à étiquettes, régions et rappel égaux.
+   - Listes de tuiles et ordre des lots (augmentations comprises) écrits en fichiers ; sha256 au journal, vérifiés
+     par le noyau avant le premier pas. Poids sauvés en `{"model": état, "config": config de reader-v3}`, sans autre
+     clé (le chargeur d'ericnyt prend `ema_model` avant `model`). Après chaque entraînement : sha256 du fichier au
+     journal ; le fichier rechargé par le chargeur d'ericnyt est identique aux poids en mémoire et donne une sortie
+     différente de reader-v3 sur une feuille fixe.
+   - Échec d'un entraînement : plantage, perte non finie 100 pas de suite, ou poids non finis à la fin ; relance une
+     fois à l'identique ; manque de mémoire : lot coupé en parts (même lot effectif). Lecteur adapté en échec deux
+     fois : arrêt, 0306B non utilisé. Témoin seul en échec deux fois : (c) s'applique au lecteur adapté et, sur
+     0306B, la lecture « adaptation aux ponts » est exclue. Aucun point intermédiaire n'est jamais noté.
+6. **Développement, déjà regardés (barrière (c)).** PHerc0841 (banc PR #2877, `pts_0841.npz`, 60 213 points, sha256
+   `ab065ff1…`) et PHerc1447 w058 et w060 (`pts_1447.npz`, 443 292 points, z ≤ 14 488, sha256 `7081a02a…`). Bras :
+   pont + reader-v3 figé, pont + lecteur adapté, pont + témoin. Outil : `tools/eval_bridge_points.py` (cubes et
+   mélange du script d'ericnyt). Il écrit pour chaque bras un fichier au format de `compare_models.py` : `logits` =
+   9 lignes, décalages −4 à +4 dans l'ordre (ligne 4 = décalage 0), plus `ok`, `label`, `group`, `zyx` ; le profil
+   −10 à +10 va sous la clé `profile`. Il journalise le plus grand z de niveau 0 lu ; pour 1447, il s'arrête s'il
+   atteindrait 16 198. Mesure : AUC band-max, moyenne macro sur les segments. Écarts : `compare_models.py figé.npz
+   adapté.npz` (B − A = adapté − figé), blocs 64³, 2000 tirages, graine 0, ×100, non arrondi.
+   **On passe à 0306B seulement si (écart 0841 + écart 1447)/2 ≥ +0,50 et chaque écart ≥ −1,00.** Sinon arrêt,
+   0306B n'est pas utilisé et ces lecteurs ne le seront jamais.
+   - Contrôles de l'outil, avant (c) : (1) les points de `pts_0841.npz` sont ceux du script d'ericnyt
+     (`prepare_pr2877_pooled_queries` sur son cache) : même ordre, |Δzyx| ≤ 0,01 voxel au décalage 0, étiquettes et
+     groupes identiques, |n·n'| ≥ 0,999 (signe noté pour l'idée 3) ; échec : les points d'ericnyt servent pour 0841,
+     noté au journal. (2) Sur 3 cubes de 0841 et 3 de 1447, la carte 3D de l'outil (argus-v3, CPU) est identique à
+     celle de `_infer_stock` du script d'ericnyt (écart max ≤ 1e-6). (3) reader-v3 chargé depuis le fichier local
+     donne la même carte que reader-v3 de la liste blanche sur 1 cube. Échec : cause, correction datée, second
+     essai ; deux échecs : arrêt avant (c).
+   - Aussi calculés et publiés, sans effet sur la barrière : adapté − témoin ; les mêmes écarts avec des blocs 192³
+     (`--block 192`, car le pont normalise et feuillette par cube) ; fond proche de l'encre (points sans encre à
+     ≤ 8 px d'un point d'encre sur 0841, ≤ 4 px sur 1447, comme l'audit 1b) ; les trois lecteurs sur les rendus de
+     maillage (rendus et commande de `run_secondary_r3.sh`, `pts_0841_rc.npz`, `pts_1447_rc.npz`).
+   - Plantage d'une évaluation : relancée une fois à l'identique (mêmes poids, mêmes points) ; aucune sortie partielle
+     ouverte avant la fin de tous les bras ; deux plantages : arrêt, publié avec la cause.
+7. **Passage final unique sur 0306B w074** (si (c) le permet, et après le contrôle de sens de la règle 2) : points
+   `encre3d-0306b-points` (51 158 points dont 13 851 d'encre, sha256 `40793e5d…`, vérifié avant), scan
+   `20250521133212-8.640um`, ombilic de la règle 2.
+   - **Liste fermée des bras, dans cet ordre :** (1) pont + reader-v3 figé ; (2) pont + lecteur adapté ; (3) pont +
+     témoin ; (4) reader-v3 2D sur le rendu à 31 couches du maillage de Prodigle (plafond, règle 1 de 1b, noté au
+     pixel, pas en band-max) ; (5) pont + argus-v3 ; (6) pont de yuichi916 `3c3020c` ; (7) pont d'AmfixXx `3dfb434` ;
+     (8) pont de Grudgeboy `1d6c2bb`, à part, déclaré (son modèle de surface a vu 0306B). Tous tournent dans un seul
+     passage ; aucune sortie 0306B n'est ouverte avant la fin du dernier bras. Si le budget ou le temps ne couvre pas
+     toute la liste, elle est coupée par la fin avant le lancement (coupure notée au journal) ; aucun bras n'est
+     ajouté ensuite. Tout ce qui a tourné sur 0306B est publié.
+   - Lignée des ponts publics (6 à 8) : établie seulement à partir du code et des fichiers de configuration du
+     commit (recherche de texte sur les noms de rouleaux, de poids et de jeux), par un sous-agent qui ne rapporte que
+     la lignée ; ni README, ni résultats, ni images, ni journaux ouverts. Lignée impossible à établir ainsi : le pont
+     n'est pas lancé (noté au journal).
+   - **Critère fixé d'avance :** écart adapté − figé en AUC band-max (`compare_models.py figé.npz adapté.npz`,
+     blocs 64³, 2000 tirages, graine 0, points notés par les deux). **Positif** si l'intervalle à 95 % est
+     entièrement > 0, **négatif** s'il est entièrement < 0, sinon **non concluant**. Publié quelle que soit la classe.
+     Publié à côté, sans effet sur la classe : le même écart avec des blocs 192³ ; si la classe change, le texte le
+     dit dans la même phrase.
+   - **Lecture imposée :** « adaptation aux ponts » seulement si adapté − témoin a aussi un intervalle entièrement
+     > 0 ; si cet intervalle est entièrement < 0, on écrit que les images du pont nuisent par rapport à l'affinage sur
+     maillage seul ; sinon le gain éventuel se lit « affiner reader-v3 sur ces étiquettes aide dans le pont » (ce
+     qu'argus-v3 suggère déjà). Le témoin n'est jamais présenté comme résultat principal, même s'il fait mieux.
+     Jamais « preuve indépendante » : les étiquettes de w074 favorisent les lecteurs proches de reader-v3 (point d1).
+8. **Idée 3, en annexe (aucun calcul en plus).** Avec les profils de la règle 6 : convention s > 0 = vers le recto
+   (vers l'ombilic) pour tous les ensembles, le signe de chaque normale de point ramené à cette convention avant le
+   calcul. Pour chaque bras : AUC du maximum et de la moyenne sur [s − k, s + k], k = 0 à 6 voxels, maillage décalé
+   de s = −3 à +3. Sur 0841 et 1447 ; sur 0306B seulement dans le passage final, mêmes prédictions. Épaisseur
+   déclarée : plus petit k dont l'AUC (s = 0, maximum) est à 0,5 point au plus du meilleur k ≤ 6, en moyenne sur 0841
+   et 1447, pour le lecteur adapté (reader-v3 figé si (c) échoue), en voxels et en µm. Lecture imposée : avec la
+   suppression des non-maxima du pont (±1,5 voxel), la courbe mesure surtout l'écart entre le maillage et la feuille
+   du pont, pas l'épaisseur de l'encre ; c'est écrit à côté de la courbe.
+9. **Matériel et budget (d).** (R), dev et contrôles sur CPU fp32 (ce conteneur et noyaux Kaggle CPU en parallèle,
+   par fragments de cubes ; environ 120 s par cube et par bras avec TTA, mesuré ici ; dev ≈ 57 h de CPU en tout).
+   Le GPU ne sert qu'aux deux affinages (environ 1 à 2 h), au contrôle fp16 et à 0306B (environ 2,5 à 4 h pour les
+   bras 1 à 5). GPU : ≤ 8 h avant la remise à zéro hebdomadaire, ≤ 20 h en tout pour l'idée 2 ; au-delà, 0306B passe
+   sur CPU ((d) n'arrête que l'usage du GPU). Date : si le passage final n'est pas fini le 26/12, on publie avant le
+   28/12 ce qui est fini (comme un arrêt (d)) ; 0306B peut tourner ensuite, une seule fois, règle inchangée, puis
+   être publié.
+10. **Ce qui est publié dans chaque cas** (`docs/result_idee2.md` et brouillon #robots ; divulgation IA en tête ;
+    Jonathan poste lui-même) :
+    - dans tous les cas : chiffre de (R), contrôle fp16 s'il a eu lieu, comptes de (b), journaux, raison de tout
+      arrêt ;
+    - arrêt (R) ou (b) : rien d'autre n'est lancé ;
+    - arrêt (c) ou (d), ou entraînement échoué : les bras disponibles sur 0841 et 1447, écarts et intervalles (64³ et
+      192³), annexe idée 3 sur 0841 et 1447 ; 0306B inutilisé ;
+    - passage final : en plus, tout bras qui a tourné sur 0306B, avec ses AUC, l'écart principal et sa classe,
+      adapté − témoin, le plafond ;
+    - poids, code et listes (cubes avec coordonnées, tuiles, ordre des lots) publiés dès qu'un modèle a été entraîné.
+
+## a. Tableau « vu par » (sources lues le 17/12 sauf mention)
+
+| maillon | rôle | rouleaux vus à l'entraînement | source | 0306B ? |
+|---|---|---|---|---|
+| pont d'ericnyt `c322b77` (tenseur de structure, Poisson, tranches, suppression des non-maxima) | fabrique les images d'entraînement et lit à l'évaluation | aucun pour le chemin utilisé : formules fixes, seuls les poids du lecteur sont chargés (`load_whitelisted_25d_reader`). Le dépôt contient aussi une distillation 3D dont le corpus (`default_distill_8scroll_corpus`) inclut PHerc0306B, z 512 à 15 200 (ce qui couvre les points de test) : jamais chargée ni entraînée ici | `bridge_distill_3d.py` l. 186-280 (0306B l. 253), 664-970 ; `torch.load` seulement dans le chargeur de lecteurs, le modèle 3D figé, la distillation et l'entraînement stos, tous coupés (règle 1) | non pour le chemin utilisé ; **oui** pour la distillation, coupée |
+| ombilics | sens des normales, axe | aucun : centre du CT | `estimate_umbilicus_zmax.py`, identique aux fichiers d'ericnyt pour 0841, 0139, 0009B | non (CT de 0306B lu, rien d'appris) |
+| volumes CT « masked » de l'équipe | entrée | masque de l'équipe, méthode non documentée ici | S3 | sans objet (donnée d'entrée, la même pour tous) |
+| maillages tifxyz de l'équipe (70 segments) | placent les étiquettes en 3D | géométrie de 6 rouleaux ; outils de segmentation de l'équipe (modèles éventuels non documentés) | S3 `segments/<seg>/mesh/` | non (maillage) ; lecture qui a guidé : non documentée |
+| reader-v2-labels | étiquettes | 66 cartes du modèle 2 µm de l'équipe (0139, 0814, 0500P2, 0009B, 0343P), 4 cartes timesformer (0172) | fiche HF, `manifest.csv` (70 lignes, relu le 17/12) | non |
+| modèle 2 µm de l'équipe (`new_canon_autoresearch_recipe`) | a fait 66 cartes | non publié | fiche HF ; S3 : 0306B n'a que des scans de 8,64 µm | ne peut pas l'avoir lu à 2 µm ; entraînement non publié |
+| `timesformer_scroll5_july_retreat` | a fait 4 cartes (0172) | 0172 (initialisation non documentée ; poids de 2025, avant tout segment public de 0306B) | fiche HF, `manifest.csv` | non |
+| reader-v3 | poids de départ, bras figé | reader-v2 continué sur tuiles 256 puis 384, mêmes données (0139, 1667, Paris4, 0814, 0009B, 0343P, 0500P2, 0172) | `train_config.json` (`DomRusso2/reader-v3`, relu le 17/12) | non |
+| reader-v2, ink9um-dense, `scrollprize/ink_9um` | lignée de reader-v3 | voir 1b | `idee1_liste.md`, tableau a | non |
+| rappel (rendus de maillage) | données d'entraînement | 70 segments de reader-v2-labels | ce fichier | non |
+| argus-v3 | contrôle (R) et contrôles de l'outil sur 0841 et 1447 ; bras 5 sur 0306B | moyenne uniforme de 4 affinages de reader-v3, chacun sur 30 % des 70 segments ; le 4e aussi sur des rendus 2,4 µm de 0139, 1667, Paris4, 0814 convertis par un noyau ajusté sur 0814 ; jamais 0841 ni 1447 | fiche HF `ruiconte/argus-v3` (lue le 17/12), sha256 `2d887d2b…` | non (selon la fiche) |
+| lecteur adapté, témoin | bras | reader-v3 (8 rouleaux, voir sa ligne), puis affinage sur les 6 rouleaux de reader-v2-labels | ce fichier | non |
+| pont de Grudgeboy (`1d6c2bb`) | comparaison seulement (bras 8), hors résultat principal | son modèle de surface `atlas-mini-h-allowed` a été entraîné sur 1 629 fenêtres de 0306B, à 5,8 voxels des points de test | note privée du 17/12 (session du 16/12), à revérifier dans son code à `1d6c2bb` (règle 7) avant tout texte | **oui** |
+| ponts de yuichi916 (`3c3020c`) et AmfixXx (`3dfb434`) | comparaison seulement (bras 6, 7) | à établir par le code seul (règle 7) | | à établir |
+
+Exclus de toute la chaîne : la liste de 1b (modèles des Chen, dont `mix28` contient la surface w074 ; HercUeNet
+`d671acd` ; v8-in et dérivés, dont A-hn `Prodigle/pherc0306b-ink-ahn` ; TRACE v3B ; Studio ; nos poids ft846a et
+wise05), plus, pour l'idée 2 : modèles entraînés sur le jeu de vincentl065, `atlas-mini-h(-allowed)`, DINOVOL,
+ATLAS-15k, reader-v4 (non utilisé), et la distillation 3D d'ericnyt (voit 0306B).
+
+Contacts avec 0306B avant le passage final : ceux déclarés pour 1b (`idee1_liste.md` : étiquettes, maillage et rendus
+CT de w074, segment de l'équipe pour le sens des couches, étiquette à la main des Chen pour le recouvrement, contraste
+de reader-v3 sur w074 publié par vincentl065, 0,329 contre 0,000, lu). Pendant l'idée 2 : CT seul, pour l'ombilic
+(niveau 5, 9 coupes). Aucune carte ni prédiction ouverte.
+
+## b. Affirmations publiques prévues et leur source (chacune relue le jour du texte)
+
+- « Aucun maillon de la chaîne du lecteur adapté (poids de départ, étiquettes, images du pont, rappel) n'a vu 0306B,
+  selon les sources publiées » : tableau a, colonne source.
+- « Le pont fabrique ses images sans aucun modèle appris ; sa distillation 3D, qui a vu 0306B, n'est jamais
+  chargée » : code d'ericnyt à `c322b77` (règle 1, tableau a).
+- « Les rouleaux d'entraînement ne sont ni Grand Prix 2027 ni First Letters ; 1447 lu seulement sous z 16 198, ombilic
+  et cubes compris » : `prizeEligibility.json` de villa ; `max_l0_z_read` de l'ombilic et le plus grand z journalisé
+  par l'outil (règle 6).
+- « Notre reproduction du pont donne X sur le banc PR #2877 (ericnyt : 0,8117) » : sortie de (R).
+- Antériorité : argus-v3 (affinage de reader-v3 sur reader-v2-labels) ; pont d'ericnyt ; OneSheet (affinage de
+  reader-v3 publié le 16/12 ; « sans gain » selon Jonathan le 17/12 ; ses résultats ne sont pas ouverts par nous, car
+  ils portent sur w074) ; rien de publié sur un lecteur affiné sur les images d'un pont (vérifié par Jonathan le
+  17/12, à revérifier le jour du texte).
+
+## c. Chiffres et fichier d'où chacun est copié
+
+- 0,8117 et ses segments (0,8179 / 0,8380 / 0,7791 ; 163 cubes ; 13,5 s par cube sur L4) :
+  `eval/pr2877_pherc0841_exact.json` d'ericnyt à `c322b77` (0,81166 ; 0,81793 ; 0,83798 ; 0,77906).
+- 0,6875 et 0,7115 (pont + reader-v3, pont + argus-v3, banc interne à 2 segments) : README d'ericnyt à `c322b77`.
+- Ombilics : `handoff/checks/2026-12-17/umbilicus/*.json` et `run_umbilicus.log` ; écarts de 1447 : calcul refait par
+  un script à sauver dans `handoff/checks/2026-12-17/` avant tout texte.
+- 120 s par cube et par bras avec TTA (66 s sans) : journal de (R), ce conteneur.
+- Nombres de cubes (0841, 1447, 0306B) : sortie de l'outil (cubes actifs). Grudgeboy (1 629 fenêtres, 5,8 voxels),
+  décalage d'environ 7 px des étiquettes de reader-v2-labels, paires Duet à 12 à 56 voxels : venus de la note privée
+  du 17/12, source à retrouver et citer avant tout texte, sinon retirés.
+- Comptes des données, chiffres de dev et de 0306B : fichiers de sortie (noms au journal).
+
+## d. Ce qui peut rendre le résultat faux ou trompeur
+
+1. Le gain peut venir de l'affinage sur ces étiquettes, pas des images du pont (argus-v3 gagne déjà 2,4 points dans le
+   pont sur le banc interne d'ericnyt) : parade, le témoin apparié et la lecture imposée. Biais connus : 0841 et 1447
+   ont servi à ericnyt pour régler le pont (pas 4, profondeur 0, argus-v3) et à l'auteur de reader-v3 pour choisir
+   ses versions, donc les chiffres de dev sont optimistes pour tous les bras ; les étiquettes de w074 favorisent les
+   lecteurs proches de reader-v3, ce qui joue contre le lecteur adapté.
+2. Géométrie et étiquettes : feuille sur la mauvaise spire ; face lue à l'envers si l'ombilic est faux (0009B est un
+   fragment sans axe ; 0306B n'a pas de fichier d'ericnyt) ; pixels de feuille hors spire jamais supervisés ;
+   étiquettes de reader-v2-labels décalées (source à citer) ; normalisation par cube dans le pont, par tuile dans le
+   rappel. Parades : contrôles de sens par cube et d'ombilic par les maillages, tout publié, y compris un échec.
+3. Statistique et code : le fond de w074 est un anneau autour des traits (le test mesure la netteté des bords ; une
+   seule ligne de texte, intervalle large) ; les erreurs du pont sont liées à l'échelle du cube alors que le bootstrap
+   tire des blocs 64³ (blocs 192³ publiés à côté) ; outil contrôlé à l'identique contre le script d'ericnyt sur 0841
+   et 1447, poids rechargés contrôlés, 0306B noté une seule fois.
+
+## Journal
+
+- 17/12 : lecture de la passation. Pont d'ericnyt cloné à `c322b77` ; contrôle hors ligne du script PR #2877 passé
+  sur CPU (AUC synthétique 0,998). Constats : le 0,8117 est obtenu avec argus-v3 (pas reader-v3), sur GPU, donc avec
+  retournement horizontal (TTA) ; le lanceur colab charge seul un modèle 3D stos s'il en trouve un ; le pont accepte
+  une carte de surface optionnelle ; le dépôt distille un modèle 3D sur un corpus qui contient 0306B. Tous coupés ou
+  fixés par la règle 1.
+- 17/12 : ombilics estimés sur le CT seul (règle 2) ; estimateur contrôlé contre 3 fichiers d'ericnyt (écart 0,0).
+  Hygiène : le fichier d'ombilic 1447 d'ericnyt a été lu (coordonnées seulement, dont une partie vient du tiers
+  réservé ; aucun CT lu par nous au-dessus de z 14 336) ; il ne sert à rien d'autre qu'à la comparaison de la règle 2.
+- 17/12 : reproduction (R) lancée sur CPU (argus-v3, fp32, TTA), 163 cubes, commande de la règle 3, cache dans le
+  scratch du conteneur. Un premier essai sans TTA a été arrêté au cube 6, aucun chiffre vu. Le fichier argus-v3 du
+  cache a le bon sha256 (relu par une relecture).
+- 17/12 : première version relue deux fois de façon indépendante (sources et lignée ; relecture hostile de la règle) :
+  7 points bloquants et 32 autres, tous reportés ici (chiffres de l'ombilic 1447, réglages d'argus-v3, liste fermée
+  des bras 0306B, lignée des ponts publics par le code seul, témoin vraiment apparié, recette complète, contrôles de
+  sens, de l'outil et des poids, cas d'échec, budget, publication). Ce commit fige les seuils de (R), du contrôle
+  fp16, de (b) et des contrôles de l'outil, avant tout résultat.

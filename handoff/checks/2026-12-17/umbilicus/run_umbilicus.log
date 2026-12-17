@@ -1,0 +1,9 @@
+{"level": 5, "chunk_z": 128, "slz": 760, "slz_ok": 384, "n": 9, "max_l0_z_read": 12288, "zmax": 16198}
+{"level": 3, "chunk_z": 128, "slz": 3038, "slz_ok": 1920, "n": 9, "max_l0_z_read": 14336, "zmax": 16198}
+{"level": 5, "chunk_z": 128, "slz": 497, "slz_ok": 497, "n": 9, "max_l0_z_read": 16384, "zmax": 15898}
+{"level": 5, "chunk_z": 128, "slz": 606, "slz_ok": 606, "n": 9, "max_l0_z_read": 20480, "zmax": 19390}
+{"level": 5, "chunk_z": 128, "slz": 221, "slz_ok": 221, "n": 7, "max_l0_z_read": 8192, "zmax": 7057}
+{"level": 5, "chunk_z": 128, "slz": 300, "slz_ok": 300, "n": 9, "max_l0_z_read": 12288, "zmax": 9598}
+{"level": 5, "chunk_z": 128, "slz": 169, "slz_ok": 169, "n": 9, "max_l0_z_read": 8192, "zmax": 5398}
+{"level": 5, "chunk_z": 128, "slz": 657, "slz_ok": 657, "n": 9, "max_l0_z_read": 20480, "zmax": 21000}
+ALLDONE

@@ -1,5 +1,13 @@
 # État au 16/12/2026 (mis à jour l'après-midi)
 
+## 17/12 (idée 2)
+
+- Idée 2 démarrée (décision de Jonathan du 17/12) : liste `handoff/idee2_liste.md`, brouillon relu deux fois et
+  commité (seuils de (R), (b), fp16 et contrôles de l'outil figés). Ombilics sur le CT seul
+  (`handoff/checks/2026-12-17/umbilicus/`, 1447 sous z 16 198). Outil `tools/eval_bridge_points.py` (non testé sur
+  données réelles). Reproduction (R) du 0,8117 en cours sur CPU (scratch du conteneur, perdu avec lui : se refait par
+  la commande de la règle 3). Aucun GPU, aucun envoi Kaggle : attend le feu vert de Jonathan.
+
 ## Mis à jour le 16/12
 
 - Correction de lignée sur `main` (`7cbc711`) : les modèles des Chen derrière nos étiquettes 846A (corpus `mix28`,

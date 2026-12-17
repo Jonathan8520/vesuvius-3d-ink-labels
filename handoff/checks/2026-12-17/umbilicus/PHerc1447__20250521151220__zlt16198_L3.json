@@ -1,0 +1,185 @@
+{
+ "points_zyx": [
+  [
+   1235.5,
+   3827.5,
+   4227.5
+  ],
+  [
+   2843.5,
+   4771.5,
+   3523.5
+  ],
+  [
+   4451.5,
+   4771.5,
+   3515.5
+  ],
+  [
+   6067.5,
+   4451.5,
+   3523.5
+  ],
+  [
+   7675.5,
+   4011.5,
+   3779.5
+  ],
+  [
+   9283.5,
+   3891.5,
+   3843.5
+  ],
+  [
+   10899.5,
+   3491.5,
+   3827.5
+  ],
+  [
+   12507.5,
+   3427.5,
+   3923.5
+  ],
+  [
+   14123.5,
+   3315.5,
+   3947.5
+  ]
+ ],
+ "metadata": {
+  "volume_url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked.zarr",
+  "volume_shape_zyx": [
+   24297,
+   8343,
+   8343
+  ],
+  "coordinate_scale": 1.0,
+  "coordinate_level": 0,
+  "low_res_level": 3,
+  "low_res_chunk_z": 128,
+  "zmax_exclusive_l0": 16198,
+  "max_l0_z_read": 14336,
+  "method": "ericnyt UmbilicusCurve.estimate_from_volume_l3 rule (c322b77), z restricted to whole low-res chunks below zmax; CT only, no model output",
+  "estimator_source": "estimated_l3_centroid_zmax",
+  "samples": [
+   {
+    "z_low": 154,
+    "chunk_l0_z": [
+     1024,
+     2048
+    ],
+    "fg_px": 13772,
+    "zyx_l0": [
+     1235.5,
+     3827.5,
+     4227.5
+    ]
+   },
+   {
+    "z_low": 355,
+    "chunk_l0_z": [
+     2048,
+     3072
+    ],
+    "fg_px": 265106,
+    "zyx_l0": [
+     2843.5,
+     4819.5,
+     3331.5
+    ]
+   },
+   {
+    "z_low": 556,
+    "chunk_l0_z": [
+     4096,
+     5120
+    ],
+    "fg_px": 217764,
+    "zyx_l0": [
+     4451.5,
+     4771.5,
+     3523.5
+    ]
+   },
+   {
+    "z_low": 758,
+    "chunk_l0_z": [
+     5120,
+     6144
+    ],
+    "fg_px": 178380,
+    "zyx_l0": [
+     6067.5,
+     4451.5,
+     3515.5
+    ]
+   },
+   {
+    "z_low": 959,
+    "chunk_l0_z": [
+     7168,
+     8192
+    ],
+    "fg_px": 187360,
+    "zyx_l0": [
+     7675.5,
+     4011.5,
+     3843.5
+    ]
+   },
+   {
+    "z_low": 1160,
+    "chunk_l0_z": [
+     9216,
+     10240
+    ],
+    "fg_px": 189858,
+    "zyx_l0": [
+     9283.5,
+     3891.5,
+     3779.5
+    ]
+   },
+   {
+    "z_low": 1362,
+    "chunk_l0_z": [
+     10240,
+     11264
+    ],
+    "fg_px": 245171,
+    "zyx_l0": [
+     10899.5,
+     3491.5,
+     3923.5
+    ]
+   },
+   {
+    "z_low": 1563,
+    "chunk_l0_z": [
+     12288,
+     13312
+    ],
+    "fg_px": 217523,
+    "zyx_l0": [
+     12507.5,
+     3427.5,
+     3827.5
+    ]
+   },
+   {
+    "z_low": 1765,
+    "chunk_l0_z": [
+     13312,
+     14336
+    ],
+    "fg_px": 194171,
+    "zyx_l0": [
+     14123.5,
+     3315.5,
+     3947.5
+    ]
+   }
+  ],
+  "pr2912_exception": "Exception 1: umbilicus file supplied from outside the crop"
+ }
+}
