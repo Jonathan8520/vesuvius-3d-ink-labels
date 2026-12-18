@@ -460,3 +460,6 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
   Perte moyenne des 100 premiers et des 100 derniers pas : adapté 1,330 → 1,274, témoin 1,324 → 1,271 (relevé
   seulement, aucun choix n'en dépend). Journal et pertes : `results/idee2/train/`. GPU utilisé cette semaine pour
   l'idée 2 : environ 1 h 20.
+- 18/12 : demande de Jonathan (citée) : « Quand la barrière (c) est calculée, montre-moi ses chiffres et la décision
+  avant de lancer le passage final sur 0306B. » Donc : après (c), chiffres et décision montrés à Jonathan ; le passage
+  final 0306B (règle 7) ne démarre qu'avec son accord, même si (c) dit go.

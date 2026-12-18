@@ -14,7 +14,8 @@
   dans `devout/<noyau>/out/`), `local_runner.sh` (prend la queue de file, `--resume-dir`).
 - Ensuite : fusion par bras (`tools/eval_bridge_points.py --merge`, couverture exacte des cubes), contrôle fp16,
   barrière (c) (`tools/idee2_gate.py` → `handoff/idee2_data/gate_c.json`), annexe idée 3
-  (`tools/idee2_thickness.py`), puis 0306B seulement si go (`handoff/run/run_final_idee2_0306b.sh`).
+  (`tools/idee2_thickness.py`), puis montrer à Jonathan les chiffres de (c) et la décision ; 0306B seulement si go
+  ET avec son accord (`handoff/run/run_final_idee2_0306b.sh`).
 
 ## Mis à jour le 16/12
 
