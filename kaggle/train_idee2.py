@@ -32,6 +32,11 @@ ERICNYT_COMMIT = "c322b77"
 R3_SHA = "ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"
 MANIFEST_SHA = "@@MANIFEST_SHA@@"   # sha256 of the data manifest, noted in the journal before the kernel is pushed
 DATA = Path(os.environ.get("IDEE2_DATA", "/kaggle/input/encre3d-idee2-data"))
+if not (DATA / "manifest.json").exists():   # Kaggle mount layouts vary: find the folder that holds plan.npz
+    import glob
+    _c = sorted({str(Path(p).parent) for p in glob.glob("/kaggle/input/**/plan.npz", recursive=True)})
+    assert len(_c) == 1, f"data folder not found: {_c}"
+    DATA = Path(_c[0])
 W = Path(os.environ.get("IDEE2_OUT", "/kaggle/working"))
 STEPS = int(os.environ.get("IDEE2_STEPS", "3000"))
 LR = float(os.environ.get("IDEE2_LR", "2.5e-4"))
