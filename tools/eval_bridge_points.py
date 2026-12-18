@@ -152,6 +152,12 @@ def run(a):
     t0 = time.time()
     for ci, (z0, y0, x0, idx) in enumerate(mine, 1):
         tc = time.time()
+        rf = Path(a.resume_dir) / f"{a.name}__{a.arm}__{z0}_{y0}_{x0}.npy" if a.resume_dir else None
+        if rf is not None and rf.exists():   # resume: this cube's sampled values, kept bit for bit
+            v, w = np.load(rf)
+            num[idx] += w * v
+            den[idx] += w
+            continue
         z1, y1, x1 = min(shape[0], z0 + a.crop), min(shape[1], y0 + a.crop), min(shape[2], x0 + a.crop)
         cube = np.asarray(vol.read_padded_cube(z0, y0, x0, a.crop)[: z1 - z0, : y1 - y0, : x1 - x0], np.uint8)
         sd, sh, sw = cube.shape
@@ -170,6 +176,10 @@ def run(a):
         v = ndimage.map_coordinates(res.prob_dhw, np.vstack([lz, ly, lx]), order=1, mode="nearest")
         num[idx] += w * v.astype(np.float64)
         den[idx] += w
+        if rf is not None:
+            rf.parent.mkdir(parents=True, exist_ok=True)
+            np.save(rf.with_suffix(".tmp.npy"), np.stack([v.astype(np.float64), w]))
+            rf.with_suffix(".tmp.npy").rename(rf)
         secs.append(time.time() - tc)
         if ci % 5 == 0 or ci == len(mine):
             print(f"[{a.name}/{a.arm} shard {a.shard}] cube {ci}/{len(mine)} mean {np.mean(secs):.1f}s "
@@ -250,6 +260,7 @@ if __name__ == "__main__":
     ap.add_argument("--threads", type=int, default=0)
     ap.add_argument("--dump-cubes", type=int, default=0)
     ap.add_argument("--max-cubes", type=int, default=0)
+    ap.add_argument("--resume-dir", default=None, help="keep each cube's sampled values to resume after a crash")
     ap.add_argument("--cache-dir", default="bridge_cache")
     a = ap.parse_args()
     merge(a) if a.merge else run(a)

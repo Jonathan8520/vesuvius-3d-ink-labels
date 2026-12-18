@@ -447,3 +447,8 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
   (publié 0,8117 ; écart −0,0005 ; tolérance ±0,0100) ; segments 0,81766 / 0,83681 / 0,77915 (publiés 0,8179 /
   0,8380 / 0,7791) ; au point 0,74991 (publié 0,7503). Calcul repris une fois après un redémarrage du conteneur (145
   cubes relus depuis le cache, au bit près, puis 18 calculés). Fichiers : `handoff/checks/2026-12-17/R/`.
+- 18/12, 08 h 45 UTC : noyau d'entraînement T4 `jonathan8520/encre3d-idee2-train` envoyé (version 1 ;
+  `kaggle/train_idee2.py` avec `REPO_COMMIT` = `0dda751592b54879af52186ca35b3ecc66f11e47` et le sha256 du manifeste
+  `c5f9a52b…` ; adapté puis témoin, 3000 pas chacun). L'outil d'évaluation peut reprendre cube par cube
+  (`--resume-dir`, valeurs gardées au bit près, testé : sommes identiques) pour les fragments de dev faits dans ce
+  conteneur.
