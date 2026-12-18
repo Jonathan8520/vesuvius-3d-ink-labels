@@ -1,0 +1,4 @@
+. /tmp/claude-0/s/152533235159/scratchpad/venv/bin/activate
+cd /tmp/claude-0/s/152533235159/scratchpad/runs/repro0841
+until ERICNYT=/tmp/claude-0/s/152533235159/scratchpad/ext/ericnyt TTA=1 CUBE_CACHE=/tmp/claude-0/s/152533235159/scratchpad/runs/repro0841/cube_cache python -I /home/user/vesuvius-3d-ink-labels/handoff/checks/2026-12-17/run_pr2877_tta.py --reader-models argus-v3 --stock-foliation-step 4.0 --depth-offsets=0 --device cpu --cache-dir /tmp/claude-0/s/152533235159/scratchpad/runs/cache --out /tmp/claude-0/s/152533235159/scratchpad/runs/repro0841/pr2877_cpu_fp32_tta_local.json --out-md /tmp/claude-0/s/152533235159/scratchpad/runs/repro0841/pr2877_cpu_fp32_tta_local.md >> run_r_resumable.log 2>&1; do echo "retry $(date -u +%H:%M)" >> run_r_resumable.log; sleep 10; done
+echo R_DONE >> run_r_resumable.log

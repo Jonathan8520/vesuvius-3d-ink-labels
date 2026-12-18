@@ -1,0 +1,285 @@
+[wrapper] tta_flips=True fp16_swap=0 cuda=False cube_cache=/tmp/claude-0/s/152533235159/scratchpad/runs/repro0841/cube_cache
+[pr2877-bench] Preparing exact PR #2877 PHerc0841 60,213-point query set on cpu | arms=['stock']
+[pr2877-bench] [stock] 163 active global-grid 256^3 cubes covering 541917 query points
+[pr2877-bench] [stock] cube 1/163 | mean 129.61s/cube | ETA 349.9m
+[pr2877-bench] [stock] cube 2/163 | mean 128.08s/cube | ETA 343.7m
+[pr2877-bench] [stock] cube 3/163 | mean 127.41s/cube | ETA 339.7m
+[pr2877-bench] [stock] cube 4/163 | mean 126.69s/cube | ETA 335.7m
+[pr2877-bench] [stock] cube 5/163 | mean 127.35s/cube | ETA 335.4m
+[pr2877-bench] [stock] cube 6/163 | mean 126.51s/cube | ETA 331.0m
+[pr2877-bench] [stock] cube 7/163 | mean 127.27s/cube | ETA 330.9m
+[pr2877-bench] [stock] cube 8/163 | mean 137.32s/cube | ETA 354.8m
+[pr2877-bench] [stock] cube 9/163 | mean 136.31s/cube | ETA 349.9m
+[pr2877-bench] [stock] cube 10/163 | mean 134.90s/cube | ETA 344.0m
+[pr2877-bench] [stock] cube 11/163 | mean 134.31s/cube | ETA 340.3m
+[pr2877-bench] [stock] cube 12/163 | mean 133.23s/cube | ETA 335.3m
+[pr2877-bench] [stock] cube 13/163 | mean 132.63s/cube | ETA 331.6m
+[pr2877-bench] [stock] cube 14/163 | mean 132.10s/cube | ETA 328.1m
+[pr2877-bench] [stock] cube 15/163 | mean 132.00s/cube | ETA 325.6m
+[pr2877-bench] [stock] cube 16/163 | mean 131.20s/cube | ETA 321.5m
+[pr2877-bench] [stock] cube 17/163 | mean 131.01s/cube | ETA 318.8m
+[pr2877-bench] [stock] cube 18/163 | mean 130.86s/cube | ETA 316.3m
+[pr2877-bench] [stock] cube 19/163 | mean 130.98s/cube | ETA 314.4m
+[pr2877-bench] [stock] cube 20/163 | mean 130.59s/cube | ETA 311.2m
+[pr2877-bench] [stock] cube 21/163 | mean 134.88s/cube | ETA 319.2m
+[pr2877-bench] [stock] cube 22/163 | mean 134.32s/cube | ETA 315.6m
+[pr2877-bench] [stock] cube 23/163 | mean 138.09s/cube | ETA 322.2m
+[pr2877-bench] [stock] cube 24/163 | mean 137.18s/cube | ETA 317.8m
+[pr2877-bench] [stock] cube 25/163 | mean 139.69s/cube | ETA 321.3m
+[pr2877-bench] [stock] cube 26/163 | mean 139.15s/cube | ETA 317.7m
+[pr2877-bench] [stock] cube 27/163 | mean 141.98s/cube | ETA 321.8m
+[pr2877-bench] [stock] cube 28/163 | mean 144.21s/cube | ETA 324.5m
+[pr2877-bench] [stock] cube 29/163 | mean 143.18s/cube | ETA 319.8m
+[pr2877-bench] [stock] cube 30/163 | mean 142.20s/cube | ETA 315.2m
+[pr2877-bench] [stock] cube 31/163 | mean 143.84s/cube | ETA 316.5m
+[pr2877-bench] [stock] cube 32/163 | mean 144.61s/cube | ETA 315.7m
+[pr2877-bench] [stock] cube 33/163 | mean 145.93s/cube | ETA 316.2m
+[pr2877-bench] [stock] cube 34/163 | mean 147.09s/cube | ETA 316.2m
+[pr2877-bench] [stock] cube 35/163 | mean 148.75s/cube | ETA 317.3m
+[pr2877-bench] [stock] cube 36/163 | mean 149.51s/cube | ETA 316.5m
+[pr2877-bench] [stock] cube 37/163 | mean 150.82s/cube | ETA 316.7m
+[pr2877-bench] [stock] cube 38/163 | mean 151.91s/cube | ETA 316.5m
+[pr2877-bench] [stock] cube 39/163 | mean 152.90s/cube | ETA 316.0m
+[pr2877-bench] [stock] cube 40/163 | mean 151.78s/cube | ETA 311.2m
+[pr2877-bench] [stock] cube 41/163 | mean 150.79s/cube | ETA 306.6m
+[pr2877-bench] [stock] cube 42/163 | mean 149.92s/cube | ETA 302.3m
+[pr2877-bench] [stock] cube 43/163 | mean 149.14s/cube | ETA 298.3m
+[pr2877-bench] [stock] cube 44/163 | mean 148.50s/cube | ETA 294.5m
+[pr2877-bench] [stock] cube 45/163 | mean 149.64s/cube | ETA 294.3m
+[pr2877-bench] [stock] cube 46/163 | mean 148.73s/cube | ETA 290.0m
+[pr2877-bench] [stock] cube 47/163 | mean 149.42s/cube | ETA 288.9m
+[pr2877-bench] [stock] cube 48/163 | mean 150.17s/cube | ETA 287.8m
+[pr2877-bench] [stock] cube 49/163 | mean 149.39s/cube | ETA 283.8m
+[pr2877-bench] [stock] cube 50/163 | mean 150.11s/cube | ETA 282.7m
+[pr2877-bench] [stock] cube 51/163 | mean 150.89s/cube | ETA 281.7m
+[pr2877-bench] [stock] cube 52/163 | mean 150.19s/cube | ETA 277.8m
+[pr2877-bench] [stock] cube 53/163 | mean 149.61s/cube | ETA 274.3m
+[pr2877-bench] [stock] cube 54/163 | mean 149.06s/cube | ETA 270.8m
+[pr2877-bench] [stock] cube 55/163 | mean 150.48s/cube | ETA 270.9m
+[pr2877-bench] [stock] cube 56/163 | mean 151.83s/cube | ETA 270.8m
+[pr2877-bench] [stock] cube 57/163 | mean 151.35s/cube | ETA 267.4m
+[pr2877-bench] [stock] cube 58/163 | mean 150.88s/cube | ETA 264.0m
+[pr2877-bench] [stock] cube 59/163 | mean 150.45s/cube | ETA 260.8m
+[pr2877-bench] [stock] cube 60/163 | mean 149.95s/cube | ETA 257.4m
+[pr2877-bench] [stock] cube 61/163 | mean 149.48s/cube | ETA 254.1m
+[pr2877-bench] [stock] cube 62/163 | mean 148.92s/cube | ETA 250.7m
+[pr2877-bench] [stock] cube 63/163 | mean 148.40s/cube | ETA 247.3m
+[pr2877-bench] [stock] cube 64/163 | mean 149.17s/cube | ETA 246.1m
+[pr2877-bench] [stock] cube 65/163 | mean 150.03s/cube | ETA 245.0m
+[pr2877-bench] [stock] cube 66/163 | mean 150.79s/cube | ETA 243.8m
+[pr2877-bench] [stock] cube 67/163 | mean 151.45s/cube | ETA 242.3m
+[pr2877-bench] [stock] cube 68/163 | mean 152.14s/cube | ETA 240.9m
+[pr2877-bench] [stock] cube 69/163 | mean 153.02s/cube | ETA 239.7m
+[pr2877-bench] [stock] cube 70/163 | mean 153.87s/cube | ETA 238.5m
+[pr2877-bench] [stock] cube 71/163 | mean 153.42s/cube | ETA 235.2m
+[pr2877-bench] [stock] cube 72/163 | mean 153.23s/cube | ETA 232.4m
+[pr2877-bench] [stock] cube 73/163 | mean 152.99s/cube | ETA 229.5m
+[pr2877-bench] [stock] cube 74/163 | mean 154.31s/cube | ETA 228.9m
+[pr2877-bench] [stock] cube 75/163 | mean 153.87s/cube | ETA 225.7m
+[pr2877-bench] [stock] cube 76/163 | mean 153.60s/cube | ETA 222.7m
+[pr2877-bench] [stock] cube 77/163 | mean 153.23s/cube | ETA 219.6m
+[pr2877-bench] [stock] cube 78/163 | mean 152.95s/cube | ETA 216.7m
+[pr2877-bench] [stock] cube 79/163 | mean 152.82s/cube | ETA 213.9m
+[pr2877-bench] [stock] cube 80/163 | mean 152.71s/cube | ETA 211.2m
+[pr2877-bench] [stock] cube 81/163 | mean 153.45s/cube | ETA 209.7m
+[pr2877-bench] [stock] cube 82/163 | mean 153.12s/cube | ETA 206.7m
+[pr2877-bench] [stock] cube 83/163 | mean 153.00s/cube | ETA 204.0m
+[pr2877-bench] [stock] cube 84/163 | mean 153.59s/cube | ETA 202.2m
+[pr2877-bench] [stock] cube 85/163 | mean 154.60s/cube | ETA 201.0m
+[pr2877-bench] [stock] cube 86/163 | mean 155.73s/cube | ETA 199.8m
+[pr2877-bench] [stock] cube 87/163 | mean 156.57s/cube | ETA 198.3m
+[pr2877-bench] [stock] cube 88/163 | mean 157.85s/cube | ETA 197.3m
+[pr2877-bench] [stock] cube 89/163 | mean 159.10s/cube | ETA 196.2m
+[pr2877-bench] [stock] cube 90/163 | mean 160.30s/cube | ETA 195.0m
+[pr2877-bench] [stock] cube 91/163 | mean 160.84s/cube | ETA 193.0m
+[pr2877-bench] [stock] cube 92/163 | mean 161.57s/cube | ETA 191.2m
+[pr2877-bench] [stock] cube 93/163 | mean 162.25s/cube | ETA 189.3m
+[pr2877-bench] [stock] cube 94/163 | mean 162.64s/cube | ETA 187.0m
+[pr2877-bench] [stock] cube 95/163 | mean 162.20s/cube | ETA 183.8m
+[pr2877-bench] [stock] cube 96/163 | mean 161.90s/cube | ETA 180.8m
+[pr2877-bench] [stock] cube 97/163 | mean 162.46s/cube | ETA 178.7m
+[pr2877-bench] [stock] cube 98/163 | mean 163.19s/cube | ETA 176.8m
+[pr2877-bench] [stock] cube 99/163 | mean 162.78s/cube | ETA 173.6m
+[pr2877-bench] [stock] cube 100/163 | mean 162.46s/cube | ETA 170.6m
+[pr2877-bench] [stock] cube 101/163 | mean 162.15s/cube | ETA 167.6m
+[pr2877-bench] [stock] cube 102/163 | mean 161.85s/cube | ETA 164.5m
+[pr2877-bench] [stock] cube 103/163 | mean 161.64s/cube | ETA 161.6m
+[pr2877-bench] [stock] cube 104/163 | mean 161.46s/cube | ETA 158.8m
+[pr2877-bench] [stock] cube 105/163 | mean 161.13s/cube | ETA 155.8m
+[pr2877-bench] [stock] cube 106/163 | mean 160.88s/cube | ETA 152.8m
+[pr2877-bench] [stock] cube 107/163 | mean 160.62s/cube | ETA 149.9m
+[pr2877-bench] [stock] cube 108/163 | mean 160.35s/cube | ETA 147.0m
+[pr2877-bench] [stock] cube 109/163 | mean 160.20s/cube | ETA 144.2m
+[pr2877-bench] [stock] cube 110/163 | mean 160.91s/cube | ETA 142.1m
+[pr2877-bench] [stock] cube 111/163 | mean 161.76s/cube | ETA 140.2m
+[pr2877-bench] [stock] cube 112/163 | mean 161.61s/cube | ETA 137.4m
+[pr2877-bench] [stock] cube 113/163 | mean 162.30s/cube | ETA 135.3m
+[pr2877-bench] [stock] cube 114/163 | mean 162.32s/cube | ETA 132.6m
+[pr2877-bench] [stock] cube 115/163 | mean 162.24s/cube | ETA 129.8m
+[pr2877-bench] [stock] cube 116/163 | mean 162.29s/cube | ETA 127.1m
+[pr2877-bench] [stock] cube 117/163 | mean 163.10s/cube | ETA 125.0m
+[pr2877-bench] [stock] cube 118/163 | mean 162.92s/cube | ETA 122.2m
+[pr2877-bench] [stock] cube 119/163 | mean 162.78s/cube | ETA 119.4m
+[pr2877-bench] [stock] cube 120/163 | mean 162.54s/cube | ETA 116.5m
+[pr2877-bench] [stock] cube 121/163 | mean 162.36s/cube | ETA 113.7m
+[pr2877-bench] [stock] cube 122/163 | mean 162.26s/cube | ETA 110.9m
+[pr2877-bench] [stock] cube 123/163 | mean 162.00s/cube | ETA 108.0m
+[pr2877-bench] [stock] cube 124/163 | mean 161.86s/cube | ETA 105.2m
+[pr2877-bench] [stock] cube 125/163 | mean 161.72s/cube | ETA 102.4m
+[pr2877-bench] [stock] cube 126/163 | mean 161.68s/cube | ETA 99.7m
+[pr2877-bench] [stock] cube 127/163 | mean 161.52s/cube | ETA 96.9m
+[pr2877-bench] [stock] cube 128/163 | mean 161.96s/cube | ETA 94.5m
+[pr2877-bench] [stock] cube 129/163 | mean 162.43s/cube | ETA 92.0m
+[pr2877-bench] [stock] cube 130/163 | mean 162.13s/cube | ETA 89.2m
+[pr2877-bench] [stock] cube 131/163 | mean 161.95s/cube | ETA 86.4m
+[pr2877-bench] [stock] cube 132/163 | mean 161.67s/cube | ETA 83.5m
+[pr2877-bench] [stock] cube 133/163 | mean 162.14s/cube | ETA 81.1m
+[pr2877-bench] [stock] cube 134/163 | mean 161.96s/cube | ETA 78.3m
+[pr2877-bench] [stock] cube 135/163 | mean 161.76s/cube | ETA 75.5m
+[pr2877-bench] [stock] cube 136/163 | mean 162.22s/cube | ETA 73.0m
+[pr2877-bench] [stock] cube 137/163 | mean 162.17s/cube | ETA 70.3m
+[pr2877-bench] [stock] cube 138/163 | mean 161.95s/cube | ETA 67.5m
+[pr2877-bench] [stock] cube 139/163 | mean 161.75s/cube | ETA 64.7m
+[pr2877-bench] [stock] cube 140/163 | mean 161.51s/cube | ETA 61.9m
+[pr2877-bench] [stock] cube 141/163 | mean 161.25s/cube | ETA 59.1m
+[pr2877-bench] [stock] cube 142/163 | mean 160.97s/cube | ETA 56.3m
+[pr2877-bench] [stock] cube 143/163 | mean 161.19s/cube | ETA 53.7m
+[pr2877-bench] [stock] cube 144/163 | mean 161.40s/cube | ETA 51.1m
+[pr2877-bench] [stock] cube 145/163 | mean 161.79s/cube | ETA 48.5m
+[wrapper] tta_flips=True fp16_swap=0 cuda=False cube_cache=/tmp/claude-0/s/152533235159/scratchpad/runs/repro0841/cube_cache
+[pr2877-bench] Preparing exact PR #2877 PHerc0841 60,213-point query set on cpu | arms=['stock']
+[pr2877-bench] [stock] 163 active global-grid 256^3 cubes covering 541917 query points
+[pr2877-bench] [stock] cube 16/163 | mean 1.97s/cube | ETA 4.8m
+[pr2877-bench] [stock] cube 33/163 | mean 1.92s/cube | ETA 4.2m
+[pr2877-bench] [stock] cube 52/163 | mean 1.83s/cube | ETA 3.4m
+[pr2877-bench] [stock] cube 69/163 | mean 1.83s/cube | ETA 2.9m
+[pr2877-bench] [stock] cube 86/163 | mean 1.82s/cube | ETA 2.3m
+[pr2877-bench] [stock] cube 103/163 | mean 1.82s/cube | ETA 1.8m
+[pr2877-bench] [stock] cube 123/163 | mean 1.78s/cube | ETA 1.2m
+[pr2877-bench] [stock] cube 142/163 | mean 1.76s/cube | ETA 0.6m
+[pr2877-bench] [stock] cube 146/163 | mean 3.19s/cube | ETA 0.9m
+[pr2877-bench] [stock] cube 147/163 | mean 3.89s/cube | ETA 1.0m
+[pr2877-bench] [stock] cube 148/163 | mean 4.66s/cube | ETA 1.2m
+[pr2877-bench] [stock] cube 149/163 | mean 5.45s/cube | ETA 1.3m
+[pr2877-bench] [stock] cube 150/163 | mean 6.64s/cube | ETA 1.4m
+[pr2877-bench] [stock] cube 151/163 | mean 7.75s/cube | ETA 1.5m
+[pr2877-bench] [stock] cube 152/163 | mean 8.90s/cube | ETA 1.6m
+[pr2877-bench] [stock] cube 153/163 | mean 10.11s/cube | ETA 1.7m
+[pr2877-bench] [stock] cube 154/163 | mean 11.43s/cube | ETA 1.7m
+[pr2877-bench] [stock] cube 155/163 | mean 12.11s/cube | ETA 1.6m
+[pr2877-bench] [stock] cube 156/163 | mean 12.87s/cube | ETA 1.5m
+[pr2877-bench] [stock] cube 157/163 | mean 14.03s/cube | ETA 1.4m
+[pr2877-bench] [stock] cube 158/163 | mean 14.92s/cube | ETA 1.2m
+[pr2877-bench] [stock] cube 159/163 | mean 16.00s/cube | ETA 1.1m
+[pr2877-bench] [stock] cube 160/163 | mean 16.90s/cube | ETA 0.8m
+[pr2877-bench] [stock] cube 161/163 | mean 17.90s/cube | ETA 0.6m
+[pr2877-bench] [stock] cube 162/163 | mean 18.95s/cube | ETA 0.3m
+[pr2877-bench] [stock] cube 163/163 | mean 19.96s/cube | ETA 0.0m
+{
+  "report_stem": "pr2877_cpu_fp32_tta_local",
+  "protocol": "ScrollPrize/villa PR #2877 exact PHerc0841 9.366um surface_benchmark (60,213 pts, 3 segments)",
+  "generated_utc": "2026-12-18T08:31:31.736228+00:00",
+  "device": "cpu",
+  "config": {
+    "arms": [
+      "stock"
+    ],
+    "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr",
+    "umbilicus_json": "/tmp/claude-0/s/152533235159/scratchpad/ext/ericnyt/configs/umbilicus/PHerc0841__20250821151531.json",
+    "readers_loaded": [
+      "argus-v3"
+    ],
+    "reader_weights": null,
+    "readers_skipped": [],
+    "stock_foliation_step": 4.0,
+    "foliation_axes": "auto",
+    "depth_offsets": [
+      0.0
+    ],
+    "leaf_batch_size": 16,
+    "crop_side": 256,
+    "crop_stride": 192,
+    "global_grid": true
+  },
+  "arms": {
+    "stock": {
+      "total_points": 60213,
+      "mean_at_point_auc": 0.74991,
+      "mean_band_max_auc": 0.81121,
+      "official_stos_9p366um_mean": {
+        "at_point": 0.55,
+        "band_max": 0.546,
+        "reader_v3_render": 0.875
+      },
+      "delta_band_max_vs_stos": 0.2652,
+      "segments": {
+        "20260220213127-w00": {
+          "points": 30905,
+          "ink_fraction": 0.24048,
+          "9.366um_at_point": 0.69856,
+          "9.366um_band_max": 0.81766,
+          "pr2877_stos_band_max": 0.495,
+          "pr2877_reader_v3_render": 0.914,
+          "delta_vs_stos": 0.3227,
+          "per_offset_auc": {
+            "-4": 0.6034,
+            "-3": 0.6297,
+            "-2": 0.6529,
+            "-1": 0.677,
+            "0": 0.6986,
+            "1": 0.7018,
+            "2": 0.6894,
+            "3": 0.6657,
+            "4": 0.6258
+          }
+        },
+        "20260220214732-auto_grown_20260220144552896": {
+          "points": 18750,
+          "ink_fraction": 0.32608,
+          "9.366um_at_point": 0.78862,
+          "9.366um_band_max": 0.83681,
+          "pr2877_stos_band_max": 0.55,
+          "pr2877_reader_v3_render": 0.879,
+          "delta_vs_stos": 0.2868,
+          "per_offset_auc": {
+            "-4": 0.7076,
+            "-3": 0.7466,
+            "-2": 0.7696,
+            "-1": 0.7837,
+            "0": 0.7886,
+            "1": 0.7821,
+            "2": 0.7645,
+            "3": 0.7263,
+            "4": 0.6577
+          }
+        },
+        "20260221022814-auto_grown_20260220174252405": {
+          "points": 10558,
+          "ink_fraction": 0.23631,
+          "9.366um_at_point": 0.76254,
+          "9.366um_band_max": 0.77915,
+          "pr2877_stos_band_max": 0.592,
+          "pr2877_reader_v3_render": 0.83,
+          "delta_vs_stos": 0.1872,
+          "per_offset_auc": {
+            "-4": 0.6764,
+            "-3": 0.7081,
+            "-2": 0.7326,
+            "-1": 0.7498,
+            "0": 0.7625,
+            "1": 0.7682,
+            "2": 0.7628,
+            "3": 0.7451,
+            "4": 0.7166
+          }
+        }
+      },
+      "runtime": {
+        "active_cubes": 163,
+        "elapsed_sec": 3253.8,
+        "mean_cube_sec": 19.962
+      }
+    }
+  }
+}
+R_DONE

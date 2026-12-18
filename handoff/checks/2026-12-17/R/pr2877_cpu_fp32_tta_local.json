@@ -1,0 +1,107 @@
+{
+  "report_stem": "pr2877_cpu_fp32_tta_local",
+  "protocol": "ScrollPrize/villa PR #2877 exact PHerc0841 9.366um surface_benchmark (60,213 pts, 3 segments)",
+  "generated_utc": "2026-12-18T08:31:31.736228+00:00",
+  "device": "cpu",
+  "config": {
+    "arms": [
+      "stock"
+    ],
+    "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr",
+    "umbilicus_json": "/tmp/claude-0/s/152533235159/scratchpad/ext/ericnyt/configs/umbilicus/PHerc0841__20250821151531.json",
+    "readers_loaded": [
+      "argus-v3"
+    ],
+    "reader_weights": null,
+    "readers_skipped": [],
+    "stock_foliation_step": 4.0,
+    "foliation_axes": "auto",
+    "depth_offsets": [
+      0.0
+    ],
+    "leaf_batch_size": 16,
+    "crop_side": 256,
+    "crop_stride": 192,
+    "global_grid": true
+  },
+  "arms": {
+    "stock": {
+      "total_points": 60213,
+      "mean_at_point_auc": 0.74991,
+      "mean_band_max_auc": 0.81121,
+      "official_stos_9p366um_mean": {
+        "at_point": 0.55,
+        "band_max": 0.546,
+        "reader_v3_render": 0.875
+      },
+      "delta_band_max_vs_stos": 0.2652,
+      "segments": {
+        "20260220213127-w00": {
+          "points": 30905,
+          "ink_fraction": 0.24048,
+          "9.366um_at_point": 0.69856,
+          "9.366um_band_max": 0.81766,
+          "pr2877_stos_band_max": 0.495,
+          "pr2877_reader_v3_render": 0.914,
+          "delta_vs_stos": 0.3227,
+          "per_offset_auc": {
+            "-4": 0.6034,
+            "-3": 0.6297,
+            "-2": 0.6529,
+            "-1": 0.677,
+            "0": 0.6986,
+            "1": 0.7018,
+            "2": 0.6894,
+            "3": 0.6657,
+            "4": 0.6258
+          }
+        },
+        "20260220214732-auto_grown_20260220144552896": {
+          "points": 18750,
+          "ink_fraction": 0.32608,
+          "9.366um_at_point": 0.78862,
+          "9.366um_band_max": 0.83681,
+          "pr2877_stos_band_max": 0.55,
+          "pr2877_reader_v3_render": 0.879,
+          "delta_vs_stos": 0.2868,
+          "per_offset_auc": {
+            "-4": 0.7076,
+            "-3": 0.7466,
+            "-2": 0.7696,
+            "-1": 0.7837,
+            "0": 0.7886,
+            "1": 0.7821,
+            "2": 0.7645,
+            "3": 0.7263,
+            "4": 0.6577
+          }
+        },
+        "20260221022814-auto_grown_20260220174252405": {
+          "points": 10558,
+          "ink_fraction": 0.23631,
+          "9.366um_at_point": 0.76254,
+          "9.366um_band_max": 0.77915,
+          "pr2877_stos_band_max": 0.592,
+          "pr2877_reader_v3_render": 0.83,
+          "delta_vs_stos": 0.1872,
+          "per_offset_auc": {
+            "-4": 0.6764,
+            "-3": 0.7081,
+            "-2": 0.7326,
+            "-1": 0.7498,
+            "0": 0.7625,
+            "1": 0.7682,
+            "2": 0.7628,
+            "3": 0.7451,
+            "4": 0.7166
+          }
+        }
+      },
+      "runtime": {
+        "active_cubes": 163,
+        "elapsed_sec": 3253.8,
+        "mean_cube_sec": 19.962
+      }
+    }
+  }
+}

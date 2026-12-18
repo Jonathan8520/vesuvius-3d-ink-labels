@@ -443,3 +443,7 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
   L'enveloppe `run_pr2877_tta.py` garde maintenant, avec `CUBE_CACHE`, la carte de chaque cube (float32 compressé,
   relue au bit près) pour reprendre après un arrêt ; le calcul est inchangé. (R) relancé depuis le début, dans une
   boucle de reprise.
+- 18/12, 08 h 40 UTC : **(R) passé**. Banc PR #2877, argus-v3, fp32 sur CPU, TTA : moyenne band-max **0,81121**
+  (publié 0,8117 ; écart −0,0005 ; tolérance ±0,0100) ; segments 0,81766 / 0,83681 / 0,77915 (publiés 0,8179 /
+  0,8380 / 0,7791) ; au point 0,74991 (publié 0,7503). Calcul repris une fois après un redémarrage du conteneur (145
+  cubes relus depuis le cache, au bit près, puis 18 calculés). Fichiers : `handoff/checks/2026-12-17/R/`.
