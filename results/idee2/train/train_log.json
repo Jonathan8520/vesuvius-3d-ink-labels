@@ -1,0 +1,54 @@
+{
+ "repo_commit": "0dda751592b54879af52186ca35b3ecc66f11e47",
+ "data_sha256": {
+  "bridge_slab.npy": "98170c55070de0072e7f65eb8c8cfe174ee26379dc1673d8209822c8d00a2c16",
+  "bridge_lab.npy": "f90f62d3f367919fbc91ebb86568c0c580b13ac929dafdb8fad0d60fe42fb46a",
+  "witness_img.npy": "d66553010b85596f377c0dd9d1c47c93b24a41fcba02c474e19bb56fbb131740",
+  "witness_lab.npy": "8bd5ad693bbac9e9c22c3667be6f50ee7a86f545ba650cabb399c7c6dc8274bc",
+  "replay_img.npy": "73176a205198534a31fd8fdd36c56b7ac437e1e336bcd00821d3a273ce31789b",
+  "replay_lab.npy": "706cb5f889d7db84ce408a409289ea921302aa4f244f1422ad80e1a4881dc4df",
+  "plan.npz": "106bbb07dfe0719b9be05f1db8adf68eb4e48fa3e80eb4e922b2e037a7ed0910",
+  "tiles.json": "0690ab942f28a7fb7f7402c6ac229f8ab9104440f5392d54fb54f34b3b996b40",
+  "replay.json": "87fa4ef00f86ae5e041085e530d107d4a983f553bbae413dbdf0042ca33b6a33"
+ },
+ "torch": "2.11.0+cu130",
+ "gpu": "Tesla T4",
+ "steps": 3000,
+ "lr": 0.00025,
+ "arms": [
+  "adapte",
+  "temoin"
+ ],
+ "adapte": {
+  "arm": "adapte",
+  "steps": 3000,
+  "sha256": "8d575598b285af35625514b9716fc972037683a3146d0fbe2974063afe0f28d7",
+  "reload_identical": true,
+  "max_abs_diff_vs_r3": 1.3548136949539185,
+  "seconds": 2074.2452228069305,
+  "final_loss": [
+   2999,
+   1.3647212982177734,
+   0.6226641535758972,
+   0.7420570850372314,
+   7.867987376897201e-11
+  ],
+  "attempt": 1
+ },
+ "temoin": {
+  "arm": "temoin",
+  "steps": 3000,
+  "sha256": "989d5b83ad2c584efe30ecba8e1e54437394eac6b200a7ae71828f093a74af25",
+  "reload_identical": true,
+  "max_abs_diff_vs_r3": 0.6851485967636108,
+  "seconds": 2469.9860439300537,
+  "final_loss": [
+   2999,
+   1.365281105041504,
+   0.6224008202552795,
+   0.7428803443908691,
+   7.867987376897201e-11
+  ],
+  "attempt": 1
+ }
+}

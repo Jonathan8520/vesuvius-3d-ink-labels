@@ -452,3 +452,11 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
   `c5f9a52b…` ; adapté puis témoin, 3000 pas chacun). L'outil d'évaluation peut reprendre cube par cube
   (`--resume-dir`, valeurs gardées au bit près, testé : sommes identiques) pour les fragments de dev faits dans ce
   conteneur.
+- 18/12, 09 h 50 UTC : entraînement fini (T4, 4 642 s de session ; adapté 2 074 s, témoin 2 470 s ; 3000 pas chacun,
+  premier essai, aucun échec). Contrôles intégrés passés : poids rechargés à l'identique par le chargeur d'ericnyt,
+  sortie différente de reader-v3 (écart maximal 1,35 et 0,69 sur une tuile fixe). sha256 : adapté
+  `8d575598b285af35625514b9716fc972037683a3146d0fbe2974063afe0f28d7`, témoin
+  `989d5b83ad2c584efe30ecba8e1e54437394eac6b200a7ae71828f093a74af25` (`handoff/idee2_data/train_sha.json`).
+  Perte moyenne des 100 premiers et des 100 derniers pas : adapté 1,330 → 1,274, témoin 1,324 → 1,271 (relevé
+  seulement, aucun choix n'en dépend). Journal et pertes : `results/idee2/train/`. GPU utilisé cette semaine pour
+  l'idée 2 : environ 1 h 20.
