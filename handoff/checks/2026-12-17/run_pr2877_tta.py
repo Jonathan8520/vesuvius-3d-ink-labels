@@ -14,6 +14,25 @@ from recto_stos import bridge_distill_3d as bd3  # noqa: E402
 
 tta = os.environ.get("TTA", "1") == "1"
 bd3.infer_multiaxis_poisson_crop_bridge_3d = functools.partial(bd3.infer_multiaxis_poisson_crop_bridge_3d, tta_flips=tta)
+# CUBE_CACHE=<dir>: keep each cube's probability map (float32, compressed) so that a killed run resumes where it
+# stopped; a cached cube is read back bit for bit. The benchmark only uses res.prob_dhw.
+cache = os.environ.get("CUBE_CACHE")
+if cache:
+    import types
+    import numpy as np
+    Path(cache).mkdir(parents=True, exist_ok=True)
+    _bridge = bd3.infer_multiaxis_poisson_crop_bridge_3d
+
+    def _cached(ct_u8_dhw, *, crop_origin_zyx, **kw):
+        f = Path(cache) / ("cube_%d_%d_%d_%dx%dx%d.npz" % (*crop_origin_zyx, *np.shape(ct_u8_dhw)))
+        if f.exists():
+            return types.SimpleNamespace(prob_dhw=np.load(f)["prob_dhw"])
+        res = _bridge(ct_u8_dhw, crop_origin_zyx=crop_origin_zyx, **kw)
+        tmp = f.with_suffix(".tmp.npz")
+        np.savez_compressed(tmp, prob_dhw=np.asarray(res.prob_dhw, np.float32))
+        tmp.rename(f)
+        return res
+    bd3.infer_multiaxis_poisson_crop_bridge_3d = _cached
 if os.environ.get("FP16", "0") == "1":
     _ac = torch.autocast
 
@@ -22,6 +41,7 @@ if os.environ.get("FP16", "0") == "1":
             k["dtype"] = torch.float16
         return _ac(*a, **k)
     torch.autocast = _autocast_fp16
-print(f"[wrapper] tta_flips={tta} fp16_swap={os.environ.get('FP16', '0')} cuda={torch.cuda.is_available()}", flush=True)
+print(f"[wrapper] tta_flips={tta} fp16_swap={os.environ.get('FP16', '0')} cuda={torch.cuda.is_available()} "
+      f"cube_cache={cache}", flush=True)
 sys.argv = [str(root / "scripts" / "run_pr2877_exact_benchmark.py")] + sys.argv[1:]
 runpy.run_path(sys.argv[0], run_name="__main__")

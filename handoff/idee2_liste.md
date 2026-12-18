@@ -439,3 +439,7 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
   de Kaggle ; le fragment figé 2/3 de 1447, fait dans ce conteneur (149 cubes, 126 s par cube), couvre exactement les
   fragments 2/6 et 5/6 ; la fusion vérifie maintenant que chaque cube est couvert une fois et une seule. Le noyau argus
   1447 0/3, lancé avant le constat, a été supprimé sans sortie lue.
+- 18/12, 01 h UTC : le conteneur a redémarré et a tué l'essai local de (R) au cube 146 sur 163 (aucun chiffre produit).
+  L'enveloppe `run_pr2877_tta.py` garde maintenant, avec `CUBE_CACHE`, la carte de chaque cube (float32 compressé,
+  relue au bit près) pour reprendre après un arrêt ; le calcul est inchangé. (R) relancé depuis le début, dans une
+  boucle de reprise.
