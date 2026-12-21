@@ -1,0 +1,96 @@
+# Idea 2: a 2D ink reader fine-tuned on the images of a mesh-free 3D bridge (draft, results pending)
+
+AI disclosure: run and written by Claude (Anthropic) via Claude Code, directed by Jonathan8520. Model output; treat it
+as a proposal to verify. Draft of 2026-12-21: the method below is final; the results sections are still empty.
+
+## In one paragraph
+
+A "bridge" reads ink inside a single CT cube of 256³ voxels without any mesh: it estimates sheet-following leaves from
+the CT alone and lets a 2D surface reader read them. We asked whether the 2D reader gets better inside such a bridge
+if it is fine-tuned on the bridge's own leaf images instead of mesh renders. We fine-tuned reader-v3 on bridge leaves
+of 6 permitted scrolls (existing labels reprojected, no new label), with a matched witness fine-tuned on mesh renders
+of the same regions and labels. The rule, the gate and the single held-out test (PHerc0306B w074) were committed
+before training. [Results: to be filled after gate (c).]
+
+## What was done
+
+- **Bridge:** `ericnyt/vesuvius-3d-recto-stos` at `c322b77` (MIT), code unchanged, called with the settings of its
+  published PR #2877 benchmark (256³ cubes, stride 192, global grid, Poisson foliation every 4 voxels, axes `auto`,
+  normal NMS radius 1.5, depth offset 0, 16 leaves per batch). Two changes only, through a wrapper: horizontal-flip TTA
+  forced on everywhere the bridge reads (the bridge turns it on by itself only on CUDA, and the published 0.8117 was
+  computed on a GPU), and fp16 instead of bf16 autocast on the T4. No 3D model is ever loaded. The bridge's
+  repository also distils a 3D model on a corpus that includes PHerc0306B; it is never loaded or trained here.
+- **Reproduction check (R), before any GPU:** the bridge with argus-v3, in fp32 on CPU, on the PR #2877 PHerc0841
+  benchmark (60,213 points), had to land within 0.8117 ± 0.0100. It gave **0.81121** (segments 0.81766 / 0.83681 /
+  0.77915, published 0.8179 / 0.8380 / 0.7791). Files: `handoff/checks/2026-12-17/R/`.
+- **Umbilicus (sheet orientation), CT only:** ericnyt's estimator, rewritten to stop below a z limit; it reproduces
+  his shipped files exactly (0841, 0139, 0009B). For PHerc1447, only CT below z 16,198 was read (no chunk above
+  z 14,336); ericnyt's 1447 file, which uses slices of the reserved top third, is not used. For PHerc0306B: CT only,
+  no model output.
+- **Training data (no new label):**
+  - the 70 segments of `domenicor046/reader-v2-labels` on their native scans: PHerc0139, 0500P2, 0009B, 0814, 0343P
+    and 0172, none of them in the Grand Prize 2027 or First Letters lists, none of them 0306B, 0841 or 1447;
+  - lattice cubes holding at least 5,000 supervised canvas pixels with at least 1 % ink, drawn at random (seed 0),
+    at most 4 per segment and 25 per scroll, each kept only if (i) our CT matches the team's surface volume at the
+    label layer (r ≥ 0.95, a fallback fixed in advance) and (ii) the bridge reads the sheet from the same side as the
+    team's layer order on at least 90 % of the labelled leaf pixels: **129 cubes** on the 6 scrolls (fragments lose
+    many cubes to check (ii), as expected when the umbilicus of a fragment is not a true scroll axis);
+  - the bridge is run on each cube with a recording reader that keeps exactly what the bridge gives its reader
+    (checked: reader-v3 on the recorded slabs reproduces the bridge's leaf logits within 1.2e-6); each leaf pixel takes
+    the label of the nearest canvas pixel within 1.5 voxels, otherwise it is ignored;
+  - **3,550 tiles** of 256 px, 3,105,374 ink pixels and 18,300,071 no-ink pixels.
+- **Training (one T4 session, 1.3 h):** reader-v3 (`domenicor046/reader-v3`, sha256 `ea405417…`), its own loss
+  (BCE with label smoothing 0.5 plus Dice), fp16, SGD (momentum 0.99, Nesterov), learning rate 2.5e-4 (argus-v3's),
+  batch 8, 3,000 steps fixed in advance, last step kept.
+  - **Adapted reader:** each batch has 4 bridge tiles and 4 replay tiles (mesh renders of the same 70 segments).
+  - **Matched witness:** the same batch plan and the same replay tiles; each bridge tile is replaced by the mesh-render
+    tile that carries the same labelled pixels (14,557,172 labelled pixels, 2,249,329 ink: several leaf pixels can fall
+    on one canvas pixel). The adapted − witness difference is therefore mostly the image (bridge leaf against mesh
+    render), at equal regions and replay.
+- **Development scoring:** the bridge with each reader at the registered points of PHerc0841 (PR #2877, 60,213
+  points) and PHerc1447 (w058 and w060, 443,292 points, below z 16,198), band-max AUC over offsets −4…+4 voxels along
+  the mesh normal (as PR #2877 and Lift9), macro over segments, ×100; paired 64³ block bootstrap (2000 draws, seed 0),
+  with 192³ blocks shown beside. The scoring tool was checked against ericnyt's script (same points, identical maps).
+  Both scrolls had been looked at in our earlier work: they are development sets, not tests.
+
+## Rule fixed before training
+
+The full rule, its amendments (all made before the results they touch) and the journal are in
+`handoff/idee2_liste.md`. Key points:
+
+- **Gate (c):** go to PHerc0306B only if (gain 0841 + gain 1447)/2 ≥ +0.50 and each gain ≥ −1.00, gain = adapted −
+  frozen reader-v3 inside the bridge, 64³ blocks.
+- **Single final test, PHerc0306B w074** (51,158 points), only if the gate passes: closed list of arms run in one pass.
+  Main result: adapted − frozen; positive, negative or inconclusive by its 95 % interval.
+- **Declared secondary results:** adapted − witness ("adaptation to bridges" may be claimed only if this interval is
+  above 0 too), and **adapted − argus-v3**: argus-v3 is already a public fine-tune of reader-v3 on the same labels, so
+  if the adapted reader does not beat it, the text says so wherever a gain is mentioned.
+
+## Results
+
+[Development table (4 arms × 2 scrolls), gate (c) numbers and decision: to be filled.]
+
+## What was seen by what (lineage)
+
+According to published sources, no link in the chain of the adapted reader (start weights, labels, bridge images,
+replay) saw PHerc0306B; the training of the team's 2 µm model that made 66 of the 70 label maps is not published, but
+0306B has no 2 µm scan. The bridge's own 3D distillation, whose corpus includes 0306B, is never loaded. Table and
+sources: `handoff/idee2_liste.md`, section a. On PHerc0306B we have opened no model map or prediction.
+
+## What could make this wrong or misleading
+
+1. A gain may come from fine-tuning on these labels rather than from the bridge images (argus-v3 already gains in the
+   bridge): hence the matched witness and the argus-v3 comparison. The bridge settings were chosen by its author on
+   PHerc0841 and PHerc1447, so development numbers are optimistic for every arm.
+2. Geometry and labels: a leaf can follow the wrong sheet; reader-v2-labels are model maps aligned to within 30 px;
+   leaf pixels away from the labelled sheet are never supervised; normalisation is per cube in the bridge and per tile
+   in the replay.
+3. Statistics: bridge errors are correlated at the cube scale while the main bootstrap draws 64³ blocks (192³ shown
+   beside).
+
+## Files and reproduction
+
+- Data: `tools/idee2_data.py`, `tools/idee2_pack.py`, lists and logs in `handoff/idee2_data/`.
+- Training: `kaggle/train_idee2.py` (private Kaggle kernel `jonathan8520/encre3d-idee2-train`), logs in
+  `results/idee2/train/`, weight hashes in `handoff/idee2_data/train_sha.json`.
+- Scoring: `tools/eval_bridge_points.py`, `kaggle/eval_idee2_dev.py`, gate `tools/idee2_gate.py`.
