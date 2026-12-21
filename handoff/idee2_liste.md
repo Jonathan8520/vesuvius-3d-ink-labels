@@ -476,3 +476,26 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
   (0841) et −0,69 [−1,52 ; +0,08] (1447) : le lecteur adapté ne bat argus-v3 sur aucun des deux. Contrôle fp16
   (segment `20260221022814`) passé pour les 4 bras (écarts −0,01 à +0,39 point, tolérance 0,5 ;
   `handoff/idee2_data/fp16_check.json`). Passage final 0306B en attente de l'accord de Jonathan (sa demande du 18/12).
+- 21/12 : **feu vert de Jonathan pour le passage unique sur 0306B** (cité) : « Feu vert pour le passage unique sur
+  0306B, mais sur CPU fp32, dans les mêmes conditions que le dev et la barrière (c). Raison : sur le segment de
+  contrôle, le fp16 donne +0,39 point à l'adapté contre −0,01 au figé, ce qui gonflerait l'écart principal d'environ
+  0,4. C'est plus strict que la règle 3 : note-le au journal et commite avant de lancer. Fragments en parallèle
+  (noyaux Kaggle CPU et conteneur), aucune AUC calculée avant que tous les bras soient complets. »
+  Donc : 0306B en **CPU fp32**, même outil et mêmes réglages que le dev (TTA, profil −10 à +10), bien que le contrôle
+  fp16 ait passé (amendement plus strict que la règle 3, fait avant toute sortie sur 0306B).
+- 21/12 : **contrôle de sens de la règle 2, fait en retard pour 0841 et 1447** (la règle le voulait avant (c) ; oubli de
+  ma part, vu en relisant la règle avant 0306B) et à temps pour 0306B. CT, maillages et points seulement : part des
+  points dont la normale va vers notre axe, par segment : 0841 0,0002 / 0,0000 / 0,0000 ; 1447 0,0003 / 0,0002 ;
+  0306B 1,0000. Les maillages de 0841 et 1447 ont la normale sortante et celui de Prodigle la normale rentrante (1b) :
+  la direction vers notre axe concorde avec la normale rentrante pour plus de 99,97 % des points partout. **Passé.**
+- 21/12 : **liste des bras de 0306B coupée avant le lancement**, dans l'ordre fixé par la règle 7 : bras 8, 7 et 6
+  (ponts publics : lignée non établie par leur code, aucune commande commitée), puis bras 4 (reader-v3 2D sur le
+  maillage de Prodigle : la source de ce maillage n'est pas notée dans le dépôt, et le retrouver demande de rouvrir un
+  dépôt qui contient des sorties de modèles sur 0306B). Restent les bras 1 (figé), 2 (adapté), 3 (témoin) et 5
+  (argus-v3), que la règle ne coupe jamais. Le plafond reader-v3 sur maillage n'est donc pas donné.
+- 21/12 : exécution : `tools/eval_bridge_points.py` sur `pts_0306B_w074.npz` (sha256 `40793e5d…`, 51 158 points),
+  volume `20250521133212-8.640um`, ombilic `PHerc0306B__20250521133212.json` (CT seul), `--zmax 15898`, 114 cubes
+  actifs, 2 fragments par bras ; noyaux Kaggle CPU `jonathan8520/encre3d-idee2-final-0306b-<bras>-<i>of2`
+  (`kaggle/eval_idee2_dev.py`) et ce conteneur (`--resume-dir`) ; fusion à couverture exacte ; puis les comparaisons
+  de la règle 7 (`compare_models.py`, figé → adapté pour le résultat principal, témoin → adapté, argus-v3 → adapté ;
+  blocs 64³ et 192³, 2000 tirages, graine 0). Aucune sortie 0306B ouverte avant la fin des 4 bras.

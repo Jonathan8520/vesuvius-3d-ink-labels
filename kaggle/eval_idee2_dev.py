@@ -25,6 +25,11 @@ SETS = {  # set: (points file, sha256, volume, voxel um, umbilicus file in the r
              "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1447/volumes/"
              "20250521151220-8.640um-1.2m-116keV-masked.zarr", 8.64,
              "handoff/checks/2026-12-17/umbilicus/PHerc1447__20250521151220__zlt16198_L3.json", 16198),
+    # final single pass (rule 7), CPU fp32 as development (Jonathan, 21/12)
+    "0306B": ("pts_0306B_w074.npz", "40793e5db03ff0d00197e0ca39e212793faabd47ce7fb1a44bb4834082cd8135",
+              "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0306B/volumes/"
+              "20250521133212-8.640um-1.2m-116keV-masked.zarr", 8.64,
+              "handoff/checks/2026-12-17/umbilicus/PHerc0306B__20250521133212.json", 15898),
 }
 W = Path("/kaggle/working")
 RAW = f"https://raw.githubusercontent.com/Jonathan8520/vesuvius-3d-ink-labels/{REPO_COMMIT}/"

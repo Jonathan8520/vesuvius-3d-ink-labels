@@ -6,7 +6,7 @@ every cube is covered exactly once, so a 1447 shard 2/3 run elsewhere stands for
 import argparse, json
 from pathlib import Path
 
-SHARDS = {"0841": 2, "1447": 6}   # Kaggle CPU: about 386 s per cube (measured by (R)), 12 h per session
+SHARDS = {"0841": 2, "1447": 6, "0306B": 2}   # Kaggle CPU: about 386 s per cube (measured by (R)), 12 h per session
 ap = argparse.ArgumentParser()
 ap.add_argument("out"); ap.add_argument("commit"); ap.add_argument("arms")
 ap.add_argument("--sha-adapte", default="@@"); ap.add_argument("--sha-temoin", default="@@")
@@ -21,7 +21,8 @@ for st, n in SHARDS.items():
         for i in range(n):
             if f"{st}-{arm}-{i}" in a.skip.split(","):
                 continue
-            kid = f"encre3d-idee2-dev-{st}-{arm}-{i}of{n}"
+            kid = (f"encre3d-idee2-final-0306b-{arm}-{i}of{n}" if st == "0306B"
+                   else f"encre3d-idee2-dev-{st}-{arm}-{i}of{n}")
             d = Path(a.out) / kid
             d.mkdir(parents=True, exist_ok=True)
             code = (src.replace("@@REPO_COMMIT@@", a.commit).replace("@@SET@@", st).replace("@@ARM@@", arm)
@@ -31,7 +32,8 @@ for st, n in SHARDS.items():
             meta = {"id": f"jonathan8520/{kid}", "title": kid.replace("-", " "), "code_file": "eval_idee2_dev.py",
                     "language": "python", "kernel_type": "script", "is_private": True, "enable_gpu": False,
                     "enable_tpu": False, "enable_internet": True,
-                    "dataset_sources": ["jonathan8520/encre3d-eval-points"], "competition_sources": [],
+                    "dataset_sources": ["jonathan8520/encre3d-0306b-points" if st == "0306B"
+                                        else "jonathan8520/encre3d-eval-points"], "competition_sources": [],
                     "kernel_sources": ["jonathan8520/encre3d-idee2-train"] if arm in ("adapte", "temoin") else [],
                     "model_sources": []}
             (d / "kernel-metadata.json").write_text(json.dumps(meta, indent=1))
