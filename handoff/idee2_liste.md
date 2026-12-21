@@ -469,3 +469,10 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
   finis, aucun échec ; restent les 6 fragments 1447 du témoin (5 sur Kaggle, 1 dans ce conteneur). Fusions des 7 bras
   complets faites (couverture exacte des cubes : 170 pour 0841, 447 pour 1447 ; tous les points notés) ; aucune AUC
   calculée avant que les 4 bras soient complets.
+- 21/12, 16 h 30 UTC : lecture de dev complète (4 bras, 0841 et 1447, fusions à couverture exacte). **Barrière (c) :
+  adapté − figé = +0,28 [−1,17 ; +1,69] sur 0841 et +2,95 [+2,02 ; +3,85] sur 1447 (blocs 64³) ; moyenne +1,62 ≥ +0,50
+  et chaque écart ≥ −1,00 : go** (`handoff/idee2_data/gate_c.json`). Secondaires déclarés (blocs 64³) : adapté −
+  témoin −1,19 [−1,86 ; −0,53] (0841) et +0,82 [+0,39 ; +1,23] (1447) ; adapté − argus-v3 −1,07 [−2,36 ; +0,19]
+  (0841) et −0,69 [−1,52 ; +0,08] (1447) : le lecteur adapté ne bat argus-v3 sur aucun des deux. Contrôle fp16
+  (segment `20260221022814`) passé pour les 4 bras (écarts −0,01 à +0,39 point, tolérance 0,5 ;
+  `handoff/idee2_data/fp16_check.json`). Passage final 0306B en attente de l'accord de Jonathan (sa demande du 18/12).

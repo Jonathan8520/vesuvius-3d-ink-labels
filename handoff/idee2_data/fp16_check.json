@@ -1,0 +1,32 @@
+{
+ "segment": "20260221022814 (group 2 of pts_0841.npz, 10 558 points)",
+ "metric": "band-max AUC x100",
+ "tolerance": 0.5,
+ "arms": {
+  "fige": {
+   "cpu_fp32": 77.338,
+   "t4_fp16": 77.326,
+   "diff": -0.012,
+   "pass": true
+  },
+  "adapte": {
+   "cpu_fp32": 78.618,
+   "t4_fp16": 79.006,
+   "diff": 0.388,
+   "pass": true
+  },
+  "temoin": {
+   "cpu_fp32": 80.318,
+   "t4_fp16": 80.487,
+   "diff": 0.169,
+   "pass": true
+  },
+  "argus": {
+   "cpu_fp32": 77.915,
+   "t4_fp16": 77.881,
+   "diff": -0.034,
+   "pass": true
+  }
+ },
+ "pass_all": true
+}
