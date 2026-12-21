@@ -499,3 +499,17 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
   (`kaggle/eval_idee2_dev.py`) et ce conteneur (`--resume-dir`) ; fusion à couverture exacte ; puis les comparaisons
   de la règle 7 (`compare_models.py`, figé → adapté pour le résultat principal, témoin → adapté, argus-v3 → adapté ;
   blocs 64³ et 192³, 2000 tirages, graine 0). Aucune sortie 0306B ouverte avant la fin des 4 bras.
+- 21/12 : secondaires de dev (règle 6) et annexe idée 3 (règle 8), sur 0841 et 1447 seulement :
+  - **fond proche de l'encre** (points d'encre et points sans encre à 8 voxels au plus d'un point d'encre sur 0841, 4 sur
+    1447 ; distance 3D entre points, au lieu des voisins de grille de l'audit 1b : écart de définition déclaré) :
+    adapté − figé −1,89 [−3,48 ; −0,27] (0841, 2 936 points sans encre) et +0,04 [−0,98 ; +1,02] (1447, 5 604) ;
+    adapté − témoin −0,82 [−1,64 ; −0,05] et −0,11 [−0,52 ; +0,33] ; adapté − argus-v3 −0,20 [−1,59 ; +1,27] et
+    −0,26 [−1,16 ; +0,58] (`results/idee2/dev/local_background.json`). Le gain de dev sur tous les points vient donc
+    du fond loin du texte, pas d'une meilleure séparation encre / fond voisin.
+  - **idée 3** : AUC du maximum sur ±k autour de la normale (k = 4 = la mesure principale, retrouvée à l'identique par
+    un second calcul indépendant) ; épaisseur déclarée pour le lecteur adapté : **k = 5 voxels** (meilleur k ≤ 6 :
+    77,96 à k = 6 ; 77,89 à k = 5), soit ±47 µm à 9,366 µm et ±43 µm à 8,64 µm
+    (`results/idee2/dev/thickness_*.json`, `idee3_declared.json`). Lecture imposée : avec la suppression des
+    non-maxima du pont, la courbe mesure surtout l'écart entre le maillage et la feuille du pont.
+  - pas encore fait : les lecteurs sur les rendus de maillage (règle 6), qui demandent l'inférence de villa et des
+    rendus à refaire.
