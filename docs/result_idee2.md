@@ -10,7 +10,9 @@ the CT alone and lets a 2D surface reader read them. We asked whether the 2D rea
 if it is fine-tuned on the bridge's own leaf images instead of mesh renders. We fine-tuned reader-v3 on bridge leaves
 of 6 permitted scrolls (existing labels reprojected, no new label), with a matched witness fine-tuned on mesh renders
 of the same regions and labels. The rule, the gate and the single held-out test (PHerc0306B w074) were committed
-before training. [Results: to be filled after gate (c).]
+before training. On the two development scrolls the adapted reader beats the frozen reader-v3 inside the bridge
+(+0.28 and +2.95 AUC points), which passed the gate to the single test, but it does not beat argus-v3, and its gain
+disappears next to the ink. [Test result: to be filled.]
 
 ## What was done
 
@@ -68,7 +70,46 @@ The full rule, its amendments (all made before the results they touch) and the j
 
 ## Results
 
-[Development table (4 arms × 2 scrolls), gate (c) numbers and decision: to be filled.]
+### Development scrolls (already looked at; gate (c))
+
+Band-max AUC ×100 of the bridge with each reader, all registered points (`results/idee2/dev/gate_c.json`):
+
+| Scroll | frozen reader-v3 | adapted | witness | argus-v3 |
+|---|---|---|---|---|
+| PHerc0841 (60,213 points) | 79.77 | 80.05 | 81.24 | 81.12 |
+| PHerc1447 (443,292 points) | 71.84 | 74.79 | 73.98 | 75.49 |
+
+Differences, paired 64³ block bootstrap, 95 % intervals (192³ blocks in the JSON):
+
+| Scroll | adapted − frozen (gate) | adapted − witness | adapted − argus-v3 |
+|---|---|---|---|
+| PHerc0841 | +0.28 [−1.17, +1.69] | −1.19 [−1.86, −0.53] | −1.07 [−2.36, +0.19] |
+| PHerc1447 | +2.95 [+2.02, +3.85] | +0.82 [+0.39, +1.23] | −0.69 [−1.52, +0.08] |
+
+- **Gate (c) passed:** mean gain +1.62 ≥ +0.50, and no gain below −1.00.
+- **The adapted reader does not beat argus-v3 on either development scroll** (both intervals include 0, point
+  estimates below 0). argus-v3 is a public fine-tune of reader-v3 on the same labels, without bridge images.
+- **Against the matched witness the sign differs between scrolls:** worse on PHerc0841, better on PHerc1447.
+- **Next to the ink, the gain disappears.** Keeping all ink points and only the no-ink points within 8 voxels
+  (PHerc0841) or 4 voxels (PHerc1447) of an ink point (3D distance between points): adapted − frozen is
+  −1.89 [−3.48, −0.27] on PHerc0841 and +0.04 [−0.98, +1.02] on PHerc1447 (`results/idee2/dev/local_background.json`).
+  The gain on all points therefore comes from background far from the text, not from a sharper separation of ink
+  from the background next to it.
+- **Consistency:** the argus-v3 arm gives 81.12 on PHerc0841, the same as the reproduction check run with ericnyt's
+  own script (0.81121); an independent second AUC computation (`tools/idee2_thickness.py`, k = 4) reproduces every
+  number of the first table to 0.01.
+
+### Final test, PHerc0306B w074
+
+[To be filled after the single pass (CPU fp32, arms frozen, adapted, witness, argus-v3).]
+
+### Annex (idea 3): slab thickness
+
+AUC of the maximum over ±k voxels around the mesh, adapted reader, mean of the two development scrolls: 70.25 (k = 0),
+72.69, 74.66, 76.33, 77.42, 77.89, 77.96 (k = 6). Declared thickness by the fixed rule (smallest k within 0.5 point of
+the best k ≤ 6): **±5 voxels**, about ±47 µm at 9.366 µm and ±43 µm at 8.64 µm. Because the bridge suppresses
+non-maxima within ±1.5 voxels of each leaf, this curve mostly measures the gap between the mesh and the bridge's leaf,
+not the thickness of the ink (`results/idee2/dev/thickness_*.json`, with shifted-mesh curves).
 
 ## What was seen by what (lineage)
 
