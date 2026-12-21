@@ -463,3 +463,9 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
 - 18/12 : demande de Jonathan (citée) : « Quand la barrière (c) est calculée, montre-moi ses chiffres et la décision
   avant de lancer le passage final sur 0306B. » Donc : après (c), chiffres et décision montrés à Jonathan ; le passage
   final 0306B (règle 7) ne démarre qu'avec son accord, même si (c) dit go.
+- 18-21/12 : mode économe demandé par Jonathan jusqu'à lundi (réveils seulement pour relancer les noyaux). Le réveil
+  du 19/12 à 11 h a été délivré avec 45 h de retard (le 21/12 à 8 h) : file Kaggle arrêtée pendant ce temps. Contrôle
+  fp16 (`jonathan8520/encre3d-idee2-fp16`) fini et rapatrié, pas encore comparé. 21/12 : 24 noyaux de dev sur 29
+  finis, aucun échec ; restent les 6 fragments 1447 du témoin (5 sur Kaggle, 1 dans ce conteneur). Fusions des 7 bras
+  complets faites (couverture exacte des cubes : 170 pour 0841, 447 pour 1447 ; tous les points notés) ; aucune AUC
+  calculée avant que les 4 bras soient complets.
