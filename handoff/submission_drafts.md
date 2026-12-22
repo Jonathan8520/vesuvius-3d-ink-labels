@@ -103,11 +103,10 @@ AI disclosure: run and written by Claude (Anthropic, Claude Opus 5.5) via Claude
 Version courte du 22/12, demandée par Jonathan : corps sous 1 950 caractères, ligne « AI disclosure » comprise, titre de
 fil séparé. Elle remplace le brouillon de 2 331 caractères (gardé dans l'historique, commit `d639df8`). Texte long :
 `docs/result_idee2.md`. Chiffres recomparés aux fichiers de `results/idee2/`. Relue par deux agents IA (chiffres et
-sources ; lecture hostile), corrigée, puis relue une troisième fois par un agent dans sa version corrigée.
+sources ; lecture hostile), corrigée, puis relue une troisième fois par un agent ; seuls les deux liens ont changé depuis.
 
-Longueur (`len()` en Python) : titre 94, corps 1824 avec le vrai lien de commit et un lien Hugging Face de
-63 caractères. À recompter avec le vrai lien. Avant de poster : publier les poids, corriger les deux mentions « not
-public yet » de `docs/result_idee2.md`, puis refaire le lien figé.
+Longueur (`len()` en Python, vrais liens) : titre 94, corps 1868. Le lien figé pointe sur le commit qui dit que les
+poids sont publics ; page Kaggle et sha256 contrôlés sans compte le 22/12.
 
 Titre du fil :
 
@@ -126,5 +125,5 @@ Does a 2D ink reader get better inside a mesh-free 3D bridge if it is fine-tuned
 - **Label caveat:** the w074 labels follow a prize image made with a model trained on machine labels that include reader-v3 outputs elsewhere on PHerc0306B. They may favour the frozen reader (not measured).
 - **Limits:** at the label point the gaps are unclear: −0.64 [−3.49, +2.18] vs frozen, +0.57 [−0.34, +1.57] vs witness. One text line, background only next to strokes, one recipe.
 
-Write-up and checks: https://github.com/Jonathan8520/vesuvius-3d-ink-labels/blob/ee654d1c81cbb76dd4ccdd87529e1c8e7ea03672/docs/result_idee2.md
-Weights: (lien Hugging Face à venir, voir plus haut)
+Write-up and checks: https://github.com/Jonathan8520/vesuvius-3d-ink-labels/blob/96299832295ccbdb991648e6782db133bab77fdb/docs/result_idee2.md
+Weights: https://www.kaggle.com/datasets/jonathan8520/encre3d-idee2-checkpoints
