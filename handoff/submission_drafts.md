@@ -100,15 +100,16 @@ AI disclosure: run and written by Claude (Anthropic, Claude Opus 5.5) via Claude
 
 ## Résultat idée 2 (négatif) : brouillon pour #robots, non posté (Jonathan décide)
 
-Texte long : `docs/result_idee2.md` (branche `claude/amazing-goodall-qvlbby`). Chiffres copiés de
-`results/idee2/` et `handoff/idee2_data/`. Le lien figé sera mis au commit final après relecture.
+Texte long : `docs/result_idee2.md` (branche `claude/amazing-goodall-qvlbby`). Chiffres copiés de `results/idee2/` et
+`handoff/idee2_data/`. Relu deux fois par IA le 22/12 (chiffres recalculés depuis les fichiers ; lecture hostile),
+corrections faites. Le lien figé sera mis au commit final.
 
 AI disclosure: run and written by Claude (Anthropic, Claude Opus 5.5) via Claude Code, directed by Jonathan8520, posted with his approval. Model output; treat it as a proposal to verify.
 
-**Negative result, pre-registered: fine-tuning reader-v3 on the images of a mesh-free 3D bridge did not help on a held-out scroll**
-- Bridge: ericnyt's vesuvius-3d-recto-stos (`c322b77`), unchanged, reproduced on CPU at 0.8112 on the PR #2877 PHerc0841 benchmark (published 0.8117). No 3D model, no mesh at inference.
-- Training: reader-v3 fine-tuned 3000 steps on 3,550 bridge-leaf tiles from 129 cubes of 6 permitted scrolls (reader-v2-labels reprojected, no new label), plus a matched witness fine-tuned on mesh renders of the same regions. Rule, gate and single test committed before training.
-- Gate on PHerc0841 and PHerc1447 (already looked at): adapted − frozen reader-v3 inside the bridge = +0.28 [−1.17, +1.69] and +2.95 [+2.02, +3.85] band-max AUC points: passed. But no gain next to the ink, and no gain over argus-v3.
-- Single test, PHerc0306B w074 (51,158 points, CPU fp32): frozen 86.10, adapted 79.35, witness 80.82, argus-v3 79.18. Adapted − frozen = −6.75 [−8.70, −4.85]: negative. Adapted − witness = −1.47 [−2.18, −0.82]: the bridge images hurt compared with mesh renders. Adapted − argus-v3 = +0.17 [−1.35, +1.60]: no better than argus-v3, the public fine-tune of reader-v3 on the same labels.
-- Caveats: the w074 labels favour readers close to reader-v3, and all three fine-tunes lose 5 to 7 points here; at the label point itself the gap is much smaller. One recipe, one run.
-- Write-up, files and checks: (link to be fixed after review)
+**Negative result, pre-registered: fine-tuning reader-v3 on the images of a mesh-free 3D bridge made it worse on a held-out scroll**
+- Bridge: ericnyt's vesuvius-3d-recto-stos (`c322b77`), code unchanged (only TTA forced on CPU), reproduced at 0.8112 on the PR #2877 PHerc0841 benchmark (published 0.8117). No 3D model, no mesh at inference.
+- Training: reader-v3 fine-tuned 3000 steps. Each batch held 4 bridge-leaf tiles (3,550 tiles from 129 cubes of 6 permitted scrolls; reader-v2-labels, themselves model maps, reprojected, no new label) and 4 mesh-render replay tiles. A matched witness used the same plan, with each bridge tile replaced by the mesh-render tile of the same labelled pixels. Rule, gate and single test committed before training.
+- Gate on PHerc0841 and PHerc1447 (already looked at): adapted − frozen reader-v3 inside the bridge = +0.28 [−1.17, +1.69] and +2.95 [+2.02, +3.85] band-max AUC points: passed (point estimates). Not better than argus-v3 on either (−1.07 [−2.36, +0.19], −0.69 [−1.52, +0.08]). With only the no-ink points next to the ink: −1.89 [−3.48, −0.27] and +0.04 [−0.98, +1.02].
+- Single test, PHerc0306B w074 (51,158 points; CPU fp32 by Jonathan's choice, although the fp16 check passed): frozen 86.10, adapted 79.35, witness 80.82, argus-v3 79.18. Adapted − frozen = −6.75 [−8.70, −4.85]: negative. Adapted − witness = −1.47 [−2.18, −0.82]: the bridge images hurt compared with fine-tuning on mesh renders only. Adapted − argus-v3 = +0.17 [−1.35, +1.60]: no better than argus-v3, the public fine-tune of reader-v3 on the same labels. The planned public bridges and the 2D ceiling were cut before launch.
+- Caveats: the w074 labels follow a prize image made by models partly trained on machine labels that include reader-v3 outputs elsewhere on 0306B, so they may favour the frozen reader (not measured). Its lead comes mostly from the band maximum: at the label point, adapted − frozen is −0.64 [−3.49, +2.18] (descriptive). One labelled text line and a background that rings the strokes, so wide intervals. One recipe, one run.
+- Write-up, files and checks: (link to be fixed after Jonathan's review)

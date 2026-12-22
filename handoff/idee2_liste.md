@@ -522,3 +522,11 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
   Secondaires déclarés : adapté − témoin −1,47 [−2,18 ; −0,82] (entièrement < 0 : selon la lecture imposée, les
   images du pont nuisent par rapport à l'affinage sur maillage seul) ; adapté − argus-v3 +0,17 [−1,35 ; +1,60] (non
   concluant : l'adapté ne bat pas argus-v3).
+- 22/12 : texte public `docs/result_idee2.md` et brouillon #robots relus deux fois de façon indépendante (chiffres
+  recalculés depuis les fichiers par un relecteur : aucun chiffre faux ; lecture hostile) : 6 points bloquants et
+  31 autres, tous reportés (résumé sans « beat » pour 0841, liste complète des contacts avec 0306B, explication par le
+  style des étiquettes donnée comme hypothèse non testée, risque de l'anneau de fond de w074, « courbes plates » faux
+  pour le témoin et argus-v3, chiffres au point avec intervalles, raisons de coupe des bras, écarts à la règle
+  complétés, recette complète). Scripts du contrôle de sens et du fond proche de l'encre commités
+  (`handoff/checks/2026-12-21/`, sorties identiques). Correction : le plus grand z lu sur 1447 par l'évaluation est
+  14 720 (fin du dernier bloc de 128 ; 14 656 était la fin du dernier cube), sous 16 198.
