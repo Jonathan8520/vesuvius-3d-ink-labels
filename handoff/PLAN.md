@@ -52,8 +52,8 @@ lien figé), puis l'option 3 (prix 3D, 10/01) : recherche d'abord (règles à jo
 Discord), 2 ou 3 pistes chiffrées montrées à Jonathan avant tout GPU. Le choix du modèle (point 1 ci-dessous) est à
 revoir à la lumière de l'idée 2 : le plan d'origine partait de `wise05` (stos), avant les ponts.
 
-**Mise à jour du 22/12, suite :** recherche du prix 3D faite, 2 pistes et une option déconseillée montrées à Jonathan
-avant tout GPU ; détail hors du dépôt (voir `STATE.md`). Rien lancé tant qu'il n'a pas choisi.
+**Mise à jour du 22/12, suite :** prix 3D (option 3) **arrêté par Jonathan**, aucun GPU. Recherche d'une idée pour les
+Progress Prizes de janvier : « rien de solide » (tableau dans `STATE.md`). Pause jusqu'à une nouvelle demande de Jonathan.
 
 **Mise à jour du 17/12 :** 1b fini (arrêt (c), résultat négatif publié dans `docs/result_1b.md`). Suite décidée
 par Jonathan : idée 2 = lecteur adapté aux ponts + épaisseur de tranche (voir `STATE.md` et `RULES.md`), test unique

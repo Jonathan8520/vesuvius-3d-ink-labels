@@ -536,3 +536,6 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
   `20250521133212-8.640um-1.2m-116keV-masked.zarr` (celui de nos tests) et
   `20261202112005-8.640um-1.2m-116keV-vctomo-pag1000-masked.zarr` (nouvelle reconstruction), plus une copie compressée
   (`…vcd3d.zarr`) de chacun.
+- 22/12 : poids publiés (règle 10) sur Kaggle, `jonathan8520/encre3d-idee2-checkpoints`, CC BY-NC 4.0 sur décision de
+  Jonathan (pas MIT, pas de Hugging Face) : adapté, témoin et `plan.npz`, sha256 recontrôlés après téléchargement depuis
+  le noyau d'entraînement et identiques à `train_sha.json` et `train_log.json`.

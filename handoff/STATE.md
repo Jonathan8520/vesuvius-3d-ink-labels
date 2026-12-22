@@ -7,20 +7,43 @@ La section suivante (« Reprise : à lire en premier ») reste valable, avec ces
 - **Branche.** Cette session ne peut pousser que sur `claude/project-thread-4w4wrt`, partie de
   `claude/amazing-goodall-qvlbby` (`d639df8`). Pour réunir les deux : avance rapide, sans réécrire l'historique, si Jonathan le veut.
 - **Point 1 fait.** Texte court et titre dans la dernière section de `submission_drafts.md`. Rien posté.
-- **Point 2 fait.** Formulation corrigée partout, vérifiée sur S3 (journal d'`idee2_liste.md`). Proposé à Jonathan, pas
-  appliqué : la fin « so, as far as the open data shows, it did not read PHerc0306B at 2 µm ».
-- **Point 3 en attente de Jonathan.** Licences lues le 22/12 : reader-v3, reader-v2-labels et argus-v3 sont en MIT ; le CT
-  est en CC BY-NC 4.0 et nos poids précédents aussi. MIT demandé par Jonathan, comme les deux lecteurs publics : le garder et citer
-  la licence du CT dans la fiche. Il manque : le compte Hugging Face, un jeton HF en écriture, `KAGGLE_API_TOKEN` (absent de
-  cet environnement), à enregistrer dans les réglages, jamais dans le chat ni le dépôt.
-- **Point 4 fait** pour la version actuelle de `docs/result_idee2.md` ; à refaire une fois les poids publiés.
-- **Point 5, recherche faite.** Note privée dans les fichiers du projet Claude de Jonathan,
-  `prix3d/2026-12-22_pistes.md` (pas de copie sur amd-vm). Règles relues le 22/12 dans la source du site (villa `adbc99a`, `scrollprize.org/docs/34_prizes.md`) :
-  barre = 10 lettres qui se suivent, sur une ligne ou deux lignes de suite, dans au moins 5 régions réservées ; la page
-  permet de faire tourner un modèle sur les régions réservées pendant le développement, pas d'entraîner dessus. Notre
-  règle (« jamais lu ni inféré ») est plus stricte et reste en vigueur.
+- **Point 2 fait.** Formulation corrigée partout, vérifiée sur S3 (journal d'`idee2_liste.md`). La fin
+  de la phrase (« so, as far as the open data shows, it did not read PHerc0306B at 2 µm ») est appliquée à la demande
+  de Jonathan dans `docs/result_idee2.md`.
+- **Point 3, décision du 22/12 (Jonathan) :** « Poids de l'idée 2 : publie-les sur Kaggle, comme ft846a, en CC BY-NC 4.0 et
+  pas en MIT (le MIT était une erreur, le CT est en CC BY-NC). Pas de Hugging Face. » Jeu public
+  `jonathan8520/encre3d-idee2-checkpoints` : les deux poids, `plan.npz` (règle 10) et la fiche.
+- **Point 4 fait** après la publication des poids (lien dans `submission_drafts.md`).
+- **Point 5, prix 3D : arrêté par Jonathan le 22/12** (« ni A, ni B, ni C. On arrête cette piste, aucun GPU »). La
+  recherche reste dans les fichiers du projet Claude de Jonathan, `prix3d/2026-12-22_pistes.md`. Règles relues le 22/12
+  dans la source du site (villa `adbc99a`) et sur la page en ligne, identiques.
+- **Progress Prizes de janvier : recherche d'une seule idée, sans calcul, réponse « rien de solide »** (22/12). Idées
+  écartées et sources dans la section « Idées écartées » plus bas. Pause.
+- **Kaggle depuis cet environnement.** Le jeton est un « Network secret » pour `api.kaggle.com` : invisible ici, ajouté
+  par le proxy. La commande `kaggle` refuse un jeton factice ; passer par `kagglesdk` ou par l'API directement, avec une valeur
+  factice `KGAT_` suivie de 32 zéros. Beaucoup de réponses 429 : espacer les
+  essais. Les sorties de noyau sont servies par `www.kaggleusercontent.com` (autorisé le 22/12).
 - **À ne pas oublier.** 10 des 13 volumes GP 2027 sont aussi éligibles à First Letters (tous sauf 0211, 0358 et 1447 ;
   `prizeEligibility.json` de villa, 22/12) : la règle « jamais d'étiquettes » s'y applique, même dans leurs deux tiers bas.
+
+## Idées écartées le 22/12 pour les Progress Prizes de janvier (aucun calcul fait)
+
+Conditions de Jonathan : une idée au plus, un gain visible en images sur plusieurs rouleaux, rien d'équivalent en public,
+un test court avec règle d'arrêt. Recherche faite côté encre seulement, pas côté déroulage. Sources lues dans le texte des dépôts, aucune carte de 0306B ouverte.
+`mc` = maximcoc/vesuvius-ink-readability (`13a7396`, `REPORT.md`), `kh` = khj1222/vesuvius-challenge (`07063f8`,
+`README.md`), `gb` = greenbrettmichael/vesuvius-3d-ink (`e45daee`).
+
+| Idée | Pourquoi elle est écartée |
+|---|---|
+| Rapprocher le spectre du scan de celui des scans d'entraînement | déjà testé : +0,005 F1 (`kh`, bras A) |
+| Rendre l'image plus nette avant lecture (déconvolution, filtre inverse) | déjà testé : −0,001 AUC (`mc`, 31) ; filtre inverse déjà dans `gb`, effet neutre |
+| Débruiter le scan | déjà testé : +0,000 à −0,026 (`mc`, 13) ; l'équipe débruite à la source (`vc_tomography`) |
+| Enlever les artefacts en anneaux | mesure publique défavorable : pas d'excès d'anneaux (`mc`, 23) |
+| Fusionner deux scans du même rouleau | deux scans comparables n'existent que pour quelques rouleaux déjà lus (0139, 0009B, Paris 4 ; liste S3 du 22/12, et `mc`, 8) |
+| Choisir ou pondérer les lecteurs sans étiquettes | critère peu fiable : l'entropie baisse quand la qualité baisse (`kh`, bras B) ; des cartes fausses s'accordent entre elles (pscamillo/ink-or-hallucination) |
+| Adapter un lecteur à un rouleau sans étiquettes | déjà testé, négatif ou au niveau du bruit (`kh`, C et D ; protonjls sur 1447) |
+| Fusionner plusieurs surfaces de la même feuille | existe : deux surfaces mélangées dans `gb` et dans ozisautonomoussystems/vesuvius-rectoink-16 |
+| Super-résolution de 9 à 2,4 µm avant lecture | existe : SuperOptimizer/mega (`sr4`) |
 
 ## Reprise : à lire en premier (22/12)
 

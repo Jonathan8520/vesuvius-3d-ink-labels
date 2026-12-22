@@ -184,9 +184,9 @@ the mesh and the bridge's leaf, not the thickness of the ink (`results/idee2/dev
 
 According to published sources (read on 17 December), no link in the chain of the adapted reader (start weights,
 labels, bridge images, replay) saw PHerc0306B. The training of the team's 2 µm model that made 66 of the 70 label maps
-is not published; the open data has no 2 µm scan of PHerc0306B (only 8.64 µm volumes), so it cannot have read 0306B at
-2 µm. The bridge's own 3D distillation,
-whose corpus includes 0306B, is never loaded. Table and sources: `handoff/idee2_liste.md`, section a.
+is not published; the open data has no 2 µm scan of PHerc0306B (only 8.64 µm volumes), so, as far as the open data
+shows, it did not read PHerc0306B at 2 µm. The bridge's own 3D distillation, whose corpus includes 0306B, is never
+loaded. Table and sources: `handoff/idee2_liste.md`, section a.
 
 Contacts with PHerc0306B (full list in `handoff/idee2_liste.md`, section a, and `handoff/idee1_liste.md`). In idea 1b:
 the w074 labels, Prodigle's mesh and CT renders used to build the test points; a team segment of 0306B (CT, render and
@@ -217,7 +217,8 @@ labels as our test; we did not open them.
   settings, following a plan committed before launch (`1751f0f`); the comparisons were made by `tools/idee2_final.py`
   and `compare_models.py`, both committed before any output was read.
 - PHerc0306B was scored on CPU in fp32 instead of the planned T4 (Jonathan's choice, stricter than rule 3).
-- The weights are not public yet (rule 10 asks for them as soon as a model is trained).
+- The weights of both readers and the batch order (`plan.npz`) are public since 2026-12-22 (rule 10), on Kaggle, CC BY-NC
+  4.0: [`jonathan8520/encre3d-idee2-checkpoints`](https://www.kaggle.com/datasets/jonathan8520/encre3d-idee2-checkpoints).
 
 ## What could make this wrong or misleading
 
@@ -238,9 +239,12 @@ labels as our test; we did not open them.
 
 - Data: `tools/idee2_data.py`, `tools/idee2_pack.py`; lists and logs in `handoff/idee2_data/` (`candidates.json.gz`,
   `tiles.json.gz`, `replay.json.gz`, `walk_*.jsonl.gz`, `manifest.json`); the packed data and the batch order
-  (`plan.npz`, sha256 in `manifest.json`) are in the private data set `jonathan8520/encre3d-idee2-data`.
+  (`plan.npz`, sha256 in `manifest.json`) are in the private data set
+  `jonathan8520/encre3d-idee2-data`; `plan.npz` is also public, next to the weights.
 - Training: `kaggle/train_idee2.py` (private Kaggle kernel `jonathan8520/encre3d-idee2-train`), logs in
-  `results/idee2/train/`, weight hashes in `handoff/idee2_data/train_sha.json`; weights not public yet.
+  `results/idee2/train/`, weight hashes in `handoff/idee2_data/train_sha.json`; weights:
+  [`jonathan8520/encre3d-idee2-checkpoints`](https://www.kaggle.com/datasets/jonathan8520/encre3d-idee2-checkpoints)
+  on Kaggle (`reader-v3-idee2-adapte.pth`, `reader-v3-idee2-temoin.pth`; CC BY-NC 4.0).
 - Scoring: `tools/eval_bridge_points.py`, `kaggle/eval_idee2_dev.py`, gate `tools/idee2_gate.py`, final analysis
   `tools/idee2_final.py`, checks in `handoff/checks/2026-12-17/` and `handoff/checks/2026-12-21/`; results in
   `results/idee2/`.
