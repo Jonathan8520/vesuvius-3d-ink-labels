@@ -513,3 +513,12 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
     non-maxima du pont, la courbe mesure surtout l'écart entre le maillage et la feuille du pont.
   - pas encore fait : les lecteurs sur les rendus de maillage (règle 6), qui demandent l'inférence de villa et des
     rendus à refaire.
+- 22/12, 01 h UTC : **passage unique sur 0306B fini** (8 fragments, CPU fp32, TTA, 4 bras, 51 158 points chacun,
+  couverture exacte des 114 cubes ; 5 fragments Kaggle et 3 dans ce conteneur). Aucune AUC calculée avant. Résultats
+  (`results/idee2/final/final_0306B.json`, `tools/idee2_final.py`, deux calculs indépendants concordants) :
+  AUC band-max : figé 86,10 ; adapté 79,35 ; témoin 80,82 ; argus-v3 79,18.
+  **Résultat principal : adapté − figé = −6,75 [−8,70 ; −4,85] (blocs 64³) ; classe NÉGATIF** (192³ :
+  [−9,52 ; −4,19], même classe ; second calcul : [−8,74 ; −4,87]).
+  Secondaires déclarés : adapté − témoin −1,47 [−2,18 ; −0,82] (entièrement < 0 : selon la lecture imposée, les
+  images du pont nuisent par rapport à l'affinage sur maillage seul) ; adapté − argus-v3 +0,17 [−1,35 ; +1,60] (non
+  concluant : l'adapté ne bat pas argus-v3).
