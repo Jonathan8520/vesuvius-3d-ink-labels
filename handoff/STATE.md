@@ -14,8 +14,8 @@ La section suivante (« Reprise : à lire en premier ») reste valable, avec ces
   la licence du CT dans la fiche. Il manque : le compte Hugging Face, un jeton HF en écriture, `KAGGLE_API_TOKEN` (absent de
   cet environnement), à enregistrer dans les réglages, jamais dans le chat ni le dépôt.
 - **Point 4 fait** pour la version actuelle de `docs/result_idee2.md` ; à refaire une fois les poids publiés.
-- **Point 5, recherche faite.** Note privée : fichiers du projet, `prix3d/2026-12-22_pistes.md` (copie sur amd-vm,
-  `~/vesuvius-notes/`). Règles relues le 22/12 dans la source du site (villa `adbc99a`, `scrollprize.org/docs/34_prizes.md`) :
+- **Point 5, recherche faite.** Note privée dans les fichiers du projet Claude de Jonathan,
+  `prix3d/2026-12-22_pistes.md` (pas de copie sur amd-vm). Règles relues le 22/12 dans la source du site (villa `adbc99a`, `scrollprize.org/docs/34_prizes.md`) :
   barre = 10 lettres qui se suivent, sur une ligne ou deux lignes de suite, dans au moins 5 régions réservées ; la page
   permet de faire tourner un modèle sur les régions réservées pendant le développement, pas d'entraîner dessus. Notre
   règle (« jamais lu ni inféré ») est plus stricte et reste en vigueur.
