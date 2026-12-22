@@ -1,5 +1,7 @@
 # Passation entre sessions (branche `claude/amazing-goodall-qvlbby` seulement, jamais dans `main`)
 
+Depuis le 22/12, la suite est sur la branche `claude/project-thread-4w4wrt` (partie de celle-ci) : voir `STATE.md`.
+
 Lire dans cet ordre : `RULES.md`, `STATE.md` (section « Reprise » en premier), `PLAN.md`, puis selon le besoin
 `idee2_liste.md` (dernière idée, modèle de liste de contrôle et journal), `idee1_liste.md`, `submission_drafts.md`.
 

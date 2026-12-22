@@ -1,4 +1,26 @@
-# État (dernière mise à jour : 22/12/2026, fin de la session de l'idée 2)
+# État (dernière mise à jour : 22/12/2026, session de reprise)
+
+## Reprise du 22/12, après la session de l'idée 2 : à lire en tout premier
+
+La section suivante (« Reprise : à lire en premier ») reste valable, avec ces changements.
+
+- **Branche.** Cette session ne peut pousser que sur `claude/project-thread-4w4wrt`, partie de
+  `claude/amazing-goodall-qvlbby` (`d639df8`). Pour réunir les deux : avance rapide, sans réécrire l'historique, si Jonathan le veut.
+- **Point 1 fait.** Texte court et titre dans la dernière section de `submission_drafts.md`. Rien posté.
+- **Point 2 fait.** Formulation corrigée partout, vérifiée sur S3 (journal d'`idee2_liste.md`). Proposé à Jonathan, pas
+  appliqué : la fin « so, as far as the open data shows, it did not read PHerc0306B at 2 µm ».
+- **Point 3 en attente de Jonathan.** Licences lues le 22/12 : reader-v3, reader-v2-labels et argus-v3 sont en MIT ; le CT
+  est en CC BY-NC 4.0 et nos poids précédents aussi. MIT demandé par Jonathan, comme les deux lecteurs publics : le garder et citer
+  la licence du CT dans la fiche. Il manque : le compte Hugging Face, un jeton HF en écriture, `KAGGLE_API_TOKEN` (absent de
+  cet environnement), à enregistrer dans les réglages, jamais dans le chat ni le dépôt.
+- **Point 4 fait** pour la version actuelle de `docs/result_idee2.md` ; à refaire une fois les poids publiés.
+- **Point 5, recherche faite.** Note privée : fichiers du projet, `prix3d/2026-12-22_pistes.md` (copie sur amd-vm,
+  `~/vesuvius-notes/`). Règles relues le 22/12 dans la source du site (villa `adbc99a`, `scrollprize.org/docs/34_prizes.md`) :
+  barre = 10 lettres qui se suivent, sur une ligne ou deux lignes de suite, dans au moins 5 régions réservées ; la page
+  permet de faire tourner un modèle sur les régions réservées pendant le développement, pas d'entraîner dessus. Notre
+  règle (« jamais lu ni inféré ») est plus stricte et reste en vigueur.
+- **À ne pas oublier.** 10 des 13 volumes GP 2027 sont aussi éligibles à First Letters (tous sauf 0211, 0358 et 1447 ;
+  `prizeEligibility.json` de villa, 22/12) : la règle « jamais d'étiquettes » s'y applique, même dans leurs deux tiers bas.
 
 ## Reprise : à lire en premier (22/12)
 
