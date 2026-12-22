@@ -24,6 +24,9 @@ que le jury demande (« diverse real data, not one cherry-picked region »).
 
 ## Option 3 : dossier pour le 3D Ink Detection Prize (date limite : 10/01/2027, 23 h 59 heure du Pacifique)
 
+(Règles ci-dessous lues le 16/12 et en partie dépassées : Jonathan parle le 22/12 de « texte lisible dans au moins
+5 régions réservées ». Les relire sur la page du prix le jour même et noter la date de lecture : la page fait foi.)
+
 Règles (page des prix) : prédiction sur un cube d'au plus 2,5 mm (256³ à 9 µm), sans segmentation ni maillage,
 mêmes poids pour tous les rouleaux, aucune donnée du tiers supérieur des volumes GP 2027 à l'entraînement (ni le
 modèle de départ), liste de chaque volume et région d'entraînement avec coordonnées, code + poids + données

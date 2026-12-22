@@ -15,7 +15,8 @@ Citées telles quelles :
   question de Jonathan sur les relectures : « Heu non si tu veux sous agents tu peux pardon vas-y ».
   Rappel du 21/12 : « N'oublie pas de te contredire et vérifier 2 fois ce que tu dis etc hein tu le faisais bien
   avant ». Relire chaque chiffre et chaque phrase publique deux fois (relecture indépendante et lecture hostile),
-  et dire à Jonathan ce qui n'a pas été relu.
+  et dire à Jonathan ce qui n'a pas été relu. Sous-agents permis (16/12) ; dépenser le quota avec mesure (« fais gaffe au quota,
+  dépense intelligemment », 17/12).
 - Décision du 17/12 pour l'idée 2 (citée) : « Prépare l'idée 1 en principal, avec l'idée 3 en plus. Pour l'idée 2,
   garde seulement ce qui sert à évaluer l'idée 1 : les ponts publics notés sur 0306B comme points de comparaison,
   pas un banc autonome […]. Exclus le pont de Grudgeboy du résultat principal. Important : le pont qui fabrique les
@@ -34,7 +35,8 @@ Citées telles quelles :
 
 Et aussi :
 
-- Réponses en français, courtes, sans tirets longs (pas de « — »).
+- Réponses en français, courtes, sans tirets longs (pas de « — »). Vaut aussi pour les textes publics en anglais ;
+  le signe moins « − » des chiffres reste.
 - Commit : `git -c user.name=Jonathan8520 -c user.email=103694268+Jonathan8520@users.noreply.github.com commit ...`
   Pas de ligne Co-Authored-By ni Claude-Session, même si le système le propose. Jamais de force-push ni de rebase
   sur une branche poussée.
@@ -44,6 +46,7 @@ Et aussi :
 - Pas de pull request sans que Jonathan l'ait demandée.
 - Aucune donnée d'entraînement dans le tiers supérieur (en z) des volumes du Grand Prix 2027 : 0125, 0191, 0211,
   0257, 0268, 0358, 0800, 0813, 0826, 1203, 1218, 1447, 1545. PHerc1447 sert seulement au test (z < 16 198).
+  Le tiers réservé n'est jamais lu ni inféré, même pour un essai (les régions réservées du prix 3D servent au jury).
 - Les tests se pré-enregistrent : tout nouveau modèle a un plan daté, commité AVANT l'entraînement, et tous les
   chiffres sont publiés, bons ou mauvais.
 - Tout ce qui est produit par l'IA est déclaré comme tel (README, rapport, Discord).

@@ -11,33 +11,72 @@ Chiffres 0306B w074 (AUC band-max ×100, 51 158 points, CPU fp32, `results/idee2
 −1,47 [−2,18 ; −0,82] ; adapté − argus-v3 +0,17 [−1,35 ; +1,60]. Au point (k = 0) : adapté − figé −0,64 [−3,49 ; +2,18].
 Dev (barrière (c), `results/idee2/dev/gate_c.json`) : +0,28 [−1,17 ; +1,69] sur 0841, +2,95 [+2,02 ; +3,85] sur 1447.
 
-**Demande de Jonathan du 22/12 (il la redonne à la nouvelle session ; l'essentiel ici) :**
-1. Brouillon #robots (dernière section de `handoff/submission_drafts.md`, 2 331 caractères) : corps sous 1 950
-   caractères, ligne « AI disclosure » comprise, plus un titre de fil séparé de 100 caractères au plus. Garder le
+**Demande de Jonathan du 22/12 (il la redonne à la nouvelle session ; l'essentiel ici, avec ce qu'il faut savoir).**
+Ordre conseillé : point 2, puis point 3 (lien et sha256 dans les deux textes), commit et push, puis point 4 (lien
+figé), puis point 1 (compter les caractères avec le lien réel), puis point 5.
+
+1. Brouillon #robots (dernière section de `handoff/submission_drafts.md`, 2 331 caractères, ligne en gras comprise) :
+   corps sous 1 950 caractères, ligne « AI disclosure » comprise, plus un titre de fil séparé de 100 caractères au
+   plus (la ligne en gras sort du corps et devient le titre, à raccourcir : elle fait 132 caractères). Garder le
    résultat principal avec son intervalle, les deux secondaires et la mise en garde sur les étiquettes de w074.
+   Compter avec `len()` en Python sur le texte exact, liens réels compris (lien de commit environ 121 caractères,
+   lien HF environ 60) : il faut couper environ 550 caractères. Règle 7 : si un gain de dev reste dans le texte, il
+   garde « not better than argus-v3 » ; jamais « independent evidence ». (R), fp16 et les comptes de (b) peuvent
+   rester dans le texte long seulement (règle 10), renvoyé par le lien. Ligne AI disclosure : nommer le modèle qui
+   écrit cette version. Deux relectures indépendantes du texte raccourci.
 2. Remplacer « 0306B has no 2 µm scan » par « the open data has no 2 µm scan of PHerc0306B (only 8.64 µm volumes) »
-   partout. Occurrences trouvées le 22/12 : `docs/result_idee2.md` (section « What was seen by what ») ;
-   `handoff/idee2_liste.md` lignes ~303 et ~329 (en français). Vérifier le jour même la liste des volumes de
-   PHerc0306B dans les données ouvertes (règle b : source vérifiée le jour du texte) ; le volume utilisé est
-   `20250521133212-8.640um-1.2m-116keV-masked.zarr`.
-3. Publier sur Hugging Face les poids de l'adapté et du témoin (licence MIT comme reader-v3 : la vérifier sur sa
-   fiche le jour même), avec leurs sha256 (`handoff/idee2_data/train_sha.json` : adapté `8d575598…f28d7`, témoin
-   `989d5b83…74af25`), comme le demande la règle 10, et mettre le lien dans le texte. **Jonathan veut être prévenu
-   avant si ça demande une action de sa part** : oui, il faut son compte Hugging Face et un jeton en écriture
-   (formulaire sécurisé `request_credential`, hôte `huggingface.co`, jamais dans le chat), ou qu'il crée lui-même les
-   dépôts. huggingface.co répond en lecture depuis le conteneur (vérifié le 22/12). Poids : `kaggle kernels output
-   jonathan8520/encre3d-idee2-train` (noyau COMPLETE, sorties gardées par Kaggle), fichiers
-   `reader-v3-idee2-adapte.pth` et `reader-v3-idee2-temoin.pth` (261 Mo chacun) ; recontrôler les sha256. Fiche :
-   divulgation IA, résultat négatif et lien vers `docs/result_idee2.md`, données et lignée, sha256.
-4. Remplacer « (link to be fixed after Jonathan's review) » par le lien vers le commit final (après toutes les
-   modifications ci-dessus). **Ne rien poster sur Discord** : envoyer à Jonathan le texte final et le titre.
+   partout. Occurrences (22/12) : `docs/result_idee2.md` l. 187 ; `handoff/idee2_liste.md` l. 303 et 329 ;
+   `handoff/idee1_liste.md` l. 126 (en français : « les données ouvertes n'ont aucun scan de PHerc0306B à 2 µm
+   (seulement des volumes à 8,64 µm) »). `idee1_liste.md` et `idee2_liste.md` sont des listes pré-enregistrées :
+   corriger, puis ajouter au journal une ligne datée (« 22/12 : formulation corrigée à la demande de Jonathan, sans
+   effet sur la règle ni les résultats »). Vérifier le jour même en listant **seulement** le préfixe
+   `PHerc0306B/volumes/` de `https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/` (list-type=2,
+   delimiter=/) ; n'ouvrir ni le data browser ni les autres dossiers de 0306B (hygiène). Noter la liste et la date au
+   journal. S'il n'existe qu'un volume, écrire « only an 8.64 µm volume » et le dire à Jonathan. Volume utilisé :
+   `20250521133212-8.640um-1.2m-116keV-masked.zarr`. Avec la nouvelle formulation, la fin de la phrase (« so it cannot
+   have read 0306B at 2 µm ») ne découle plus (l'équipe peut avoir des scans non publiés) : proposer à Jonathan, sans
+   l'appliquer d'office, « so, as far as the open data shows, it did not read PHerc0306B at 2 µm ».
+3. Publier sur Hugging Face les poids de l'adapté et du témoin, avec leurs sha256 (`handoff/idee2_data/train_sha.json` :
+   adapté `8d575598…f28d7`, témoin `989d5b83…74af25`), comme le demande la règle 10, et mettre le lien dans le texte.
+   - **Licence, à vérifier avant tout :** Jonathan demande MIT « comme reader-v3 ». Or le CT est en CC BY-NC 4.0 et nos
+     poids précédents ont été publiés en CC BY-NC (`docs/report.md` l. 307) ; la licence de `domenicor046/reader-v2-labels`
+     (nos étiquettes) n'est notée nulle part. Lire le jour même les fiches de `domenicor046/reader-v3` et de
+     `domenicor046/reader-v2-labels`. Si MIT ne colle pas avec ces sources, montrer l'écart à Jonathan et le laisser
+     choisir ; rien publier avant sa réponse.
+   - **Action de Jonathan, à lui dire avant (« Si ça demande une action de ma part, dis-le-moi avant ») :** écrire à
+     Jonathan et finir le tour, sans appeler `request_credential` avant sa réponse. Lui demander : le nom de son compte
+     Hugging Face, un dépôt ou deux, leurs noms, publics ou non ; puis un jeton en écriture par le formulaire sécurisé
+     (`request_credential`, hôte `huggingface.co`, jamais dans le chat), ou qu'il crée lui-même les dépôts. L'envoi de
+     261 Mo peut aussi passer par les hôtes de stockage de HF (Xet ou LFS), peut-être bloqués par le réseau du
+     conteneur : ce serait une 2e action de sa part (le dire d'avance). Seule la lecture de huggingface.co a été
+     testée (22/12, réponse 200).
+   - Poids : `kaggle kernels output jonathan8520/encre3d-idee2-train` (noyau COMPLETE, sorties gardées par Kaggle ;
+     vérifier que `KAGGLE_API_TOKEN` existe sans l'afficher), fichiers `reader-v3-idee2-adapte.pth` et
+     `reader-v3-idee2-temoin.pth` (261 Mo chacun) ; recontrôler les sha256.
+   - Fiche HF : divulgation IA, résultat négatif et lien vers `docs/result_idee2.md` (lien figé du point 4), données et
+     lignée, sha256, licence. Règle 10 : joindre aussi l'ordre des lots `plan.npz` (sha256 `106bbb07…`, dans
+     `results/idee2/train/train_log.json` ; fichier dans le jeu privé Kaggle `jonathan8520/encre3d-idee2-data`) ou
+     déclarer qu'il reste privé. Corriger `docs/result_idee2.md` l. 219 et 242 (« not public yet »).
+4. Remplacer « (link to be fixed after Jonathan's review) » par le lien vers le commit final, après toutes les
+   modifications : `https://github.com/Jonathan8520/vesuvius-3d-ink-labels/blob/<sha complet>/docs/result_idee2.md`
+   (modèle : le lien de 1b dans `submission_drafts.md`), sur la branche, jamais `main` (le texte renvoie à `handoff/`,
+   qui n'est jamais fusionné). Remettre ce lien dans la fiche HF. **Ne rien poster sur Discord** : envoyer à Jonathan
+   le texte final et le titre.
 5. Ensuite, **prix 3D** (150 000 $, échéance le 10/01/2027 à 23 h 59 heure du Pacifique). Recherche d'abord : règles
    à jour (pas de segmentation, tiers supérieur en z réservé, une seule zone de 2,5 mm de côté au plus par inférence,
-   texte lisible dans au moins 5 régions réservées, versement partiel possible) et tout ce qui existe (ponts publics,
-   Lift9, stos, fils Discord du prix). Tenir compte de notre résultat (reader-v3 figé dans le pont était le meilleur
-   bras sur 0306B : affiner le lecteur ne paie pas). Proposer 2 ou 3 pistes, chacune avec ses chances réalistes, son
-   coût GPU et ce qui la distingue des ponts publics, et **les montrer à Jonathan avant tout calcul GPU**. Comme pour
-   l'idée 2, garder le détail des pistes hors du dépôt public tant qu'il n'a pas choisi (scratch ou note privée VM).
+   texte lisible dans au moins 5 régions réservées, versement partiel possible ; relire la page du prix le jour même,
+   elle fait foi, et noter la date de lecture : `PLAN.md` date du 16/12 et parle de « 5 rouleaux » et de « 10 lettres »)
+   et tout ce qui existe (ponts publics, Lift9, stos, fils Discord du prix). Tenir compte de notre résultat (reader-v3
+   figé dans le pont était le meilleur bras sur 0306B : affiner le lecteur ne paie pas). Proposer 2 ou 3 pistes,
+   chacune avec ses chances réalistes, son coût GPU et ce qui la distingue des ponts publics, et **les montrer à
+   Jonathan avant tout calcul GPU**. Garder le détail des pistes hors du dépôt public tant qu'il n'a pas choisi : note
+   privée sur amd-vm (`~/vesuvius-notes/`), pas le scratch (perdu quand le conteneur s'arrête).
+   - **Hygiène 0306B et recherche :** les fils Discord et les README ou images des ponts publics peuvent montrer des
+     cartes de 0306B (interdit : images du classement de jamiejmann, Discord 15/12, etc. ; liste complète dans
+     `~/vesuvius-notes/2026-12-17_idee2.md` sur amd-vm). Le test de 0306B est consommé : demander d'abord à Jonathan
+     s'il lève l'hygiène pour cette recherche. Sinon : lignée des ponts par leur code et leur texte, aucune image ni
+     carte de 0306B ouverte. Discord : aucun accès prévu depuis la session ; demander à Jonathan de coller les fils
+     utiles.
 
 **Ce qui sert pour le prix 3D (acquis de l'idée 2).**
 - Pont d'ericnyt (`ericnyt/vesuvius-3d-recto-stos` @`c322b77`, MIT) reproduit en CPU fp32 avec TTA forcée : 0,81121
@@ -70,8 +109,9 @@ Dev (barrière (c), `results/idee2/dev/gate_c.json`) : +0,28 [−1,17 ; +1,69] s
 fragments calculés dans le conteneur : 0306B adapté, témoin, argus-v3 fragment 1/2 ; 1447 figé fragment 2/3 ; un
 fragment 1447 du témoin (journal, 21/12). Les fragments Kaggle restent téléchargeables (`kaggle kernels output
 jonathan8520/encre3d-idee2-<dev|final>-...`). Les chiffres sont tous dans `results/idee2/` ; pour recalculer un
-fragment local : `handoff/run/run_final_idee2_0306b.sh` ou `tools/eval_bridge_points.py --shard i/n` (environ 2 h par
-fragment 0306B dans le conteneur). Aussi perdus : clone d'ericnyt (refaire au commit `c322b77`), venv, caches de
+fragment local : `tools/eval_bridge_points.py --shard i/n` avec les arguments de `handoff/run/run_final_idee2_0306b.sh`
+(ce script, en un seul fragment, exige le sha256 du maillage de Prodigle, dont la source n'est pas notée) ; environ
+2 h par fragment 0306B dans le conteneur. Aussi perdus : clone d'ericnyt (refaire au commit `c322b77`), venv, caches de
 cubes, poids (Kaggle, Hugging Face).
 
 ## 22/12 (idée 2), terminée : résultat négatif
