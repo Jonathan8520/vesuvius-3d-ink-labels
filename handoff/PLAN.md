@@ -42,6 +42,13 @@ meilleurs même si personne n'atteint le seuil (10 lettres lisibles dans 5 roule
 4. Livrables : `docs/3d_ink_prize.md` (méthode, lignée, zones d'entraînement, commande), script, brouillon des
    réponses au formulaire pour Jonathan.
 
+**Mise à jour du 22/12 :** idée 2 finie, négative (`docs/result_idee2.md`) : sur 0306B, reader-v3 figé dans le
+pont d'ericnyt est le meilleur bras ; l'affiner sur les images du pont ne paie pas. Suite demandée par Jonathan le
+22/12 (détail dans `STATE.md`, section « Reprise ») : finir les textes de l'idée 2 (Discord, poids sur Hugging Face,
+lien figé), puis l'option 3 (prix 3D, 10/01) : recherche d'abord (règles à jour, ponts publics, Lift9, stos, fils
+Discord), 2 ou 3 pistes chiffrées montrées à Jonathan avant tout GPU. Le choix du modèle (point 1 ci-dessous) est à
+revoir à la lumière de l'idée 2 : le plan d'origine partait de `wise05` (stos), avant les ponts.
+
 **Mise à jour du 17/12 :** 1b fini (arrêt (c), résultat négatif publié dans `docs/result_1b.md`). Suite décidée
 par Jonathan : idée 2 = lecteur adapté aux ponts + épaisseur de tranche (voir `STATE.md` et `RULES.md`), test unique
 PHerc0306B w074, publication avant le 28/12 ; dossier 3D (option 3) avant le 10/01.

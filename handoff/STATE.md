@@ -1,4 +1,78 @@
-# État au 16/12/2026 (mis à jour l'après-midi)
+# État (dernière mise à jour : 22/12/2026, fin de la session de l'idée 2)
+
+## Reprise : à lire en premier (22/12)
+
+**Où on en est.** Idée 2 finie, résultat **négatif**, rien publié, rien sur `main`. Branche
+`claude/amazing-goodall-qvlbby` (le dernier commit de cette session suit `a453464`). Journal complet de l'idée 2 :
+`handoff/idee2_liste.md` (règles 1 à 10, amendements datés, journal jour par jour).
+
+Chiffres 0306B w074 (AUC band-max ×100, 51 158 points, CPU fp32, `results/idee2/final/final_0306B.json`) : figé
+86,10 ; adapté 79,35 ; témoin 80,82 ; argus-v3 79,18. Adapté − figé −6,75 [−8,70 ; −4,85] (négatif) ; adapté − témoin
+−1,47 [−2,18 ; −0,82] ; adapté − argus-v3 +0,17 [−1,35 ; +1,60]. Au point (k = 0) : adapté − figé −0,64 [−3,49 ; +2,18].
+Dev (barrière (c), `results/idee2/dev/gate_c.json`) : +0,28 [−1,17 ; +1,69] sur 0841, +2,95 [+2,02 ; +3,85] sur 1447.
+
+**Demande de Jonathan du 22/12 (il la redonne à la nouvelle session ; l'essentiel ici) :**
+1. Brouillon #robots (dernière section de `handoff/submission_drafts.md`, 2 331 caractères) : corps sous 1 950
+   caractères, ligne « AI disclosure » comprise, plus un titre de fil séparé de 100 caractères au plus. Garder le
+   résultat principal avec son intervalle, les deux secondaires et la mise en garde sur les étiquettes de w074.
+2. Remplacer « 0306B has no 2 µm scan » par « the open data has no 2 µm scan of PHerc0306B (only 8.64 µm volumes) »
+   partout. Occurrences trouvées le 22/12 : `docs/result_idee2.md` (section « What was seen by what ») ;
+   `handoff/idee2_liste.md` lignes ~303 et ~329 (en français). Vérifier le jour même la liste des volumes de
+   PHerc0306B dans les données ouvertes (règle b : source vérifiée le jour du texte) ; le volume utilisé est
+   `20250521133212-8.640um-1.2m-116keV-masked.zarr`.
+3. Publier sur Hugging Face les poids de l'adapté et du témoin (licence MIT comme reader-v3 : la vérifier sur sa
+   fiche le jour même), avec leurs sha256 (`handoff/idee2_data/train_sha.json` : adapté `8d575598…f28d7`, témoin
+   `989d5b83…74af25`), comme le demande la règle 10, et mettre le lien dans le texte. **Jonathan veut être prévenu
+   avant si ça demande une action de sa part** : oui, il faut son compte Hugging Face et un jeton en écriture
+   (formulaire sécurisé `request_credential`, hôte `huggingface.co`, jamais dans le chat), ou qu'il crée lui-même les
+   dépôts. huggingface.co répond en lecture depuis le conteneur (vérifié le 22/12). Poids : `kaggle kernels output
+   jonathan8520/encre3d-idee2-train` (noyau COMPLETE, sorties gardées par Kaggle), fichiers
+   `reader-v3-idee2-adapte.pth` et `reader-v3-idee2-temoin.pth` (261 Mo chacun) ; recontrôler les sha256. Fiche :
+   divulgation IA, résultat négatif et lien vers `docs/result_idee2.md`, données et lignée, sha256.
+4. Remplacer « (link to be fixed after Jonathan's review) » par le lien vers le commit final (après toutes les
+   modifications ci-dessus). **Ne rien poster sur Discord** : envoyer à Jonathan le texte final et le titre.
+5. Ensuite, **prix 3D** (150 000 $, échéance le 10/01/2027 à 23 h 59 heure du Pacifique). Recherche d'abord : règles
+   à jour (pas de segmentation, tiers supérieur en z réservé, une seule zone de 2,5 mm de côté au plus par inférence,
+   texte lisible dans au moins 5 régions réservées, versement partiel possible) et tout ce qui existe (ponts publics,
+   Lift9, stos, fils Discord du prix). Tenir compte de notre résultat (reader-v3 figé dans le pont était le meilleur
+   bras sur 0306B : affiner le lecteur ne paie pas). Proposer 2 ou 3 pistes, chacune avec ses chances réalistes, son
+   coût GPU et ce qui la distingue des ponts publics, et **les montrer à Jonathan avant tout calcul GPU**. Comme pour
+   l'idée 2, garder le détail des pistes hors du dépôt public tant qu'il n'a pas choisi (scratch ou note privée VM).
+
+**Ce qui sert pour le prix 3D (acquis de l'idée 2).**
+- Pont d'ericnyt (`ericnyt/vesuvius-3d-recto-stos` @`c322b77`, MIT) reproduit en CPU fp32 avec TTA forcée : 0,81121
+  sur le banc PR #2877 de 0841 (publié 0,8117). Enveloppe : `handoff/checks/2026-12-17/run_pr2877_tta.py`.
+- Outil de notation du pont aux points enregistrés : `tools/eval_bridge_points.py` (cubes 256 pas 192 sur grille
+  globale, fusion par fragments à couverture exacte, `--resume-dir`, `--zmax` obligatoire, sha256 vérifié avant
+  chargement) ; `kaggle/eval_idee2_dev.py` + `kaggle/make_dev_kernels.py` pour des noyaux Kaggle CPU en fragments ;
+  analyse finale `tools/idee2_final.py` (deux calculs indépendants) ; bootstrap `tools/compare_models.py`.
+- Ombilic sous une limite de z (CT seul) : `handoff/checks/2026-12-17/estimate_umbilicus_zmax.py`, fichiers dans
+  `handoff/checks/2026-12-17/umbilicus/` (1447 : z < 16 198 ; 0306B).
+- Points de test : 0841 (banc PR #2877), 1447 w058/w060 (z < 16 198), 0306B w074 (jeu privé Kaggle
+  `jonathan8520/encre3d-0306b-points`). **0841, 1447 et maintenant 0306B ont tous été regardés** : aucun n'est plus un
+  test vierge. L'hygiène 0306B (ne pas ouvrir les cartes ou prédictions des autres) reste en vigueur tant que
+  Jonathan ne l'a pas levée.
+- Lecture du résultat : sur 0306B, l'avance du figé vient surtout de la bande ±4 voxels (au point, écart non
+  significatif) ; les étiquettes de w074 peuvent favoriser reader-v3 (hypothèse non testée). Épaisseur déclarée
+  (idée 3) : ±5 voxels.
+
+**Pièges pratiques appris (17-22/12).**
+- Kaggle CPU : environ 386 s par cube 256³ (3 fois plus lent que ce conteneur, 120 à 160 s) ; 5 sessions CPU à la
+  fois, 12 h maximum par session (un noyau a été coupé à 12 h) : découper en fragments.
+- Le conteneur s'arrête quand la session est inactive : tout calcul long doit être reprenable (caches `--resume-dir`,
+  `CUBE_CACHE`). Les rappels programmés (`send_later`) ne sont pas fiables (un est arrivé avec 45 h de retard).
+- Mémoire (16 Go) : au plus 2 exports en parallèle, 1 évaluation 1447 locale à la fois. Tuiles LZW : installer
+  `imagecodecs`. Téléchargements Kaggle limités en débit : réessayer en espaçant.
+- GPU Kaggle utilisé pour l'idée 2 : environ 1 h 20 de T4 (deux affinages) + le contrôle fp16. Vérifier le quota
+  hebdomadaire restant sur Kaggle avant de proposer un coût.
+
+**Perdu avec le conteneur de cette session (scratch), et comment le refaire.** Sorties point par point (npz) des
+fragments calculés dans le conteneur : 0306B adapté, témoin, argus-v3 fragment 1/2 ; 1447 figé fragment 2/3 ; un
+fragment 1447 du témoin (journal, 21/12). Les fragments Kaggle restent téléchargeables (`kaggle kernels output
+jonathan8520/encre3d-idee2-<dev|final>-...`). Les chiffres sont tous dans `results/idee2/` ; pour recalculer un
+fragment local : `handoff/run/run_final_idee2_0306b.sh` ou `tools/eval_bridge_points.py --shard i/n` (environ 2 h par
+fragment 0306B dans le conteneur). Aussi perdus : clone d'ericnyt (refaire au commit `c322b77`), venv, caches de
+cubes, poids (Kaggle, Hugging Face).
 
 ## 22/12 (idée 2), terminée : résultat négatif
 
@@ -6,9 +80,9 @@
   Jonathan) : adapté − figé = −6,75 [−8,70 ; −4,85], **négatif** ; adapté − témoin −1,47 [−2,18 ; −0,82] ; adapté −
   argus-v3 +0,17 [−1,35 ; +1,60]. 0306B est maintenant utilisé (plus un test mis de côté).
 - Texte public `docs/result_idee2.md` et brouillon #robots (`handoff/submission_drafts.md`) relus deux fois, corrigés,
-  **non publiés** : Jonathan décide. Rien sur `main`.
-- Restes possibles : lecteurs sur rendus de maillage (secondaire de la règle 6, non fait), poids non publiés (règle 10),
-  dossier du prix 3D avant le 10/01.
+  **non publiés** : Jonathan décide. Rien sur `main`. La version corrigée n'a pas eu de troisième relecture.
+- Restes possibles : lecteurs sur rendus de maillage (secondaire de la règle 6, non fait), poids non publiés (règle 10,
+  demandé le 22/12), dossier du prix 3D avant le 10/01.
 
 ## Mis à jour le 16/12
 

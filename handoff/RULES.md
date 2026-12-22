@@ -13,6 +13,9 @@ Citées telles quelles :
   « Ok continue défoule toi vérifie tout au moins 2 fois » : sous-agents et workflows permis pour vérifier, chaque
   point au moins deux fois. Les autres règles ne changent pas. Confirmé le 16/12 (fin d'après-midi), après la
   question de Jonathan sur les relectures : « Heu non si tu veux sous agents tu peux pardon vas-y ».
+  Rappel du 21/12 : « N'oublie pas de te contredire et vérifier 2 fois ce que tu dis etc hein tu le faisais bien
+  avant ». Relire chaque chiffre et chaque phrase publique deux fois (relecture indépendante et lecture hostile),
+  et dire à Jonathan ce qui n'a pas été relu.
 - Décision du 17/12 pour l'idée 2 (citée) : « Prépare l'idée 1 en principal, avec l'idée 3 en plus. Pour l'idée 2,
   garde seulement ce qui sert à évaluer l'idée 1 : les ponts publics notés sur 0306B comme points de comparaison,
   pas un banc autonome […]. Exclus le pont de Grudgeboy du résultat principal. Important : le pont qui fabrique les
@@ -20,6 +23,14 @@ Citées telles quelles :
   la liste de contrôle remplie avant tout GPU. » Et : « plus de modèle 3D natif appris sur un seul rouleau ».
 - Hygiène du test 0306B : n'ouvrir aucune carte ni prédiction de modèle sur 0306B, y compris celles publiées par
   d'autres (liste dans `STATE.md`). Ne rien ouvrir du tiers réservé des volumes GP 2027.
+  0306B w074 a servi de test unique à l'idée 2 (21-22/12) : ce n'est plus un test vierge, mais l'hygiène reste en
+  vigueur tant que Jonathan ne l'a pas levée.
+- Passage final (décision du 21/12, citée) : « sur CPU fp32, dans les mêmes conditions que le dev et la barrière
+  (c) […] Fragments en parallèle (noyaux Kaggle CPU et conteneur), aucune AUC calculée avant que tous les bras soient
+  complets. Ensuite, envoie-moi seulement les chiffres et le texte public, sans rien publier. »
+- 22/12 : « Si ça demande une action de ma part, dis-le-moi avant. » « Ne poste rien sur Discord : envoie-moi le
+  texte final et le titre. » Message Discord : corps sous 1 950 caractères, ligne « AI disclosure » comprise (limite
+  Discord 2 000) ; titre de fil séparé de 100 caractères au plus.
 
 Et aussi :
 
