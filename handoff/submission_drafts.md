@@ -97,3 +97,18 @@ AI disclosure: run and written by Claude (Anthropic, Claude Opus 5.5) via Claude
 - Caveats: the organisers' labelling method puts a model in the loop (0841), and the 1447 labels were probably guided by a 2D model (our inference). reader-v3 reads about ±14 voxels around the mesh; the 3D models are scored within ±4. The teacher was not validated on the 846 training surfaces. The 0841 half was hard for any v8b fine-tune (v8b was selected on 0841); 1447 is the cleaner half.
 - One recipe, one run: this does not show that distilling a surface reader into 3D cannot work.
 - Write-up, files and checks: https://github.com/Jonathan8520/vesuvius-3d-ink-labels/blob/cfd8f95859822934eaf65387ed6326573e142937/docs/result_1b.md
+
+## Résultat idée 2 (négatif) : brouillon pour #robots, non posté (Jonathan décide)
+
+Texte long : `docs/result_idee2.md` (branche `claude/amazing-goodall-qvlbby`). Chiffres copiés de
+`results/idee2/` et `handoff/idee2_data/`. Le lien figé sera mis au commit final après relecture.
+
+AI disclosure: run and written by Claude (Anthropic, Claude Opus 5.5) via Claude Code, directed by Jonathan8520, posted with his approval. Model output; treat it as a proposal to verify.
+
+**Negative result, pre-registered: fine-tuning reader-v3 on the images of a mesh-free 3D bridge did not help on a held-out scroll**
+- Bridge: ericnyt's vesuvius-3d-recto-stos (`c322b77`), unchanged, reproduced on CPU at 0.8112 on the PR #2877 PHerc0841 benchmark (published 0.8117). No 3D model, no mesh at inference.
+- Training: reader-v3 fine-tuned 3000 steps on 3,550 bridge-leaf tiles from 129 cubes of 6 permitted scrolls (reader-v2-labels reprojected, no new label), plus a matched witness fine-tuned on mesh renders of the same regions. Rule, gate and single test committed before training.
+- Gate on PHerc0841 and PHerc1447 (already looked at): adapted − frozen reader-v3 inside the bridge = +0.28 [−1.17, +1.69] and +2.95 [+2.02, +3.85] band-max AUC points: passed. But no gain next to the ink, and no gain over argus-v3.
+- Single test, PHerc0306B w074 (51,158 points, CPU fp32): frozen 86.10, adapted 79.35, witness 80.82, argus-v3 79.18. Adapted − frozen = −6.75 [−8.70, −4.85]: negative. Adapted − witness = −1.47 [−2.18, −0.82]: the bridge images hurt compared with mesh renders. Adapted − argus-v3 = +0.17 [−1.35, +1.60]: no better than argus-v3, the public fine-tune of reader-v3 on the same labels.
+- Caveats: the w074 labels favour readers close to reader-v3, and all three fine-tunes lose 5 to 7 points here; at the label point itself the gap is much smaller. One recipe, one run.
+- Write-up, files and checks: (link to be fixed after review)
