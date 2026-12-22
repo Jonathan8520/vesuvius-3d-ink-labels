@@ -1,7 +1,7 @@
-# Idea 2: a 2D ink reader fine-tuned on the images of a mesh-free 3D bridge (draft, results pending)
+# Idea 2: a 2D ink reader fine-tuned on the images of a mesh-free 3D bridge (negative result)
 
 AI disclosure: run and written by Claude (Anthropic) via Claude Code, directed by Jonathan8520. Model output; treat it
-as a proposal to verify. Draft of 2026-12-21: the method below is final; the results sections are still empty.
+as a proposal to verify. Date: 2026-12-22.
 
 ## In one paragraph
 
@@ -10,9 +10,11 @@ the CT alone and lets a 2D surface reader read them. We asked whether the 2D rea
 if it is fine-tuned on the bridge's own leaf images instead of mesh renders. We fine-tuned reader-v3 on bridge leaves
 of 6 permitted scrolls (existing labels reprojected, no new label), with a matched witness fine-tuned on mesh renders
 of the same regions and labels. The rule, the gate and the single held-out test (PHerc0306B w074) were committed
-before training. On the two development scrolls the adapted reader beats the frozen reader-v3 inside the bridge
-(+0.28 and +2.95 AUC points), which passed the gate to the single test, but it does not beat argus-v3, and its gain
-disappears next to the ink. [Test result: to be filled.]
+before training. On the two development scrolls the adapted reader beat the frozen reader-v3 inside the bridge
+(+0.28 and +2.95 AUC points), which passed the gate to the single test, but it did not beat argus-v3, and its gain
+disappeared next to the ink. **On the single held-out test, PHerc0306B w074, the adapted reader is worse than the
+frozen reader-v3 inside the same bridge: −6.75 [−8.70, −4.85] AUC points, a negative result.** It is also worse than its
+matched witness (−1.47 [−2.18, −0.82]) and does not beat argus-v3 (+0.17 [−1.35, +1.60]).
 
 ## What was done
 
@@ -99,9 +101,39 @@ Differences, paired 64³ block bootstrap, 95 % intervals (192³ blocks in the JS
   own script (0.81121); an independent second AUC computation (`tools/idee2_thickness.py`, k = 4) reproduces every
   number of the first table to 0.01.
 
-### Final test, PHerc0306B w074
+### Final test, PHerc0306B w074 (single pass, run once)
 
-[To be filled after the single pass (CPU fp32, arms frozen, adapted, witness, argus-v3).]
+- **Run:** CPU fp32, same tool and settings as the development scrolls (Jonathan's choice, stricter than the rule:
+  on the check segment, fp16 moved the adapted arm by +0.39 point and the frozen arm by −0.01). 51,158 points
+  (13,851 ink), 114 cubes. No AUC was computed before all four arms had finished.
+- **Arms:** frozen reader-v3, adapted, witness, argus-v3. The closed list also had reader-v3 2D on Prodigle's mesh
+  (ceiling) and three public bridges; they were cut before launch, in the order fixed by the rule: the public bridges'
+  lineage was not established from their code, and the mesh's source was not recorded (finding it again means
+  reopening a repository that holds model outputs on PHerc0306B). So no ceiling is given.
+
+Band-max AUC ×100 (`results/idee2/final/final_0306B.json`):
+
+| frozen reader-v3 | adapted | witness | argus-v3 |
+|---|---|---|---|
+| 86.10 | 79.35 | 80.82 | 79.18 |
+
+| Difference (64³ blocks, 95 %) | value | class |
+|---|---|---|
+| **adapted − frozen (main result)** | **−6.75 [−8.70, −4.85]** (192³: [−9.52, −4.19]) | **negative** |
+| adapted − witness | −1.47 [−2.18, −0.82] | entirely below 0 |
+| adapted − argus-v3 | +0.17 [−1.35, +1.60] | inconclusive |
+
+- **Reading fixed in advance:** the bridge-adapted reader is worse than the frozen reader-v3 on the held-out scroll.
+  Since adapted − witness is entirely below 0, the bridge images hurt compared with fine-tuning on mesh renders
+  only. The adapted reader does not beat argus-v3.
+- **Not independent evidence of reading quality.** The w074 labels were traced on images that favour readers close to
+  reader-v3. All three fine-tunes lose 5 to 7 points against the frozen reader here, while on the development
+  scrolls they gained; part of the gap may come from label style rather than ink.
+- **At the label point (descriptive, outside the rule):** the gap is smaller: frozen 79.38, adapted 78.74, witness
+  78.17, argus-v3 80.12. The frozen reader's score rises with the band (its best single offset, 1 voxel toward the
+  recto, gives 81.0); the fine-tuned readers' scores stay flat (`results/idee2/final/thickness_0306B.json`).
+- **Checks:** two independently written computations agree (`tools/idee2_final.py`: same point estimates, intervals
+  within 0.2); the thickness tool reproduces the four AUCs at k = 4.
 
 ### Annex (idea 3): slab thickness
 
@@ -116,7 +148,16 @@ not the thickness of the ink (`results/idee2/dev/thickness_*.json`, with shifted
 According to published sources, no link in the chain of the adapted reader (start weights, labels, bridge images,
 replay) saw PHerc0306B; the training of the team's 2 µm model that made 66 of the 70 label maps is not published, but
 0306B has no 2 µm scan. The bridge's own 3D distillation, whose corpus includes 0306B, is never loaded. Table and
-sources: `handoff/idee2_liste.md`, section a. On PHerc0306B we have opened no model map or prediction.
+sources: `handoff/idee2_liste.md`, section a. On PHerc0306B we opened only CT, the mesh-derived test points, and,
+once all four arms had finished, the four arms' scores at those points.
+
+## Departures from the rule (all declared in the journal)
+
+- The orientation check of rule 2 was run late for PHerc0841 and PHerc1447 (after gate (c), before the test); it
+  passed everywhere (more than 99.97 % of points).
+- The "background next to ink" analysis uses 3D distance between points instead of the 1b grid neighbours.
+- The secondary scoring of the readers on mesh renders (rule 6) was not run.
+- The final-pass command was committed after the green light instead of before it (still before any result).
 
 ## What could make this wrong or misleading
 
@@ -134,4 +175,5 @@ sources: `handoff/idee2_liste.md`, section a. On PHerc0306B we have opened no mo
 - Data: `tools/idee2_data.py`, `tools/idee2_pack.py`, lists and logs in `handoff/idee2_data/`.
 - Training: `kaggle/train_idee2.py` (private Kaggle kernel `jonathan8520/encre3d-idee2-train`), logs in
   `results/idee2/train/`, weight hashes in `handoff/idee2_data/train_sha.json`.
-- Scoring: `tools/eval_bridge_points.py`, `kaggle/eval_idee2_dev.py`, gate `tools/idee2_gate.py`.
+- Scoring: `tools/eval_bridge_points.py`, `kaggle/eval_idee2_dev.py`, gate `tools/idee2_gate.py`, final analysis
+  `tools/idee2_final.py`; results in `results/idee2/`.
