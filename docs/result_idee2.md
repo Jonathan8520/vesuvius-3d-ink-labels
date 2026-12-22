@@ -184,7 +184,8 @@ the mesh and the bridge's leaf, not the thickness of the ink (`results/idee2/dev
 
 According to published sources (read on 17 December), no link in the chain of the adapted reader (start weights,
 labels, bridge images, replay) saw PHerc0306B. The training of the team's 2 µm model that made 66 of the 70 label maps
-is not published; 0306B has no 2 µm scan, so it cannot have read 0306B at 2 µm. The bridge's own 3D distillation,
+is not published; the open data has no 2 µm scan of PHerc0306B (only 8.64 µm volumes), so it cannot have read 0306B at
+2 µm. The bridge's own 3D distillation,
 whose corpus includes 0306B, is never loaded. Table and sources: `handoff/idee2_liste.md`, section a.
 
 Contacts with PHerc0306B (full list in `handoff/idee2_liste.md`, section a, and `handoff/idee1_liste.md`). In idea 1b:

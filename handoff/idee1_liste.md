@@ -123,7 +123,7 @@ résultats secondaires déclarés comme déjà regardés. Le reste est inchangé
 | Lift9 v8b | poids de départ | étiquettes reader-v2-labels portées en 3D (0139, 0814, 0500P2, 0009B, 0343P, 0172) ; gribouillis humains stos de 1667, 0139, Paris4, 0009B, 0500P2 ; Tier-2 0139 et 0500P2 ; validation 0814 seulement | README GitHub `andreBurnt/stos-9um-3d-ink` (Method, Data split policy), `reserved_regions.json`, `scripts/build_tier1_replay.py` | non |
 | `scrollprize/stos` | base de v8b et professeur Tier-2 de v8b | 1667, 0139, Paris4, 0814, 0009B, 0500P2 (initialisation non documentée) | fiche HF ; `manifest.json` du bucket stos | non |
 | reader-v2-labels | étiquettes de v8b | 70 cartes : 66 de l'équipe sur les scans 2,2–2,4 µm de 0139, 0814, 0500P2, 0009B, 0343P ; 4 cartes même scan pour 0172 (`timesformer_scroll5_july_retreat`) | fiche HF et `manifest.csv` de `domenicor046/reader-v2-labels` | non |
-| modèle 2 µm de l'équipe (`ink_canonical_2um`) | a fait les 66 cartes de 0139, 0814, 0500P2, 0009B, 0343P (nom de recette `new_canon_autoresearch_recipe` dans les fichiers) | non publié | fiche HF ; S3 : 0306B n'a aucun scan à ~2 µm | ne peut pas l'avoir lu à 2 µm |
+| modèle 2 µm de l'équipe (`ink_canonical_2um`) | a fait les 66 cartes de 0139, 0814, 0500P2, 0009B, 0343P (nom de recette `new_canon_autoresearch_recipe` dans les fichiers) | non publié | fiche HF ; S3 : les données ouvertes n'ont aucun scan de PHerc0306B à 2 µm (seulement des volumes à 8,64 µm) | ne peut pas l'avoir lu à 2 µm |
 | reader-v3 | professeur (lancé par nous sur 846A et 846B) | reader-v2 continué sur des tuiles plus grandes, mêmes données : 0139, 1667, Paris4, 0814, 0009B, 0343P, 0500P2, 0172 | README GitHub `DomRusso2/reader-v3` ; `target_batch_counts` et `description` du point de contrôle | non |
 | reader-v2 | départ de reader-v3 | mêmes 8 rouleaux ; part de ink9um-dense affiné 12k pas sur son corpus (0139, 1667, Paris4, 0814) plus 0009B à 116 keV | `train_config.json` ; `scripts/p009b_train_config.py` | non |
 | ink9um-dense | départ de reader-v2 | 29 représentations de 0139, 1667, Paris4, 0814 ; pseudo-étiquettes du modèle 2 µm | fiche HF, README GitHub | non |
@@ -353,3 +353,9 @@ un usage non publié ne peut pas être exclu. Pixel de w074 : 8,64 µm (rendu de
   son `v12`, README de Lift9). Sur des rouleaux non vus, c'était un échec : 0841 −2,58 [−4,37 ; −0,72] point contre
   v8b, 1447 −0,38 contre v11a. Notre v1 (carte
   2D des Chen sur 846A) : +7,9 sur 846B, rien de net ailleurs. D'où l'arrêt (c) sur 0841 et 1447 avant 0306B.
+- 22/12 : formulation corrigée à la demande de Jonathan, sans effet sur la règle ni les résultats : « 0306B n'a aucun
+  scan à 2 µm » devient « les données ouvertes n'ont aucun scan de PHerc0306B à 2 µm (seulement des volumes à 8,64 µm) ». Vérifié le même jour en
+  listant seulement `PHerc0306B/volumes/` sur le S3 public : deux volumes, tous deux à 8,64 µm,
+  `20250521133212-8.640um-1.2m-116keV-masked.zarr` (celui de nos tests) et
+  `20261202112005-8.640um-1.2m-116keV-vctomo-pag1000-masked.zarr` (nouvelle reconstruction), plus une copie compressée
+  (`…vcd3d.zarr`) de chacun.

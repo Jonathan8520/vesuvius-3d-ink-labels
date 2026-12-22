@@ -300,7 +300,7 @@ ne dépend d'un résultat de (b), de (c) ni de 0306B.
 | volumes CT « masked » de l'équipe | entrée | masque de l'équipe, méthode non documentée ici | S3 | sans objet (donnée d'entrée, la même pour tous) |
 | maillages tifxyz de l'équipe (70 segments) | placent les étiquettes en 3D | géométrie de 6 rouleaux ; outils de segmentation de l'équipe (modèles éventuels non documentés) | S3 `segments/<seg>/mesh/` | non (maillage) ; lecture qui a guidé : non documentée |
 | reader-v2-labels | étiquettes | 66 cartes du modèle 2 µm de l'équipe (0139, 0814, 0500P2, 0009B, 0343P), 4 cartes timesformer (0172) | fiche HF, `manifest.csv` (70 lignes, relu le 17/12) | non |
-| modèle 2 µm de l'équipe (`new_canon_autoresearch_recipe`) | a fait 66 cartes | non publié | fiche HF ; S3 : 0306B n'a que des scans de 8,64 µm | ne peut pas l'avoir lu à 2 µm ; entraînement non publié |
+| modèle 2 µm de l'équipe (`new_canon_autoresearch_recipe`) | a fait 66 cartes | non publié | fiche HF ; S3 : les données ouvertes n'ont aucun scan de PHerc0306B à 2 µm (seulement des volumes à 8,64 µm) | ne peut pas l'avoir lu à 2 µm ; entraînement non publié |
 | `timesformer_scroll5_july_retreat` | a fait 4 cartes (0172) | 0172 (initialisation non documentée ; poids de 2025, avant tout segment public de 0306B) | fiche HF, `manifest.csv` | non |
 | reader-v3 | poids de départ, bras figé | reader-v2 continué sur tuiles 256 puis 384, mêmes données (0139, 1667, Paris4, 0814, 0009B, 0343P, 0500P2, 0172) | `train_config.json` (`DomRusso2/reader-v3`, relu le 17/12) | non |
 | reader-v2, ink9um-dense, `scrollprize/ink_9um` | lignée de reader-v3 | voir 1b | `idee1_liste.md`, tableau a | non |
@@ -326,7 +326,7 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
 
 - « Aucun maillon de la chaîne du lecteur adapté (poids de départ, étiquettes, images du pont, rappel) n'a vu 0306B,
   selon les sources publiées ; l'entraînement du modèle 2 µm de l'équipe, qui a fait 66 des 70 cartes d'étiquettes,
-  n'est pas publié, mais 0306B n'a aucun scan à 2 µm » : tableau a, colonne source.
+  n'est pas publié, mais les données ouvertes n'ont aucun scan de PHerc0306B à 2 µm (seulement des volumes à 8,64 µm) » : tableau a, colonne source.
 - « Le pont fabrique ses images sans aucun modèle appris ; sa distillation 3D, qui a vu 0306B, n'est jamais
   chargée » : code d'ericnyt à `c322b77` (règle 1, tableau a).
 - « Les rouleaux d'entraînement ne sont ni Grand Prix 2027 ni First Letters ; 1447 lu seulement sous z 16 198, ombilic
@@ -530,3 +530,9 @@ sur w074, jamais citée ni utilisée. Aucune carte ni prédiction ouverte.
   complétés, recette complète). Scripts du contrôle de sens et du fond proche de l'encre commités
   (`handoff/checks/2026-12-21/`, sorties identiques). Correction : le plus grand z lu sur 1447 par l'évaluation est
   14 720 (fin du dernier bloc de 128 ; 14 656 était la fin du dernier cube), sous 16 198.
+- 22/12 : formulation corrigée à la demande de Jonathan, sans effet sur la règle ni les résultats : « 0306B n'a aucun
+  scan à 2 µm » devient « les données ouvertes n'ont aucun scan de PHerc0306B à 2 µm (seulement des volumes à 8,64 µm) ». Vérifié le même jour en
+  listant seulement `PHerc0306B/volumes/` sur le S3 public : deux volumes, tous deux à 8,64 µm,
+  `20250521133212-8.640um-1.2m-116keV-masked.zarr` (celui de nos tests) et
+  `20261202112005-8.640um-1.2m-116keV-vctomo-pag1000-masked.zarr` (nouvelle reconstruction), plus une copie compressée
+  (`…vcd3d.zarr`) de chacun.
