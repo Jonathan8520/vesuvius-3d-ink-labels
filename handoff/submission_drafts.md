@@ -126,5 +126,5 @@ Does a 2D ink reader get better inside a mesh-free 3D bridge if it is fine-tuned
 - **Label caveat:** the w074 labels follow a prize image made with a model trained on machine labels that include reader-v3 outputs elsewhere on PHerc0306B. They may favour the frozen reader (not measured).
 - **Limits:** at the label point the gaps are unclear: −0.64 [−3.49, +2.18] vs frozen, +0.57 [−0.34, +1.57] vs witness. One text line, background only next to strokes, one recipe.
 
-Write-up and checks: @@LINK@@
+Write-up and checks: https://github.com/Jonathan8520/vesuvius-3d-ink-labels/blob/ee654d1c81cbb76dd4ccdd87529e1c8e7ea03672/docs/result_idee2.md
 Weights: (lien Hugging Face à venir, voir plus haut)
