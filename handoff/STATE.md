@@ -1,21 +1,14 @@
 # État au 16/12/2026 (mis à jour l'après-midi)
 
-## 18/12 (idée 2), état à 10 h UTC
+## 22/12 (idée 2), terminée : résultat négatif
 
-- Fait : (R) passé (0,81121 contre 0,8117) ; données (arrêt (b) passé) ; lecteur adapté et témoin entraînés sur T4
-  (3000 pas, `handoff/idee2_data/train_sha.json`, sorties du noyau `jonathan8520/encre3d-idee2-train`) ; contrôles de
-  l'enregistreur et de l'outil passés. Journal complet : `handoff/idee2_liste.md`.
-- En cours : lecture de dev (règle 6), 4 bras × (0841 en 2 fragments, 1447 en 6) sur noyaux Kaggle CPU
-  `jonathan8520/encre3d-idee2-dev-<set>-<bras>-<i>of<n>` (5 sessions au plus, environ 6 à 8 h chacune) et dans le
-  conteneur. Le fragment figé 2/3 de 1447 (fait ici) remplace figé 2/6 et 5/6. Contrôle fp16 sur T4 :
-  `jonathan8520/encre3d-idee2-fp16`. Aucune sortie de dev n'a été ouverte (on attend les 4 bras).
-- Machinerie (scratch du conteneur, perdue s'il est recréé ; les dossiers se refont par `kaggle/make_dev_kernels.py`) :
-  `kernels/queue.txt` (file), `scheduler.sh` (pousse la tête de file), `collector.sh` (télécharge les noyaux finis
-  dans `devout/<noyau>/out/`), `local_runner.sh` (prend la queue de file, `--resume-dir`).
-- Ensuite : fusion par bras (`tools/eval_bridge_points.py --merge`, couverture exacte des cubes), contrôle fp16,
-  barrière (c) (`tools/idee2_gate.py` → `handoff/idee2_data/gate_c.json`), annexe idée 3
-  (`tools/idee2_thickness.py`), puis montrer à Jonathan les chiffres de (c) et la décision ; 0306B seulement si go
-  ET avec son accord (`handoff/run/run_final_idee2_0306b.sh`).
+- Barrière (c) passée (adapté − figé +0,28 sur 0841, +2,95 sur 1447) ; passage unique 0306B fait en CPU fp32 (choix de
+  Jonathan) : adapté − figé = −6,75 [−8,70 ; −4,85], **négatif** ; adapté − témoin −1,47 [−2,18 ; −0,82] ; adapté −
+  argus-v3 +0,17 [−1,35 ; +1,60]. 0306B est maintenant utilisé (plus un test mis de côté).
+- Texte public `docs/result_idee2.md` et brouillon #robots (`handoff/submission_drafts.md`) relus deux fois, corrigés,
+  **non publiés** : Jonathan décide. Rien sur `main`.
+- Restes possibles : lecteurs sur rendus de maillage (secondaire de la règle 6, non fait), poids non publiés (règle 10),
+  dossier du prix 3D avant le 10/01.
 
 ## Mis à jour le 16/12
 
